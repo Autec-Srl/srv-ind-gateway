@@ -1,0 +1,68 @@
+@model myProjectStart.ViewModels.UserRolesViewModel
+
+<div class="row">
+    <div class="col-12">
+
+        @using (Html.BeginForm("UserRoles"))
+        {
+            <div class="card shadow">
+                <div class="card-header">
+                    @("#USER-ROLES".Translate() + " " + Model.myUser.CompleteName)
+                </div>
+                <div class="card-body">
+                    @Html.HiddenFor(x => x.UserID)
+                    @Html.HiddenFor(x => x.myRolesInfo)
+                    <div class="controls" id="myRoles" name="myList">
+                        @{
+                            var mc = "";
+                            if (Model.myRolesInfo != null) { mc = Model.myRolesInfo; }
+                        }
+
+                        @foreach (var Role in Model.AppRole)
+                        {
+                            <label class="checkbox autec-checkbox-small">
+                                <input type="checkbox" name="PSSelectedFigures" value="@(Role.RoleID)" @(mc.Contains(Role.RoleID) ? "checked" : "")> @(Role.RoleDescr)
+                            </label><br />
+                        }
+                    </div>
+                    <hr />
+                    <div class="navbar navbar-expand-md navbar-light">
+                        <table class="autec-full-width-table">
+                            <tr>
+                                <td>
+                                    <a href="/AppUser" class="btn btn-info"><i class="ri-arrow-left-line"></i>&nbsp;@("#BACK".Translate())</a>
+                                </td>
+                                <td class="text-right">
+                                    <button type="submit" class="btn btn-primary">@("#SAVE".Translate())</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+        }
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        SetTrigger('myRoles', 'myRolesInfo');
+    });
+
+    function SetTrigger(myList, HiddenTextBox) {
+        $('#' + myList).click(function () {
+            var PlantCodes = "";
+            $('#' + myList + ' input:checked').each(function () {
+                if (PlantCodes != '') {
+                    PlantCodes = PlantCodes + ";";
+                }
+                PlantCodes = PlantCodes + this.value;
+            });
+            $("#" + HiddenTextBox).val(PlantCodes);
+        });
+    }
+</script>

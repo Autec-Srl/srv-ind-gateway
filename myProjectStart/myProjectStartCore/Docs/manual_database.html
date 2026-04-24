@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tables manual – AUTEC template</title>
+    <style>
+        :root { --bg: #1e1e2e; --fg: #cdd6f4; --muted: #a6adc8; --accent: #89b4fa; --green: #a6e3a1; --yellow: #f9e2af; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 2rem; background: var(--bg); color: var(--fg); line-height: 1.6; }
+        h1 { color: var(--accent); font-size: 1.5rem; border-bottom: 1px solid var(--muted); padding-bottom: 0.5rem; }
+        h2 { color: var(--accent); font-size: 1.2rem; margin-top: 2rem; }
+        p { color: var(--muted); margin: 0.5rem 0; }
+        ul, ol { color: var(--muted); margin: 0.5rem 0; padding-left: 1.5rem; }
+        code { background: rgba(0,0,0,.3); padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.9em; color: var(--green); }
+        pre { background: rgba(0,0,0,.35); padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; color: var(--yellow); }
+        .note { background: rgba(137,180,250,.12); border-left: 3px solid var(--accent); padding: 0.75rem 1rem; margin: 1rem 0; border-radius: 0 6px 6px 0; color: var(--fg); }
+        a { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <h1>Modifying and adding tables – developer manual</h1>
+    <p>This document describes how to add or change database tables in the AUTEC template (.NET 10 Core, Entity Framework Core). Two approaches are supported: <strong>Code First</strong> (default: define tables in code, apply via migrations) and <strong>Database First</strong> (schema exists in the database, scaffold models from it). For the full stack and conventions, see <code>AutecDeveloperGuide.txt</code>.</p>
+
+    <h2>1. Code First vs Database First</h2>
+    <p><strong>Code First:</strong> You add or change entity classes and DbContext; EF generates migrations and updates the database. Use this when you own the schema and develop it with the application.</p>
+    <p><strong>Database First:</strong> The database (or specific tables) already exist or are created by scripts/DBA. You generate C# models and a DbContext from the database with the EF Core scaffolding tool, then align the generated code with project conventions. Use this when the schema is driven by an existing database or external process.</p>
+
+    <h2>2. Code First – adding a new table</h2>
+
+    <p>Follow these steps in order.</p>
+
+    <h3>Step 1 – Create the model (<code>Models/</code>)</h3>
+    <ul>
+        <li>Add a new class in <code>Models/</code> (one class per file, file name = class name).</li>
+        <li>Implement <code>IDataUpdated</code> and include the four audit properties: <code>Inserted</code>, <code>InsertedBy</code>, <code>Modified</code>, <code>ModifiedBy</code>.</li>
+        <li>Use <code>isEnabled</code> for soft disable (we never delete rows).</li>
+        <li>Put validation and display attributes directly on properties: <code>[CodeRequired]</code>, <code>[CodeLabel("#KEY")]</code>, <code>[CodeMaxLength(n)]</code>, <code>[UIHint("...")]</code>.</li>
+        <li>For relationships: add navigation properties (<code>virtual ICollection&lt;T&gt;</code> on parent, <code>virtual ParentType Parent</code> on child) and configure them in <code>AppDbContext</code> with Fluent API, not data annotations.</li>
+    </ul>
+    <div class="note">Small lookup tables: use naming <code>s_Xxxxx</code> (e.g. <code>s_Status</code>). Typically: ID, descr, rowOrder, isEnabled, plus the 4 audit fields.</div>
+
+    <h3>Step 2 – Register in <code>AppDbContext</code></h3>
+    <ul>
+        <li>In <code>Data/AppDbContext.cs</code>, add <code>public DbSet&lt;YourEntity&gt; YourEntity { get; set; }</code>.</li>
+    </ul>
+
+    <h3>Step 3 – Configure in <code>OnModelCreating</code></h3>
+    <ul>
+        <li>In <code>AppDbContext.OnModelCreating()</code>, add a <code>modelBuilder.Entity&lt;YourEntity&gt;(entity => { ... })</code> block.</li>
+        <li>Set primary key: <code>entity.HasKey(e => e.YourId)</code>.</li>
+        <li>Set string lengths: <code>entity.Property(e => e.SomeField).HasMaxLength(50)</code>.</li>
+        <li>For identity columns: <code>entity.Property(e => e.Id).ValueGeneratedOnAdd()</code>.</li>
+        <li>For relationships: <code>entity.HasOne(...).WithMany(...).HasForeignKey(...)</code>.</li>
+    </ul>
+
+    <h3>Step 4 – Create and apply the migration</h3>
+    <pre>dotnet ef migrations add AddYourTableName
+dotnet ef database update</pre>
+    <p>Run these from the project directory (where the .csproj is). Migrations are created under <code>Migrations/</code>.</p>
+
+    <h3>Step 5 – Update <code>SQL/demodata.sql</code></h3>
+    <ul>
+        <li>Add <code>IF NOT EXISTS</code> INSERT blocks for any seed/demo data for the new table.</li>
+        <li>Respect foreign keys and insert in the right order (parent tables before child).</li>
+    </ul>
+
+    <h3>Step 6 – UI and menu (if the table has a management screen)</h3>
+    <ul>
+        <li>Add controller, views, ViewModels as needed.</li>
+        <li>Add the corresponding menu entries in <code>demodata.sql</code> (AppMenu / AppMenuDetail) so the new page appears in the app menu.</li>
+    </ul>
+
+    <h2>3. Code First – modifying an existing table</h2>
+    <ul>
+        <li>Edit the entity class in <code>Models/</code> (new properties, renames, type changes).</li>
+        <li>Update <code>AppDbContext.OnModelCreating()</code> for the same entity (new properties, keys, relationships, max lengths).</li>
+        <li>Create a migration: <code>dotnet ef migrations add DescribeYourChange</code>.</li>
+        <li>Apply it: <code>dotnet ef database update</code>.</li>
+        <li>If you added columns that need default or demo data, update <code>SQL/demodata.sql</code> (e.g. new columns in existing INSERTs or new INSERT blocks with <code>IF NOT EXISTS</code>).</li>
+    </ul>
+    <div class="note">Renaming or removing columns: the migration will drop/rename as configured. Ensure no critical data is lost; for renames, EF can generate RenameColumn. Prefer additive changes when possible.</div>
+
+    <h2>4. Database First – scaffolding from an existing database</h2>
+    <p>Use this when tables already exist in the database (e.g. created by SQL scripts or a DBA) and you need to generate or refresh C# models and DbContext from that schema.</p>
+
+    <h3>Step 1 – Scaffold the DbContext and entities</h3>
+    <p>From the project directory (where the .csproj is), run:</p>
+    <pre>dotnet ef dbcontext scaffold "Server=...;Database=YourDb;Trusted_Connection=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer --output-dir Models --context-dir Data --context AppDbContext --no-onconfiguring</pre>
+    <p>Or to scaffold only specific tables:</p>
+    <pre>dotnet ef dbcontext scaffold "&lt;ConnectionString&gt;" Microsoft.EntityFrameworkCore.SqlServer --output-dir Models --context-dir Data --context AppDbContext --no-onconfiguring --table YourTable1 --table YourTable2</pre>
+    <p>Common options: <code>--force</code> to overwrite existing files; <code>--data-annotations</code> if you prefer attributes over Fluent API (this project uses Fluent API in <code>OnModelCreating</code>). The connection string can also be read from appsettings by running with <code>--connection "Name=DbContext"</code> in some setups, or you pass the full connection string as above.</p>
+
+    <h3>Step 2 – Merge into the existing AppDbContext (recommended)</h3>
+    <p>Scaffolding creates a new context and new entity files. In the AUTEC template you already have <code>Data/AppDbContext.cs</code> and existing entities. So:</p>
+    <ul>
+        <li><strong>Do not</strong> replace the existing <code>AppDbContext.cs</code> with the scaffolded one (you would lose <code>SaveChanges</code> override, audit logic, and DI constructor).</li>
+        <li>Copy the new <code>DbSet&lt;T&gt;</code> properties from the scaffolded context into <code>AppDbContext.cs</code>.</li>
+        <li>Copy the new entity classes from <code>Models/</code> (scaffolded) into your project’s <code>Models/</code> (one class per file, file name = class name).</li>
+        <li>Copy the relevant <code>modelBuilder.Entity&lt;T&gt;(...)</code> blocks from the scaffolded <code>OnModelCreating</code> into your <code>AppDbContext.OnModelCreating()</code>. Then delete the scaffolded context file if you created it in a separate folder.</li>
+    </ul>
+
+    <h3>Step 3 – Align with project conventions</h3>
+    <ul>
+        <li><strong>IDataUpdated:</strong> Ensure every scaffolded entity that has audit columns implements <code>IDataUpdated</code> and has <code>Inserted</code>, <code>InsertedBy</code>, <code>Modified</code>, <code>ModifiedBy</code>. If the database uses different names, keep the property names that match the database and add the interface (the interface only requires the four members; you can map DB column names in Fluent API if needed).</li>
+        <li><strong>Namespace:</strong> Put entities in <code>myProjectStartCore.Models</code> and ensure <code>AppDbContext</code> uses <code>myProjectStartCore.Models</code>.</li>
+        <li><strong>Display/validation:</strong> Add <code>[CodeLabel("#KEY")]</code>, <code>[CodeRequired]</code>, <code>[CodeMaxLength(n)]</code>, <code>[UIHint("...")]</code> on properties as needed for the UI. Replace any <code>[Required]</code> / <code>[MaxLength]</code> with the Code* equivalents if you use them in views.</li>
+        <li><strong>Soft delete:</strong> If the table has an <code>isEnabled</code> (or similar) column, use it for soft disable; do not delete rows physically.</li>
+    </ul>
+
+    <h3>Step 4 – Connection string and migrations</h3>
+    <ul>
+        <li>Connection string stays in <code>appsettings.json</code>; <code>Program.cs</code> already configures <code>AppDbContext</code> with it. Do not rely on the scaffolded <code>OnConfiguring</code> (we use <code>--no-onconfiguring</code>).</li>
+        <li><strong>Optional – switch to Code First after scaffold:</strong> If you want to use migrations from now on for this database, you can add an initial migration that matches the current schema: <code>dotnet ef migrations add InitialFromScaffold</code>. Then future changes can be done Code First. Only do this if the database is empty or you are sure the snapshot matches the DB.</li>
+    </ul>
+
+    <h3>Step 5 – Demo data and UI</h3>
+    <ul>
+        <li>Add <code>IF NOT EXISTS</code> INSERT blocks in <code>SQL/demodata.sql</code> for any new tables that need seed data.</li>
+        <li>If the table has a management screen, add controller, views, ViewModels, and menu entries in <code>demodata.sql</code> as in the Code First flow.</li>
+    </ul>
+
+    <div class="note">When the database schema changes (new tables or columns), run <code>dotnet ef dbcontext scaffold ...</code> again, then merge only the new or changed parts into your existing <code>AppDbContext</code> and <code>Models/</code>, and re-apply the convention updates (IDataUpdated, Code* attributes).</div>
+
+    <h2>5. Conventions to respect</h2>
+    <ul>
+        <li><strong>Audit fields:</strong> Every table has Inserted, InsertedBy, Modified, ModifiedBy. They are filled automatically by <code>AppDbContext.SaveChanges()</code> for entities implementing <code>IDataUpdated</code>.</li>
+        <li><strong>No physical deletes:</strong> Use <code>isEnabled = false</code> instead of deleting rows.</li>
+        <li><strong>Small tables:</strong> For few rows with ID + descr, use <code>s_Xxxxx</code> and link via foreign key instead of enums.</li>
+        <li><strong>One class per file:</strong> File name must match the class name.</li>
+    </ul>
+
+    <h2>6. Quick reference</h2>
+    <table style="width:100%; border-collapse: collapse; color: var(--muted); font-size: 0.9rem;">
+        <tr><td style="padding:0.25rem 0.5rem 0.25rem 0;"><strong>Add migration</strong></td><td><code>dotnet ef migrations add &lt;Name&gt;</code></td></tr>
+        <tr><td style="padding:0.25rem 0.5rem 0.25rem 0;"><strong>Apply migrations</strong></td><td><code>dotnet ef database update</code></td></tr>
+        <tr><td style="padding:0.25rem 0.5rem 0.25rem 0;"><strong>Revert to previous</strong></td><td><code>dotnet ef database update &lt;PreviousMigrationName&gt;</code></td></tr>
+        <tr><td style="padding:0.25rem 0.5rem 0.25rem 0;"><strong>Models</strong></td><td><code>Models/</code></td></tr>
+        <tr><td style="padding:0.25rem 0.5rem 0.25rem 0;"><strong>DbContext</strong></td><td><code>Data/AppDbContext.cs</code></td></tr>
+        <tr><td style="padding:0.25rem 0.5rem 0.25rem 0;"><strong>Migrations</strong></td><td><code>Migrations/</code></td></tr>
+        <tr><td style="padding:0.25rem 0.5rem 0.25rem 0;"><strong>Seed/demo data</strong></td><td><code>SQL/demodata.sql</code></td></tr>
+        <tr><td style="padding:0.25rem 0.5rem 0.25rem 0;"><strong>Scaffold (DB First)</strong></td><td><code>dotnet ef dbcontext scaffold "&lt;ConnectionString&gt;" Microsoft.EntityFrameworkCore.SqlServer --output-dir Models --context-dir Data --context AppDbContext --no-onconfiguring</code></td></tr>
+    </table>
+
+    <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--muted);">AUTEC template – Tables manual. See <code>AutecDeveloperGuide.txt</code> for full technology stack and coding conventions.</p>
+</body>
+</html>

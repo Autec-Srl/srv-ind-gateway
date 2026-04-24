@@ -1,0 +1,6023 @@
+[
+  {
+    "TextID": "#ACCESSERROR",
+    "LanguageID": "EN",
+    "TextDescr": "Access Error",
+    "Inserted": "2021-02-04T23:39:40.737",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:01:59.770",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ACCESSERROR",
+    "LanguageID": "IT",
+    "TextDescr": "Non autorizzato",
+    "Inserted": "2021-02-04T23:39:55.397",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.397",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ADD-SUBMENU",
+    "LanguageID": "EN",
+    "TextDescr": "Add Submenu",
+    "Inserted": "2025-12-19T13:13:56.267",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:26.157",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ADD-SUBMENU",
+    "LanguageID": "IT",
+    "TextDescr": "Aggiungi sottomenù",
+    "Inserted": "2025-12-19T13:13:56.287",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:48.030",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ADD-USER",
+    "LanguageID": "EN",
+    "TextDescr": "Add User",
+    "Inserted": "2021-11-15T10:08:18.177",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-11-15T10:09:01.677",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ADD-USER",
+    "LanguageID": "IT",
+    "TextDescr": "Aggiugi Utente",
+    "Inserted": "2021-11-15T10:08:18.353",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-11-15T10:09:01.677",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ADD-VALUE",
+    "LanguageID": "EN",
+    "TextDescr": "Add value",
+    "Inserted": "2022-05-05T12:46:23.530",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:46:39.807",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ADD-VALUE",
+    "LanguageID": "IT",
+    "TextDescr": "Aggiungi Valore",
+    "Inserted": "2022-05-05T12:46:23.547",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:46:39.807",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ADMINMENU",
+    "LanguageID": "EN",
+    "TextDescr": "Admin Menu",
+    "Inserted": "2021-02-04T23:43:42.037",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:43:42.037",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ADMINMENU",
+    "LanguageID": "IT",
+    "TextDescr": "Menu Amministratore",
+    "Inserted": "2021-02-04T23:43:42.037",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:43:42.037",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ADMIN-TABLES",
+    "LanguageID": "EN",
+    "TextDescr": "Admin Table",
+    "Inserted": "2022-05-05T12:47:56.567",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:48:17.350",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ADMIN-TABLES",
+    "LanguageID": "IT",
+    "TextDescr": "Gestione Tabelle Generiche",
+    "Inserted": "2022-05-05T12:47:56.580",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:48:17.350",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#DBBROWSER",
+    "LanguageID": "EN",
+    "TextDescr": "Database Browser",
+    "Inserted": "2026-02-20T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-20T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DBBROWSER",
+    "LanguageID": "IT",
+    "TextDescr": "Esplora Database",
+    "Inserted": "2026-02-20T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-20T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DBMANAGER",
+    "LanguageID": "EN",
+    "TextDescr": "DB Manager",
+    "Inserted": "2026-04-03T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-04-03T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DBMANAGER",
+    "LanguageID": "IT",
+    "TextDescr": "DB Manager",
+    "Inserted": "2026-04-03T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-04-03T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FLASKMANAGER",
+    "LanguageID": "EN",
+    "TextDescr": "REST Server",
+    "Inserted": "2026-04-09T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-04-09T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FLASKMANAGER",
+    "LanguageID": "IT",
+    "TextDescr": "REST Server",
+    "Inserted": "2026-04-09T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-04-09T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#APP",
+    "LanguageID": "EN",
+    "TextDescr": "App",
+    "Inserted": "2021-02-04T23:39:55.400",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:24:51.083",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APP",
+    "LanguageID": "IT",
+    "TextDescr": "App",
+    "Inserted": "2021-02-04T23:39:55.400",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.400",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPDASHBOARD",
+    "LanguageID": "EN",
+    "TextDescr": "Dashboard",
+    "Inserted": "2023-02-14T23:20:56.620",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-02-14T23:23:06.287",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#APPDASHBOARD",
+    "LanguageID": "IT",
+    "TextDescr": "Dashboard",
+    "Inserted": "2023-02-14T23:20:56.880",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-02-14T23:23:06.287",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#APPDATAPATH",
+    "LanguageID": "EN",
+    "TextDescr": "Data Path",
+    "Inserted": "2021-02-05T16:45:21.683",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:24:56.013",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPDATAPATH",
+    "LanguageID": "IT",
+    "TextDescr": "Percorso Dati",
+    "Inserted": "2021-02-05T16:45:21.690",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:25:26.367",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APP-DESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Description",
+    "Inserted": "2021-02-04T23:39:55.403",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.403",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APP-DESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione",
+    "Inserted": "2021-02-04T23:39:55.403",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.403",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPEMAIL",
+    "LanguageID": "EN",
+    "TextDescr": "Log Email",
+    "Inserted": "2021-02-08T18:04:00.457",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:07:03.487",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPEMAIL",
+    "LanguageID": "IT",
+    "TextDescr": "Log Email",
+    "Inserted": "2021-02-08T18:04:00.463",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:07:14.973",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPENVIRONMENT",
+    "LanguageID": "EN",
+    "TextDescr": "Environment",
+    "Inserted": "2021-02-05T16:45:21.697",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:25:32.533",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPENVIRONMENT",
+    "LanguageID": "IT",
+    "TextDescr": "Ambiente",
+    "Inserted": "2021-02-05T16:45:21.703",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:25:38.350",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPID",
+    "LanguageID": "EN",
+    "TextDescr": "App ",
+    "Inserted": "2021-02-05T16:45:21.660",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:25:42.680",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPID",
+    "LanguageID": "IT",
+    "TextDescr": "App",
+    "Inserted": "2021-02-05T16:45:21.663",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:25:48.373",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPLANGUAGE",
+    "LanguageID": "EN",
+    "TextDescr": "App Language",
+    "Inserted": "2021-02-04T23:43:42.067",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:43:42.067",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPLANGUAGE",
+    "LanguageID": "IT",
+    "TextDescr": "Lingua App",
+    "Inserted": "2021-02-04T23:43:42.067",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:43:42.067",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPMENU",
+    "LanguageID": "EN",
+    "TextDescr": "Admin Menu",
+    "Inserted": "2021-02-04T23:43:42.050",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:41:51.440",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPMENU",
+    "LanguageID": "IT",
+    "TextDescr": "Gestione Menu",
+    "Inserted": "2021-02-04T23:43:42.050",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-04-06T07:54:57.020",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#APPNAME",
+    "LanguageID": "EN",
+    "TextDescr": "App Name",
+    "Inserted": "2021-02-05T16:45:21.670",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:25:54.817",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPNAME",
+    "LanguageID": "IT",
+    "TextDescr": "Nome App",
+    "Inserted": "2021-02-05T16:45:21.677",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:26:01.943",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPNLOG",
+    "LanguageID": "EN",
+    "TextDescr": "App Logs",
+    "Inserted": "2021-02-08T13:26:21.120",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:26:33.200",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPNLOG",
+    "LanguageID": "IT",
+    "TextDescr": "App logs",
+    "Inserted": "2021-02-08T13:26:21.130",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:26:43.887",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPROLE",
+    "LanguageID": "EN",
+    "TextDescr": "Admin Roles",
+    "Inserted": "2021-02-07T11:42:22.597",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:42:33.767",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPROLE",
+    "LanguageID": "IT",
+    "TextDescr": "Gestione Ruoli",
+    "Inserted": "2021-02-07T11:42:22.613",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:42:38.693",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPSETTINGS",
+    "LanguageID": "EN",
+    "TextDescr": "Settings",
+    "Inserted": "2021-02-04T23:43:42.060",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:43:42.060",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPSETTINGS",
+    "LanguageID": "IT",
+    "TextDescr": "Impostazioni",
+    "Inserted": "2021-02-04T23:43:42.063",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:43:42.063",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPTABLE",
+    "LanguageID": "EN",
+    "TextDescr": "Admin Tables",
+    "Inserted": "2021-02-04T23:43:42.070",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:41:07.443",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPTABLE",
+    "LanguageID": "IT",
+    "TextDescr": "Gestione Tabelle",
+    "Inserted": "2021-02-04T23:43:42.073",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:41:14.887",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPTABLEROW",
+    "LanguageID": "EN",
+    "TextDescr": "Table Row",
+    "Inserted": "2022-05-05T12:46:23.603",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:47:02.543",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#APPTABLEROW",
+    "LanguageID": "IT",
+    "TextDescr": "Riga tabella",
+    "Inserted": "2022-05-05T12:46:23.617",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:47:02.543",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#APPTEXT",
+    "LanguageID": "EN",
+    "TextDescr": "Text management",
+    "Inserted": "2021-03-14T21:00:35.687",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T21:01:25.640",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#APPTEXT",
+    "LanguageID": "IT",
+    "TextDescr": "Gestione testi",
+    "Inserted": "2021-03-14T21:00:35.707",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T21:01:25.640",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#APPUSER",
+    "LanguageID": "EN",
+    "TextDescr": "Admin Users",
+    "Inserted": "2021-02-04T23:43:42.077",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:41:23.330",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#APPUSER",
+    "LanguageID": "IT",
+    "TextDescr": "Gestione Utenti",
+    "Inserted": "2021-02-04T23:43:42.080",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:41:32.410",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#BACK",
+    "LanguageID": "EN",
+    "TextDescr": "Back",
+    "Inserted": "2021-03-14T20:06:43.667",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T20:26:53.920",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#BACK",
+    "LanguageID": "IT",
+    "TextDescr": "Indietro",
+    "Inserted": "2021-03-14T20:06:43.690",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T20:26:53.920",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CALLSITE",
+    "LanguageID": "EN",
+    "TextDescr": "Site URL",
+    "Inserted": "2021-02-08T22:52:12.767",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:00:13.423",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CALLSITE",
+    "LanguageID": "IT",
+    "TextDescr": "Site URL",
+    "Inserted": "2021-02-08T22:52:12.770",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:00:17.240",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CANCEL",
+    "LanguageID": "EN",
+    "TextDescr": "Cancel",
+    "Inserted": "2025-12-19T13:13:56.820",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:32:43.677",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CANCEL",
+    "LanguageID": "IT",
+    "TextDescr": "Annulla",
+    "Inserted": "2025-12-19T13:13:56.863",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:32:43.677",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CANNOT-MOVE-TO-SAME-MENU",
+    "LanguageID": "EN",
+    "TextDescr": "Cannot move to same menu.",
+    "Inserted": "2025-12-19T13:14:25.657",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:29:46.670",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CANNOT-MOVE-TO-SAME-MENU",
+    "LanguageID": "IT",
+    "TextDescr": "IMPOSSIBILE MUOVERSI NELL'STESSA MENU.",
+    "Inserted": "2025-12-19T13:14:25.680",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:48.720",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CHANGE",
+    "LanguageID": "EN",
+    "TextDescr": "Change",
+    "Inserted": "2021-02-06T21:35:39.750",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T21:36:31.153",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CHANGE",
+    "LanguageID": "IT",
+    "TextDescr": "Cambia",
+    "Inserted": "2021-02-06T21:35:39.753",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T21:36:37.010",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CHANGEUSER",
+    "LanguageID": "EN",
+    "TextDescr": "Change User",
+    "Inserted": "2021-02-04T23:43:42.053",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:43:42.053",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CHANGEUSER",
+    "LanguageID": "IT",
+    "TextDescr": "Cambia Utente",
+    "Inserted": "2021-02-04T23:43:42.057",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:43:42.057",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CHANGE-USER",
+    "LanguageID": "EN",
+    "TextDescr": "Change  User",
+    "Inserted": "2021-02-06T21:35:39.633",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T21:36:42.313",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CHANGE-USER",
+    "LanguageID": "IT",
+    "TextDescr": "Cambia Utente",
+    "Inserted": "2021-02-06T21:35:39.743",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T21:36:48.093",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CHECK-ENABLED",
+    "LanguageID": "EN",
+    "TextDescr": "Check if user are enabled ",
+    "Inserted": "2026-02-16T15:25:31.823",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:26:56.333",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CHECK-ENABLED",
+    "LanguageID": "IT",
+    "TextDescr": "Verifica utenti in people",
+    "Inserted": "2026-02-16T15:25:31.993",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:26:56.333",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CHECK-ENABLED-RESULT",
+    "LanguageID": "EN",
+    "TextDescr": "CHECK ENABLED RESULT.",
+    "Inserted": "2026-02-16T15:25:34.010",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:49.360",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CHECK-ENABLED-RESULT",
+    "LanguageID": "IT",
+    "TextDescr": "RISULTATO ABILITÀ ATTIVATA.",
+    "Inserted": "2026-02-16T15:25:34.017",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:50.013",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CLEAR",
+    "LanguageID": "EN",
+    "TextDescr": "Clear",
+    "Inserted": "2026-02-16T13:30:02.550",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:26:37.200",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CLEAR",
+    "LanguageID": "IT",
+    "TextDescr": "Pulisci",
+    "Inserted": "2026-02-16T13:30:02.557",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:26:37.200",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CLONE",
+    "LanguageID": "EN",
+    "TextDescr": "Clone",
+    "Inserted": "2023-04-14T12:15:43.787",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-04-14T12:16:28.497",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CLONE",
+    "LanguageID": "IT",
+    "TextDescr": "Clona",
+    "Inserted": "2023-04-14T12:15:43.797",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-04-14T12:16:28.497",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#COMPANYID",
+    "LanguageID": "EN",
+    "TextDescr": "Company",
+    "Inserted": "2021-02-06T23:22:47.527",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:04.800",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#COMPANYID",
+    "LanguageID": "IT",
+    "TextDescr": "Società",
+    "Inserted": "2021-02-06T23:22:47.530",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:17.753",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#COMPLETENAME",
+    "LanguageID": "EN",
+    "TextDescr": "Complete Name",
+    "Inserted": "2021-02-06T23:22:47.507",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:23.030",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#COMPLETENAME",
+    "LanguageID": "IT",
+    "TextDescr": "Nome Completo",
+    "Inserted": "2021-02-06T23:22:47.513",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:28.030",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CONFIRM-DELETE",
+    "LanguageID": "EN",
+    "TextDescr": "CONFIRM DELETE.",
+    "Inserted": "2025-12-19T13:14:25.557",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:50.263",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CONFIRM-DELETE",
+    "LanguageID": "IT",
+    "TextDescr": "CONFERMA ELIMINA.",
+    "Inserted": "2025-12-19T13:14:25.577",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:50.840",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CONFIRMPASSWORD",
+    "LanguageID": "EN",
+    "TextDescr": "CONFIRMPASSWORD",
+    "Inserted": "2026-02-16T15:20:57.870",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:50.573",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CONFIRMPASSWORD",
+    "LanguageID": "IT",
+    "TextDescr": "CONFERMA PASSWORD",
+    "Inserted": "2026-02-16T15:20:57.877",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:51.083",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CONFIRM-PROMOTE-TO-MENU",
+    "LanguageID": "EN",
+    "TextDescr": "Confirm promote to menu.",
+    "Inserted": "2025-12-19T13:14:25.717",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:51.340",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CONFIRM-PROMOTE-TO-MENU",
+    "LanguageID": "IT",
+    "TextDescr": "CONFERMA PROMOSSI AL MENU.",
+    "Inserted": "2025-12-19T13:14:25.747",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:51.963",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CREATE",
+    "LanguageID": "EN",
+    "TextDescr": "Create",
+    "Inserted": "2021-02-06T23:22:38.623",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:32.270",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CREATE",
+    "LanguageID": "IT",
+    "TextDescr": "Crea",
+    "Inserted": "2021-02-06T23:22:38.633",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:37.080",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CREATESUBMENU",
+    "LanguageID": "EN",
+    "TextDescr": "Create Sub Menu",
+    "Inserted": "2021-04-06T07:53:04.040",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-04-08T10:21:55.993",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CREATESUBMENU",
+    "LanguageID": "IT",
+    "TextDescr": "Crea sotto menù",
+    "Inserted": "2021-04-06T07:53:04.167",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-04-08T10:21:55.993",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#CREATE-SUBMENU",
+    "LanguageID": "EN",
+    "TextDescr": "Add Submenu",
+    "Inserted": "2021-02-07T11:23:44.173",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:23:52.753",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#CREATE-SUBMENU",
+    "LanguageID": "IT",
+    "TextDescr": "Aggiungi sottomenu",
+    "Inserted": "2021-02-07T11:23:44.190",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T20:00:08.153",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#DASHBOARD-EDIT",
+    "LanguageID": "EN",
+    "TextDescr": "Edit Dashboard",
+    "Inserted": "2023-02-14T23:21:22.033",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-02-14T23:23:13.720",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#DASHBOARD-EDIT",
+    "LanguageID": "IT",
+    "TextDescr": "Modifica Dashboard",
+    "Inserted": "2023-02-14T23:21:22.127",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-02-14T23:23:13.720",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#DASHBOARD-VIEW",
+    "LanguageID": "EN",
+    "TextDescr": "View Dashboard",
+    "Inserted": "2023-02-14T23:21:59.620",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-02-14T23:23:21.650",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#DASHBOARD-VIEW",
+    "LanguageID": "IT",
+    "TextDescr": "Visualizza Dashboard",
+    "Inserted": "2023-02-14T23:21:59.713",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-02-14T23:23:21.650",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#DATEFORMAT",
+    "LanguageID": "EN",
+    "TextDescr": "Date Format",
+    "Inserted": "2021-02-06T23:22:47.547",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:42.127",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#DATEFORMAT",
+    "LanguageID": "IT",
+    "TextDescr": "Formato Data",
+    "Inserted": "2021-02-06T23:22:47.550",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:47.047",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#DELETE",
+    "LanguageID": "EN",
+    "TextDescr": "Delete",
+    "Inserted": "2021-02-07T11:15:22.780",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:19:27.500",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#DELETE",
+    "LanguageID": "IT",
+    "TextDescr": "Elimina",
+    "Inserted": "2021-02-07T11:15:22.790",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:19:31.310",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#DELETED-SUCCESSFULLY",
+    "LanguageID": "EN",
+    "TextDescr": "Deleted successfully.",
+    "Inserted": "2025-12-19T13:14:59.867",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:34.703",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#DELETED-SUCCESSFULLY",
+    "LanguageID": "IT",
+    "TextDescr": "CANCELLATO CON SUCCESSO.",
+    "Inserted": "2025-12-19T13:14:59.920",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:52.543",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#DETAIL",
+    "LanguageID": "EN",
+    "TextDescr": "Detail",
+    "Inserted": "2021-02-06T23:41:43.560",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:51.447",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#DETAIL",
+    "LanguageID": "IT",
+    "TextDescr": "Dettaglio",
+    "Inserted": "2021-02-06T23:41:43.563",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:55.703",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#DETAILS",
+    "LanguageID": "EN",
+    "TextDescr": "Details",
+    "Inserted": "2021-02-05T16:45:21.760",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:26:08.863",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#DETAILS",
+    "LanguageID": "IT",
+    "TextDescr": "Dettagli",
+    "Inserted": "2021-02-05T16:45:21.767",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:26:17.880",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#DONE",
+    "LanguageID": "EN",
+    "TextDescr": "DONE.",
+    "Inserted": "2026-02-16T14:08:38.177",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:35.713",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#DONE",
+    "LanguageID": "IT",
+    "TextDescr": "Fatto.",
+    "Inserted": "2026-02-16T14:08:38.187",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:36.270",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EDIT",
+    "LanguageID": "EN",
+    "TextDescr": "Edit",
+    "Inserted": "2021-02-05T16:45:21.740",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:26:24.440",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EDIT",
+    "LanguageID": "IT",
+    "TextDescr": "Modifica",
+    "Inserted": "2021-02-05T16:45:21.747",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:26:30.927",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EDIT-APP",
+    "LanguageID": "EN",
+    "TextDescr": "Edit App",
+    "Inserted": "2022-05-12T10:01:12.027",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-12T10:01:31.403",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EDIT-APP",
+    "LanguageID": "IT",
+    "TextDescr": "Modifica App",
+    "Inserted": "2022-05-12T10:01:12.100",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-12T10:01:31.403",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EDIT-AREA",
+    "LanguageID": "EN",
+    "TextDescr": "Edit Area",
+    "Inserted": "2022-05-12T09:36:06.270",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-12T10:01:41.627",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EDIT-AREA",
+    "LanguageID": "IT",
+    "TextDescr": "Modifica Area",
+    "Inserted": "2022-05-12T09:36:06.477",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-12T10:01:41.627",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EDITSUBMENU",
+    "LanguageID": "EN",
+    "TextDescr": "Edit Sub Menu",
+    "Inserted": "2021-04-01T23:48:52.200",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-04-01T23:50:40.457",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EDITSUBMENU",
+    "LanguageID": "IT",
+    "TextDescr": "Modifica Sotto Menù",
+    "Inserted": "2021-04-01T23:48:52.337",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-04-01T23:50:40.457",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EDITTEMPLATE",
+    "LanguageID": "EN",
+    "TextDescr": "Edit Template",
+    "Inserted": "2021-03-14T23:31:21.370",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-04-01T23:46:52.530",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EDITTEMPLATE",
+    "LanguageID": "IT",
+    "TextDescr": "Modifica Template",
+    "Inserted": "2021-03-14T23:31:21.500",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-04-01T23:46:52.530",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EDIT-TEMPLATE",
+    "LanguageID": "EN",
+    "TextDescr": "Edit Template",
+    "Inserted": "2021-02-08T23:07:59.303",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:07:59.303",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EDIT-TEMPLATE",
+    "LanguageID": "IT",
+    "TextDescr": "Edit Template",
+    "Inserted": "2021-02-08T23:07:59.423",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:07:59.423",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EDIT-VALUES",
+    "LanguageID": "EN",
+    "TextDescr": "Edit value",
+    "Inserted": "2022-05-05T12:46:06.783",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:46:55.867",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EDIT-VALUES",
+    "LanguageID": "IT",
+    "TextDescr": "Modifica valore",
+    "Inserted": "2022-05-05T12:46:06.797",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:46:55.867",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EMAIL",
+    "LanguageID": "EN",
+    "TextDescr": "Email",
+    "Inserted": "2021-02-06T23:22:47.517",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:59:59.263",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAIL",
+    "LanguageID": "IT",
+    "TextDescr": "Email",
+    "Inserted": "2021-02-06T23:22:47.520",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:00:02.797",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILALERT",
+    "LanguageID": "EN",
+    "TextDescr": "Email Alert",
+    "Inserted": "2021-02-05T16:45:21.730",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:27:34.010",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILALERT",
+    "LanguageID": "IT",
+    "TextDescr": "Email per allarmi",
+    "Inserted": "2021-02-05T16:45:21.733",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:28:13.403",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILBODY",
+    "LanguageID": "EN",
+    "TextDescr": "Body",
+    "Inserted": "2021-02-08T17:56:43.650",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:04:40.340",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILBODY",
+    "LanguageID": "IT",
+    "TextDescr": "Corpo del messaggio",
+    "Inserted": "2021-02-08T17:56:43.653",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:04:46.430",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILERRORS",
+    "LanguageID": "EN",
+    "TextDescr": "Errors",
+    "Inserted": "2021-02-08T17:56:43.683",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:04:49.750",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILERRORS",
+    "LanguageID": "IT",
+    "TextDescr": "Errori",
+    "Inserted": "2021-02-08T17:56:43.687",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:04:53.350",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILFROM",
+    "LanguageID": "EN",
+    "TextDescr": "Email From",
+    "Inserted": "2021-02-05T16:45:21.720",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:28:21.323",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILFROM",
+    "LanguageID": "IT",
+    "TextDescr": "Email da",
+    "Inserted": "2021-02-05T16:45:21.723",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:28:27.657",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILFROMCC",
+    "LanguageID": "EN",
+    "TextDescr": "CC",
+    "Inserted": "2021-02-08T17:56:43.620",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:04:57.047",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILFROMCC",
+    "LanguageID": "IT",
+    "TextDescr": "CC",
+    "Inserted": "2021-02-08T17:56:43.623",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:04:59.903",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILFROMCCN",
+    "LanguageID": "EN",
+    "TextDescr": "ccn",
+    "Inserted": "2021-02-08T17:56:43.630",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:05:03.173",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILFROMCCN",
+    "LanguageID": "IT",
+    "TextDescr": "ccn",
+    "Inserted": "2021-02-08T17:56:43.633",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:05:06.310",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILFROMNAME",
+    "LanguageID": "EN",
+    "TextDescr": "From Name",
+    "Inserted": "2021-02-08T17:56:43.597",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:05:10.127",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILFROMNAME",
+    "LanguageID": "IT",
+    "TextDescr": "Da : ",
+    "Inserted": "2021-02-08T17:56:43.603",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:05:14.620",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILFROMTO",
+    "LanguageID": "EN",
+    "TextDescr": "To",
+    "Inserted": "2021-02-08T17:56:43.607",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:05:34.133",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILFROMTO",
+    "LanguageID": "IT",
+    "TextDescr": "To",
+    "Inserted": "2021-02-08T17:56:43.613",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:05:47.623",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILID",
+    "LanguageID": "EN",
+    "TextDescr": "Email",
+    "Inserted": "2021-02-08T17:56:43.483",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:05:51.277",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILID",
+    "LanguageID": "IT",
+    "TextDescr": "Email",
+    "Inserted": "2021-02-08T17:56:43.590",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:05:55.280",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILS",
+    "LanguageID": "EN",
+    "TextDescr": "Emails",
+    "Inserted": "2026-02-16T09:21:49.003",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:53.007",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EMAILS",
+    "LanguageID": "IT",
+    "TextDescr": "Elenco email",
+    "Inserted": "2026-02-16T09:21:49.010",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:53.737",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EMAILSENT",
+    "LanguageID": "EN",
+    "TextDescr": "Sent",
+    "Inserted": "2021-02-08T17:56:43.660",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:05:58.510",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILSENT",
+    "LanguageID": "IT",
+    "TextDescr": "Inviata",
+    "Inserted": "2021-02-08T17:56:43.663",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:06:02.253",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILSENTTIME",
+    "LanguageID": "EN",
+    "TextDescr": "Sent Time",
+    "Inserted": "2021-02-08T17:56:43.673",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:06:05.743",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILSENTTIME",
+    "LanguageID": "IT",
+    "TextDescr": "Orario Invio",
+    "Inserted": "2021-02-08T17:56:43.677",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:06:14.237",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILSUBJECT",
+    "LanguageID": "EN",
+    "TextDescr": "Subject",
+    "Inserted": "2021-02-08T17:56:43.640",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:06:18.690",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILSUBJECT",
+    "LanguageID": "IT",
+    "TextDescr": "Oggetto",
+    "Inserted": "2021-02-08T17:56:43.643",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T18:06:22.407",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILTEMPLATE",
+    "LanguageID": "EN",
+    "TextDescr": "Edit Template",
+    "Inserted": "2021-02-08T23:07:59.457",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:07:59.457",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EMAILTEMPLATE",
+    "LanguageID": "IT",
+    "TextDescr": "Edit Template",
+    "Inserted": "2021-02-08T23:07:59.463",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:07:59.463",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ENGLISH",
+    "LanguageID": "EN",
+    "TextDescr": "English",
+    "Inserted": "2021-02-08T23:53:00.653",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:53:00.653",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ENGLISH",
+    "LanguageID": "IT",
+    "TextDescr": "Inglese",
+    "Inserted": "2021-02-08T23:53:00.770",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:53:00.770",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ERROR",
+    "LanguageID": "EN",
+    "TextDescr": "Error",
+    "Inserted": "2021-02-08T22:07:53.980",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:07:53.980",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ERROR",
+    "LanguageID": "IT",
+    "TextDescr": "Errore",
+    "Inserted": "2021-02-08T22:07:54.093",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:07:54.093",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ERROR-LOADING",
+    "LanguageID": "EN",
+    "TextDescr": "Error loading.",
+    "Inserted": "2025-12-19T13:14:25.417",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:29:52.153",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ERROR-LOADING",
+    "LanguageID": "IT",
+    "TextDescr": "Errore di caricamento",
+    "Inserted": "2025-12-19T13:14:25.450",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:54.343",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ERROR-SAVING",
+    "LanguageID": "EN",
+    "TextDescr": "Error saving.",
+    "Inserted": "2026-02-16T13:45:34.840",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:54.900",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ERROR-SAVING",
+    "LanguageID": "IT",
+    "TextDescr": "ERRORE SALVATAGGIO.",
+    "Inserted": "2026-02-16T13:45:34.943",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:55.457",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EXCEPTION",
+    "LanguageID": "EN",
+    "TextDescr": "Exception",
+    "Inserted": "2021-02-08T22:52:12.777",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.777",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EXCEPTION",
+    "LanguageID": "IT",
+    "TextDescr": "Eccezione",
+    "Inserted": "2021-02-08T22:52:12.780",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.780",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#EXPAND-COLLAPSE",
+    "LanguageID": "EN",
+    "TextDescr": "Expand/Collapse",
+    "Inserted": "2025-12-19T13:13:56.373",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:55.873",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EXPAND-COLLAPSE",
+    "LanguageID": "IT",
+    "TextDescr": "Espandi/Chiusi",
+    "Inserted": "2025-12-19T13:13:56.393",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:56.493",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EXTERNAL-USER-HINT",
+    "LanguageID": "EN",
+    "TextDescr": "External user insert procedure",
+    "Inserted": "2026-02-16T15:20:57.833",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:51.630",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EXTERNAL-USER-HINT",
+    "LanguageID": "IT",
+    "TextDescr": "Inserimento utente esterno",
+    "Inserted": "2026-02-16T15:20:57.837",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:52.277",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#FIRSTNAME",
+    "LanguageID": "EN",
+    "TextDescr": "Firstname",
+    "Inserted": "2021-02-06T23:22:47.487",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:00:11.550",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#FIRSTNAME",
+    "LanguageID": "IT",
+    "TextDescr": "Nome",
+    "Inserted": "2021-02-06T23:22:47.493",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:00:15.247",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#GLOBAL-DASHBOARD",
+    "LanguageID": "EN",
+    "TextDescr": "Global Dashboard",
+    "Inserted": "2023-04-14T12:15:43.567",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-04-14T12:16:41.177",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#GLOBAL-DASHBOARD",
+    "LanguageID": "IT",
+    "TextDescr": "Global Dashboard",
+    "Inserted": "2023-04-14T12:15:43.767",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-04-14T12:16:41.177",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#GROUP",
+    "LanguageID": "EN",
+    "TextDescr": "Group",
+    "Inserted": "2021-02-04T23:39:55.407",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.407",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#GROUP",
+    "LanguageID": "IT",
+    "TextDescr": "Gruppo",
+    "Inserted": "2021-02-04T23:39:55.407",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.407",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#HOME",
+    "LanguageID": "EN",
+    "TextDescr": "Home",
+    "Inserted": "2021-02-04T23:43:41.907",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:43:41.907",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#HOME",
+    "LanguageID": "IT",
+    "TextDescr": "Home",
+    "Inserted": "2021-02-04T23:43:42.030",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:43:42.030",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#HTTPS",
+    "LanguageID": "EN",
+    "TextDescr": "Https",
+    "Inserted": "2021-02-08T22:52:12.727",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.727",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#HTTPS",
+    "LanguageID": "IT",
+    "TextDescr": "Https",
+    "Inserted": "2021-02-08T22:52:12.730",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.730",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ID",
+    "LanguageID": "EN",
+    "TextDescr": "id",
+    "Inserted": "2021-02-08T13:26:46.397",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:27:00.570",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ID",
+    "LanguageID": "IT",
+    "TextDescr": "ID",
+    "Inserted": "2021-02-08T13:26:46.403",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:27:06.797",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#INSERTED",
+    "LanguageID": "EN",
+    "TextDescr": "Inserted",
+    "Inserted": "2021-02-04T23:39:55.287",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.287",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#INSERTED",
+    "LanguageID": "IT",
+    "TextDescr": "Inserito",
+    "Inserted": "2021-02-04T23:39:55.387",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.387",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#INSERTEDBY",
+    "LanguageID": "EN",
+    "TextDescr": "Inserted By",
+    "Inserted": "2021-02-04T23:39:55.290",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.290",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#INSERTEDBY",
+    "LanguageID": "IT",
+    "TextDescr": "Inserito da",
+    "Inserted": "2021-02-04T23:39:55.387",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.387",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ISENABLED",
+    "LanguageID": "EN",
+    "TextDescr": "is Enabled",
+    "Inserted": "2021-02-06T22:17:30.147",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:21:33.593",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ISENABLED",
+    "LanguageID": "IT",
+    "TextDescr": "E' abilitato",
+    "Inserted": "2021-02-06T22:17:30.153",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:21:42.783",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ITALIAN",
+    "LanguageID": "EN",
+    "TextDescr": "Italian",
+    "Inserted": "2021-02-08T23:53:00.777",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:53:00.777",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ITALIAN",
+    "LanguageID": "IT",
+    "TextDescr": "Italiano",
+    "Inserted": "2021-02-08T23:53:00.783",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:53:00.783",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LANGUAGE",
+    "LanguageID": "EN",
+    "TextDescr": "Language",
+    "Inserted": "2021-02-06T23:22:47.537",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:00:19.053",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LANGUAGE",
+    "LanguageID": "IT",
+    "TextDescr": "Lingua",
+    "Inserted": "2021-02-06T23:22:47.540",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:00:23.133",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LANGUAGEDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Description",
+    "Inserted": "2021-02-06T21:35:43.873",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T21:36:54.840",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LANGUAGEDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione",
+    "Inserted": "2021-02-06T21:35:43.877",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T21:36:59.603",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LANGUAGEID",
+    "LanguageID": "EN",
+    "TextDescr": "Language",
+    "Inserted": "2021-02-04T23:39:55.280",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.280",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LANGUAGEID",
+    "LanguageID": "IT",
+    "TextDescr": "Lingua",
+    "Inserted": "2021-02-04T23:39:55.390",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.390",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LANGUAGES",
+    "LanguageID": "EN",
+    "TextDescr": "Languages",
+    "Inserted": "2026-02-16T09:21:39.190",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:56.960",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#LANGUAGES",
+    "LanguageID": "IT",
+    "TextDescr": "LINGUE",
+    "Inserted": "2026-02-16T09:21:39.197",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:57.497",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#LASTACCESS",
+    "LanguageID": "EN",
+    "TextDescr": "Last access",
+    "Inserted": "2021-02-06T23:22:47.587",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:00:50.680",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LASTACCESS",
+    "LanguageID": "IT",
+    "TextDescr": "Ultimo accesso",
+    "Inserted": "2021-02-06T23:22:47.590",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:00:58.913",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LOGGED",
+    "LanguageID": "EN",
+    "TextDescr": "Logged",
+    "Inserted": "2021-02-08T13:26:46.433",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:27:18.387",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LOGGED",
+    "LanguageID": "IT",
+    "TextDescr": "Data/ora",
+    "Inserted": "2021-02-08T13:26:46.437",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:27:29.480",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LOGGER",
+    "LanguageID": "EN",
+    "TextDescr": "Logger",
+    "Inserted": "2021-02-08T13:26:46.477",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:29:42.030",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LOGGER",
+    "LanguageID": "IT",
+    "TextDescr": "Logger",
+    "Inserted": "2021-02-08T13:26:46.480",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:29:49.423",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LOGIN",
+    "LanguageID": "EN",
+    "TextDescr": "Login",
+    "Inserted": "2021-03-14T16:58:04.137",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T20:26:59.240",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#LOGIN",
+    "LanguageID": "IT",
+    "TextDescr": "Login",
+    "Inserted": "2021-03-14T16:58:04.313",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T20:26:59.240",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#LOGLEVEL",
+    "LanguageID": "EN",
+    "TextDescr": "Log Level",
+    "Inserted": "2021-02-08T13:26:46.443",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:29:33.043",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LOGLEVEL",
+    "LanguageID": "IT",
+    "TextDescr": "Log Level",
+    "Inserted": "2021-02-08T13:26:46.447",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:30:02.440",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LOGOUT",
+    "LanguageID": "EN",
+    "TextDescr": "Logout",
+    "Inserted": "2021-02-07T21:01:57.833",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T21:02:12.700",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#LOGOUT",
+    "LanguageID": "IT",
+    "TextDescr": "Logout",
+    "Inserted": "2021-02-07T21:01:57.957",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T21:02:16.920",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MACHINENAME",
+    "LanguageID": "EN",
+    "TextDescr": "Macchine Name",
+    "Inserted": "2021-02-08T13:26:46.410",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:27:51.110",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MACHINENAME",
+    "LanguageID": "IT",
+    "TextDescr": "Nome macchina",
+    "Inserted": "2021-02-08T13:26:46.417",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:28:00.507",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MANAGE",
+    "LanguageID": "EN",
+    "TextDescr": "Manage",
+    "Inserted": "2021-02-07T20:07:18.310",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T20:08:36.857",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MANAGE",
+    "LanguageID": "IT",
+    "TextDescr": "Gestione",
+    "Inserted": "2021-02-07T20:07:18.323",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T20:08:40.873",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MANDATORY-FIELD",
+    "LanguageID": "EN",
+    "TextDescr": "Mandatory field",
+    "Inserted": "2021-02-04T23:39:55.270",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.270",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MANDATORY-FIELD",
+    "LanguageID": "IT",
+    "TextDescr": "Campo obbligatorio",
+    "Inserted": "2021-02-04T23:39:55.393",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.393",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MAX-ERROR",
+    "LanguageID": "EN",
+    "TextDescr": "Field {0} max length is {1}",
+    "Inserted": "2021-07-16T08:36:45.970",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-07-29T08:47:18.867",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MAX-ERROR",
+    "LanguageID": "IT",
+    "TextDescr": "Per {0} la lunghezza massima è {1}",
+    "Inserted": "2021-07-16T08:36:46.030",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-07-29T08:47:18.867",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MENU",
+    "LanguageID": "EN",
+    "TextDescr": "Menu.",
+    "Inserted": "2025-12-19T13:13:56.487",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:57.977",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MENU",
+    "LanguageID": "IT",
+    "TextDescr": "MENU",
+    "Inserted": "2025-12-19T13:13:56.533",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:36:58.523",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MENUCLASS",
+    "LanguageID": "EN",
+    "TextDescr": "Class",
+    "Inserted": "2021-02-06T23:40:40.780",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:01:02.617",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENUCLASS",
+    "LanguageID": "IT",
+    "TextDescr": "Classe",
+    "Inserted": "2021-02-06T23:40:40.783",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:01:06.390",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENU-DATA",
+    "LanguageID": "EN",
+    "TextDescr": "Data",
+    "Inserted": "2021-02-06T12:50:52.397",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:51:16.447",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENU-DATA",
+    "LanguageID": "IT",
+    "TextDescr": "Dati",
+    "Inserted": "2021-02-06T12:50:52.513",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:51:23.713",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENUDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Description",
+    "Inserted": "2021-02-06T23:40:40.757",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:00:41.567",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENUDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione",
+    "Inserted": "2021-02-06T23:40:40.763",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:01:11.240",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENUID",
+    "LanguageID": "EN",
+    "TextDescr": "Menu",
+    "Inserted": "2021-02-06T23:40:40.630",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:00:36.287",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENUID",
+    "LanguageID": "IT",
+    "TextDescr": "Menu",
+    "Inserted": "2021-02-06T23:40:40.750",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:01:15.990",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENU-MANAGEMENT",
+    "LanguageID": "EN",
+    "TextDescr": "Menu Management",
+    "Inserted": "2025-12-19T13:13:55.933",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:49:00.993",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MENU-MANAGEMENT",
+    "LanguageID": "IT",
+    "TextDescr": "Gestione Menù",
+    "Inserted": "2025-12-19T13:13:56.033",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:49:00.993",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MENUORDER",
+    "LanguageID": "EN",
+    "TextDescr": "Menu Order",
+    "Inserted": "2021-02-06T23:40:40.787",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:01:21.333",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENUORDER",
+    "LanguageID": "IT",
+    "TextDescr": "Ordinamento",
+    "Inserted": "2021-02-06T23:40:40.790",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:01:26.097",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENUPAGE",
+    "LanguageID": "EN",
+    "TextDescr": "Page",
+    "Inserted": "2021-02-06T23:40:40.770",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:01:31.687",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MENUPAGE",
+    "LanguageID": "IT",
+    "TextDescr": "Pagina",
+    "Inserted": "2021-02-06T23:40:40.773",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:01:36.980",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MESSAGE",
+    "LanguageID": "EN",
+    "TextDescr": "Message",
+    "Inserted": "2021-02-08T13:26:46.467",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:28:28.823",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MESSAGE",
+    "LanguageID": "IT",
+    "TextDescr": "Messaggio",
+    "Inserted": "2021-02-08T13:26:46.470",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:28:14.470",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MODIFIED",
+    "LanguageID": "EN",
+    "TextDescr": "Modified",
+    "Inserted": "2021-02-04T23:39:55.290",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.290",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MODIFIED",
+    "LanguageID": "IT",
+    "TextDescr": "Modificato",
+    "Inserted": "2021-02-04T23:39:55.383",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.383",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MODIFIEDBY",
+    "LanguageID": "EN",
+    "TextDescr": "Modified by",
+    "Inserted": "2021-02-04T23:39:55.293",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.293",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MODIFIEDBY",
+    "LanguageID": "IT",
+    "TextDescr": "Modificato da",
+    "Inserted": "2021-02-04T23:39:55.380",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.380",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#MOVE",
+    "LanguageID": "EN",
+    "TextDescr": "Move.",
+    "Inserted": "2025-12-19T13:13:56.913",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:42.110",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MOVE",
+    "LanguageID": "IT",
+    "TextDescr": "Sposta",
+    "Inserted": "2025-12-19T13:13:56.943",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:42.660",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MOVE-TO-SUBMENU",
+    "LanguageID": "EN",
+    "TextDescr": "Move to submenu",
+    "Inserted": "2025-12-19T13:13:56.317",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:43.257",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MOVE-TO-SUBMENU",
+    "LanguageID": "IT",
+    "TextDescr": "Sposta di sottomenù",
+    "Inserted": "2025-12-19T13:13:56.340",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:35:14.370",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MYCALENDAR",
+    "LanguageID": "EN",
+    "TextDescr": "Agenda",
+    "Inserted": "2022-05-05T23:06:48.913",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-06T09:08:03.710",
+    "ModifiedBy": "dom1\\maurot"
+  },
+  {
+    "TextID": "#MYCALENDAR",
+    "LanguageID": "IT",
+    "TextDescr": "Calendario",
+    "Inserted": "2022-05-05T23:06:49.093",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-06T09:07:16.100",
+    "ModifiedBy": "dom1\\maurot"
+  },
+  {
+    "TextID": "#MYDIAGRAM",
+    "LanguageID": "EN",
+    "TextDescr": "my Diagram",
+    "Inserted": "2022-05-05T22:48:59.863",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T22:51:17.557",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MYDIAGRAM",
+    "LanguageID": "IT",
+    "TextDescr": "my Diagram",
+    "Inserted": "2022-05-05T22:49:00.917",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T22:51:17.557",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MYDOC",
+    "LanguageID": "EN",
+    "TextDescr": "Documents",
+    "Inserted": "2022-05-05T22:56:43.270",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-06T09:08:36.637",
+    "ModifiedBy": "dom1\\maurot"
+  },
+  {
+    "TextID": "#MYDOC",
+    "LanguageID": "IT",
+    "TextDescr": "Documenti",
+    "Inserted": "2022-05-05T22:56:44.350",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-06T09:08:36.637",
+    "ModifiedBy": "dom1\\maurot"
+  },
+  {
+    "TextID": "#MYGANTT",
+    "LanguageID": "EN",
+    "TextDescr": "Gantt",
+    "Inserted": "2022-05-05T23:06:12.073",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-06T09:08:46.937",
+    "ModifiedBy": "dom1\\maurot"
+  },
+  {
+    "TextID": "#MYGANTT",
+    "LanguageID": "IT",
+    "TextDescr": "Gantt",
+    "Inserted": "2022-05-05T23:06:13.120",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-06T09:08:46.937",
+    "ModifiedBy": "dom1\\maurot"
+  },
+  {
+    "TextID": "#MYGRID",
+    "LanguageID": "EN",
+    "TextDescr": "my Grid",
+    "Inserted": "2022-05-05T22:41:44.953",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T22:45:04.080",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MYGRID",
+    "LanguageID": "IT",
+    "TextDescr": "my Grid",
+    "Inserted": "2022-05-05T22:41:46.080",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T22:45:04.080",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MYQUERY",
+    "LanguageID": "EN",
+    "TextDescr": "my Query",
+    "Inserted": "2022-05-05T22:27:18.623",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T22:45:10.287",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MYQUERY",
+    "LanguageID": "IT",
+    "TextDescr": "my Query",
+    "Inserted": "2022-05-05T22:27:19.720",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T22:45:10.287",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MYSPREADSHEET",
+    "LanguageID": "EN",
+    "TextDescr": "Spreadsheets",
+    "Inserted": "2022-05-06T08:52:58.320",
+    "InsertedBy": "dom1\\navjot.kaur",
+    "Modified": "2022-05-06T09:09:31.553",
+    "ModifiedBy": "dom1\\maurot"
+  },
+  {
+    "TextID": "#MYSPREADSHEET",
+    "LanguageID": "IT",
+    "TextDescr": "Fogli dati",
+    "Inserted": "2022-05-06T08:52:58.493",
+    "InsertedBy": "dom1\\navjot.kaur",
+    "Modified": "2022-05-06T09:09:31.553",
+    "ModifiedBy": "dom1\\maurot"
+  },
+  {
+    "TextID": "#MYSPREEDSHEET",
+    "LanguageID": "EN",
+    "TextDescr": "my SpreadSheet",
+    "Inserted": "2022-05-05T22:45:27.887",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T22:51:46.553",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#MYSPREEDSHEET",
+    "LanguageID": "IT",
+    "TextDescr": "my SpreadSheet",
+    "Inserted": "2022-05-05T22:45:28.060",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T22:51:46.553",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#NEW",
+    "LanguageID": "EN",
+    "TextDescr": "New",
+    "Inserted": "2021-02-05T16:45:21.523",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:26:39.790",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#NEW",
+    "LanguageID": "IT",
+    "TextDescr": "Nuovo",
+    "Inserted": "2021-02-05T16:45:21.640",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:28:31.273",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#NEW-EXTERNAL-USER",
+    "LanguageID": "EN",
+    "TextDescr": "New external user",
+    "Inserted": "2026-02-16T15:20:33.947",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:52.870",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#NEW-EXTERNAL-USER",
+    "LanguageID": "IT",
+    "TextDescr": "Nuovo utente esterno",
+    "Inserted": "2026-02-16T15:20:34.107",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:53.453",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#NEW-TABLE",
+    "LanguageID": "EN",
+    "TextDescr": "New Table",
+    "Inserted": "2022-05-05T12:45:49.110",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:47:10.050",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#NEW-TABLE",
+    "LanguageID": "IT",
+    "TextDescr": "Nuova tabella",
+    "Inserted": "2022-05-05T12:45:49.360",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:47:10.050",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#NOT-AUTHORIZED",
+    "LanguageID": "EN",
+    "TextDescr": "Not Authorized",
+    "Inserted": "2021-02-04T23:39:55.397",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.397",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#NOT-AUTHORIZED",
+    "LanguageID": "IT",
+    "TextDescr": "Non autorizzato",
+    "Inserted": "2021-02-04T23:39:55.397",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.397",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#NOTHINGTOTRANSLATE",
+    "LanguageID": "EN",
+    "TextDescr": "Nothing to translate",
+    "Inserted": "2026-02-16T14:15:19.893",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:43.777",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#NOTHINGTOTRANSLATE",
+    "LanguageID": "IT",
+    "TextDescr": "Niente da tradurre",
+    "Inserted": "2026-02-16T14:15:20.043",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:44.567",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#NUMBERDECIMALSEPARATOR",
+    "LanguageID": "EN",
+    "TextDescr": "Number decimal separator",
+    "Inserted": "2021-02-06T23:22:47.563",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:36:28.080",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#NUMBERDECIMALSEPARATOR",
+    "LanguageID": "IT",
+    "TextDescr": "Separatore decimale",
+    "Inserted": "2021-02-06T23:22:47.570",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:36:34.800",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#NUMBERGROUPSEPARATOR",
+    "LanguageID": "EN",
+    "TextDescr": "Number group separator",
+    "Inserted": "2021-02-06T23:22:47.577",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:36:20.540",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#NUMBERGROUPSEPARATOR",
+    "LanguageID": "IT",
+    "TextDescr": "Separatore numerico",
+    "Inserted": "2021-02-06T23:22:47.580",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:36:17.357",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#OF",
+    "LanguageID": "EN",
+    "TextDescr": "OF.",
+    "Inserted": "2026-02-16T14:15:20.057",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:45.137",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#OF",
+    "LanguageID": "IT",
+    "TextDescr": "Risposta.",
+    "Inserted": "2026-02-16T14:15:20.063",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:45.773",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#OLLAMAMODEL",
+    "LanguageID": "EN",
+    "TextDescr": "AI Models",
+    "Inserted": "2026-02-16T14:03:50.663",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:30:50.590",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#OLLAMAMODEL",
+    "LanguageID": "IT",
+    "TextDescr": "Modelli AI",
+    "Inserted": "2026-02-16T14:03:50.670",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:30:50.590",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#OLLAMAPROMPT",
+    "LanguageID": "EN",
+    "TextDescr": "Translation prompt",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": ".",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "."
+  },
+  {
+    "TextID": "#OLLAMAPROMPT",
+    "LanguageID": "IT",
+    "TextDescr": "Prompt di traduzione",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": ".",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "."
+  },
+  {
+    "TextID": "#ORDER-UPDATED",
+    "LanguageID": "EN",
+    "TextDescr": "Order updated",
+    "Inserted": "2025-12-19T13:14:25.487",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:46.793",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ORDER-UPDATED",
+    "LanguageID": "IT",
+    "TextDescr": "Ordinamento aggiornato",
+    "Inserted": "2025-12-19T13:14:25.520",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:47.333",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PARENT-MENU",
+    "LanguageID": "EN",
+    "TextDescr": "Parent Menu",
+    "Inserted": "2025-12-19T13:13:56.700",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:47.867",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PARENT-MENU",
+    "LanguageID": "IT",
+    "TextDescr": "Menu Principale",
+    "Inserted": "2025-12-19T13:13:56.727",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:48.460",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PASSWORD",
+    "LanguageID": "EN",
+    "TextDescr": "Password",
+    "Inserted": "2026-02-16T15:20:57.857",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:54.023",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PASSWORD",
+    "LanguageID": "IT",
+    "TextDescr": "Password.",
+    "Inserted": "2026-02-16T15:20:57.860",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:54.560",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PASSWORDEXTERNAL",
+    "LanguageID": "EN",
+    "TextDescr": "Password (External)",
+    "Inserted": "2021-03-14T20:28:28.677",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T21:01:42.273",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PASSWORDEXTERNAL",
+    "LanguageID": "IT",
+    "TextDescr": "Password (Esterni)",
+    "Inserted": "2021-03-14T20:28:28.697",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T21:01:42.273",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PASSWORDHASH",
+    "LanguageID": "EN",
+    "TextDescr": "Password Dash",
+    "Inserted": "2026-02-16T15:20:55.780",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:55.033",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PASSWORDHASH",
+    "LanguageID": "IT",
+    "TextDescr": "Password Dash",
+    "Inserted": "2026-02-16T15:20:55.787",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:55.593",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PLEASE-SELECT-PARENT-MENU",
+    "LanguageID": "EN",
+    "TextDescr": "Please select parent menu",
+    "Inserted": "2025-12-19T13:14:25.603",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:09:26.753",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PLEASE-SELECT-PARENT-MENU",
+    "LanguageID": "IT",
+    "TextDescr": "Seleziona menù principale",
+    "Inserted": "2025-12-19T13:14:25.623",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:49.107",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PORT",
+    "LanguageID": "EN",
+    "TextDescr": "Port",
+    "Inserted": "2021-02-08T22:52:12.707",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.707",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#PORT",
+    "LanguageID": "IT",
+    "TextDescr": "Porta",
+    "Inserted": "2021-02-08T22:52:12.710",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.710",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#PROFILE",
+    "LanguageID": "EN",
+    "TextDescr": "Profile",
+    "Inserted": "2021-02-08T23:39:24.747",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:39:24.747",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#PROFILE",
+    "LanguageID": "IT",
+    "TextDescr": "Profilo",
+    "Inserted": "2021-02-08T23:39:24.867",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:39:24.867",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#PROMOTE-TO-MENU",
+    "LanguageID": "EN",
+    "TextDescr": "Promoto to main menu",
+    "Inserted": "2025-12-19T13:13:56.427",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:35:14.870",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PROMOTE-TO-MENU",
+    "LanguageID": "IT",
+    "TextDescr": "Promuovi a menù principale",
+    "Inserted": "2025-12-19T13:13:56.450",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:49.670",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#PROPERTIES",
+    "LanguageID": "EN",
+    "TextDescr": "Property",
+    "Inserted": "2021-02-08T22:52:12.570",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.570",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#PROPERTIES",
+    "LanguageID": "IT",
+    "TextDescr": "Proprietà",
+    "Inserted": "2021-02-08T22:52:12.687",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.687",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#REMOTEADDRESS",
+    "LanguageID": "EN",
+    "TextDescr": "Remote address",
+    "Inserted": "2021-02-08T22:52:12.753",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.753",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#REMOTEADDRESS",
+    "LanguageID": "IT",
+    "TextDescr": "Indirizzo remoto",
+    "Inserted": "2021-02-08T22:52:12.760",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.760",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#REORDER",
+    "LanguageID": "EN",
+    "TextDescr": "Reorder",
+    "Inserted": "2024-02-29T12:35:16.147",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2024-02-29T12:48:25.523",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#REORDER",
+    "LanguageID": "IT",
+    "TextDescr": "Riordina",
+    "Inserted": "2024-02-29T12:35:16.290",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2024-02-29T12:48:25.523",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#REQUIRED",
+    "LanguageID": "EN",
+    "TextDescr": "Required",
+    "Inserted": "2026-02-16T14:03:50.947",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:48:27.307",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#REQUIRED",
+    "LanguageID": "IT",
+    "TextDescr": "Richiesto",
+    "Inserted": "2026-02-16T14:03:50.953",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:48:27.307",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ROLE",
+    "LanguageID": "EN",
+    "TextDescr": "ROLE.",
+    "Inserted": "2025-12-19T13:13:56.127",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:50.733",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ROLE",
+    "LanguageID": "IT",
+    "TextDescr": "Ruolo.",
+    "Inserted": "2025-12-19T13:13:56.160",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:51.237",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ROLEDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Description",
+    "Inserted": "2021-02-07T11:29:36.337",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:39:35.903",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ROLEDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione",
+    "Inserted": "2021-02-07T11:29:36.340",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:39:39.353",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ROLEID",
+    "LanguageID": "EN",
+    "TextDescr": "Role",
+    "Inserted": "2021-02-06T23:40:40.797",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:35:20.343",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ROLEID",
+    "LanguageID": "IT",
+    "TextDescr": "Ruolo",
+    "Inserted": "2021-02-06T23:40:40.800",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:35:24.567",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ROLES",
+    "LanguageID": "EN",
+    "TextDescr": "Roles",
+    "Inserted": "2021-02-07T11:29:11.563",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:39:42.730",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ROLES",
+    "LanguageID": "IT",
+    "TextDescr": "Ruoli",
+    "Inserted": "2021-02-07T11:29:11.573",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:39:46.920",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ROWORDER",
+    "LanguageID": "EN",
+    "TextDescr": "row Order",
+    "Inserted": "2021-02-06T22:17:30.157",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:21:47.757",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ROWORDER",
+    "LanguageID": "IT",
+    "TextDescr": "Ordinamento",
+    "Inserted": "2021-02-06T22:17:30.163",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:21:52.380",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#ROWS",
+    "LanguageID": "EN",
+    "TextDescr": "Rows.",
+    "Inserted": "2026-02-16T13:45:59.757",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:51.760",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#ROWS",
+    "LanguageID": "IT",
+    "TextDescr": "Righe.",
+    "Inserted": "2026-02-16T13:45:59.760",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:52.317",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SAVE",
+    "LanguageID": "EN",
+    "TextDescr": "Save",
+    "Inserted": "2021-02-05T19:03:08.957",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:28:36.490",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SAVE",
+    "LanguageID": "IT",
+    "TextDescr": "Salva",
+    "Inserted": "2021-02-05T19:03:08.967",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:28:41.953",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SAVED-SUCCESSFULLY",
+    "LanguageID": "EN",
+    "TextDescr": "Saved successfully.",
+    "Inserted": "2026-02-16T15:20:34.213",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:56.107",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SAVED-SUCCESSFULLY",
+    "LanguageID": "IT",
+    "TextDescr": "Salvataggio avvenuto con successo.",
+    "Inserted": "2026-02-16T15:20:34.220",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:25:56.623",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SEARCH",
+    "LanguageID": "EN",
+    "TextDescr": "Search",
+    "Inserted": "2021-02-06T11:54:56.177",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:51:31.787",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SEARCH",
+    "LanguageID": "IT",
+    "TextDescr": "Cerca",
+    "Inserted": "2021-02-06T11:54:56.183",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:51:38.193",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SEARCHNAME",
+    "LanguageID": "EN",
+    "TextDescr": "Search name",
+    "Inserted": "2026-02-16T13:30:02.407",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:52.877",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SEARCHNAME",
+    "LanguageID": "IT",
+    "TextDescr": "Ricerca nome",
+    "Inserted": "2026-02-16T13:30:02.530",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:53.337",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SEARCH-TEXT",
+    "LanguageID": "EN",
+    "TextDescr": "Text to Search",
+    "Inserted": "2021-02-06T11:50:55.533",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:51:44.923",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SEARCH-TEXT",
+    "LanguageID": "IT",
+    "TextDescr": "Testo da cercare",
+    "Inserted": "2021-02-06T11:50:55.667",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:51:50.587",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SELECT-FILTER",
+    "LanguageID": "EN",
+    "TextDescr": "Select filter",
+    "Inserted": "2021-02-06T11:50:55.727",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:51:57.747",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SELECT-FILTER",
+    "LanguageID": "IT",
+    "TextDescr": "Impostare filtri di ricerca",
+    "Inserted": "2021-02-06T11:50:55.733",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:52:06.733",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SELECT-MENU",
+    "LanguageID": "EN",
+    "TextDescr": "Select menu",
+    "Inserted": "2025-12-19T13:13:56.757",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:53.873",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SELECT-MENU",
+    "LanguageID": "IT",
+    "TextDescr": "Seleziona menu",
+    "Inserted": "2025-12-19T13:13:56.783",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:54.403",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SELECT-PARENT-MENU",
+    "LanguageID": "EN",
+    "TextDescr": "Select parent menu",
+    "Inserted": "2025-12-19T13:13:56.627",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:54.850",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SELECT-PARENT-MENU",
+    "LanguageID": "IT",
+    "TextDescr": "Seleziona menu padre",
+    "Inserted": "2025-12-19T13:13:56.660",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:35:15.323",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SERVERADDRESS",
+    "LanguageID": "EN",
+    "TextDescr": "Server Address",
+    "Inserted": "2021-02-08T22:52:12.743",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.743",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SERVERADDRESS",
+    "LanguageID": "IT",
+    "TextDescr": "Indirizzo Server",
+    "Inserted": "2021-02-08T22:52:12.750",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.750",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SERVERNAME",
+    "LanguageID": "EN",
+    "TextDescr": "Server Name",
+    "Inserted": "2021-02-08T22:52:12.693",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.693",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SERVERNAME",
+    "LanguageID": "IT",
+    "TextDescr": "Nome del server",
+    "Inserted": "2021-02-08T22:52:12.700",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.700",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SETTING",
+    "LanguageID": "EN",
+    "TextDescr": "Setting",
+    "Inserted": "2026-02-16T14:31:11.270",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:33:03.270",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SETTING",
+    "LanguageID": "IT",
+    "TextDescr": "Impostazioni",
+    "Inserted": "2026-02-16T14:31:11.327",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:33:03.270",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SETTINGS",
+    "LanguageID": "EN",
+    "TextDescr": "Settings",
+    "Inserted": "2026-02-16T09:21:36.420",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:55.407",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SETTINGS",
+    "LanguageID": "IT",
+    "TextDescr": "Impostazioni",
+    "Inserted": "2026-02-16T09:21:36.427",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:56.047",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SETTINGSDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Description",
+    "Inserted": "2021-02-06T11:54:09.597",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:52:12.100",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SETTINGSDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione",
+    "Inserted": "2021-02-06T11:54:09.600",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:52:17.260",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SETTINGSID",
+    "LanguageID": "EN",
+    "TextDescr": "Settings",
+    "Inserted": "2021-02-06T11:54:09.477",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:52:24.797",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SETTINGSID",
+    "LanguageID": "IT",
+    "TextDescr": "Impostazioni",
+    "Inserted": "2021-02-06T11:54:09.590",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:52:31.147",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SETTINGSVALUE",
+    "LanguageID": "EN",
+    "TextDescr": "Value",
+    "Inserted": "2021-02-06T11:54:09.607",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:52:36.907",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SETTINGSVALUE",
+    "LanguageID": "IT",
+    "TextDescr": "Valore",
+    "Inserted": "2021-02-06T11:54:09.610",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T12:52:41.050",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SHOWMENULINE",
+    "LanguageID": "EN",
+    "TextDescr": "Show Menu line",
+    "Inserted": "2021-02-07T10:09:50.987",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:11.673",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SHOWMENULINE",
+    "LanguageID": "IT",
+    "TextDescr": "Mostra linea separazione ",
+    "Inserted": "2021-02-07T10:09:50.990",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:21.280",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SITENAME",
+    "LanguageID": "EN",
+    "TextDescr": "Site",
+    "Inserted": "2021-02-08T13:26:46.423",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:29:16.633",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SITENAME",
+    "LanguageID": "IT",
+    "TextDescr": "Url",
+    "Inserted": "2021-02-08T13:26:46.427",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:28:43.633",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SMTPPASSWORD",
+    "LanguageID": "EN",
+    "TextDescr": "SMTP Password",
+    "Inserted": "2021-02-08T13:32:09.253",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:33:26.607",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SMTPPASSWORD",
+    "LanguageID": "IT",
+    "TextDescr": "SMTP Password",
+    "Inserted": "2021-02-08T13:32:09.260",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:33:30.977",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SMTPPORT",
+    "LanguageID": "EN",
+    "TextDescr": "SMTP Port",
+    "Inserted": "2021-02-08T13:32:09.230",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:33:41.903",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SMTPPORT",
+    "LanguageID": "IT",
+    "TextDescr": "SMTP Port",
+    "Inserted": "2021-02-08T13:32:09.233",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:35:05.447",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SMTPSERVER",
+    "LanguageID": "EN",
+    "TextDescr": "SMTP Server",
+    "Inserted": "2021-02-08T13:32:09.213",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:33:56.680",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SMTPSERVER",
+    "LanguageID": "IT",
+    "TextDescr": "SMTP Server",
+    "Inserted": "2021-02-08T13:32:09.223",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:34:06.817",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SMTPUSERNAME",
+    "LanguageID": "EN",
+    "TextDescr": "SMTP Username",
+    "Inserted": "2021-02-08T13:32:09.243",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:34:28.427",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SMTPUSERNAME",
+    "LanguageID": "IT",
+    "TextDescr": "SMTP Utente",
+    "Inserted": "2021-02-08T13:32:09.250",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:34:47.497",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SUBMENU",
+    "LanguageID": "EN",
+    "TextDescr": "Submenu",
+    "Inserted": "2025-12-19T13:13:56.577",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:56.543",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SUBMENU",
+    "LanguageID": "IT",
+    "TextDescr": "Sottomenu",
+    "Inserted": "2025-12-19T13:13:56.597",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:57.083",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#SUBMENUCLASS",
+    "LanguageID": "EN",
+    "TextDescr": "Class",
+    "Inserted": "2021-02-07T10:09:50.963",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:24.630",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SUBMENUCLASS",
+    "LanguageID": "IT",
+    "TextDescr": "Icona",
+    "Inserted": "2021-02-07T10:09:50.967",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:29.527",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SUBMENUDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Description",
+    "Inserted": "2021-02-07T10:09:50.940",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:33.983",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SUBMENUDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione",
+    "Inserted": "2021-02-07T10:09:50.943",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:37.767",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SUBMENUID",
+    "LanguageID": "EN",
+    "TextDescr": "Sub Menu",
+    "Inserted": "2021-02-07T10:09:30.777",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:42.157",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SUBMENUID",
+    "LanguageID": "IT",
+    "TextDescr": "Sotto Menu",
+    "Inserted": "2021-02-07T10:09:30.890",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:46.343",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SUBMENUORDER",
+    "LanguageID": "EN",
+    "TextDescr": "Order",
+    "Inserted": "2021-02-07T10:09:50.973",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:49.750",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SUBMENUORDER",
+    "LanguageID": "IT",
+    "TextDescr": "Ordinamento",
+    "Inserted": "2021-02-07T10:09:50.977",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:53.980",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SUBMENUPAGE",
+    "LanguageID": "EN",
+    "TextDescr": "Page",
+    "Inserted": "2021-02-07T10:09:50.953",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:11:57.487",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SUBMENUPAGE",
+    "LanguageID": "IT",
+    "TextDescr": "Pagina",
+    "Inserted": "2021-02-07T10:09:50.957",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T10:12:00.543",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SURNAME",
+    "LanguageID": "EN",
+    "TextDescr": "Surname",
+    "Inserted": "2021-02-06T23:22:47.497",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:35:32.720",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#SURNAME",
+    "LanguageID": "IT",
+    "TextDescr": "Cognome",
+    "Inserted": "2021-02-06T23:22:47.503",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:00:30.270",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TABLE",
+    "LanguageID": "EN",
+    "TextDescr": "Table",
+    "Inserted": "2026-02-16T13:46:04.963",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:57.627",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLE",
+    "LanguageID": "IT",
+    "TextDescr": "Tabella",
+    "Inserted": "2026-02-16T13:46:04.967",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:58.200",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLECODE",
+    "LanguageID": "EN",
+    "TextDescr": "Table Code",
+    "Inserted": "2022-05-05T12:45:49.407",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:47:17.213",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLECODE",
+    "LanguageID": "IT",
+    "TextDescr": "Codice Tabella",
+    "Inserted": "2022-05-05T12:45:49.437",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:47:17.213",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLEDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Description",
+    "Inserted": "2021-02-06T22:17:30.137",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:21:58.320",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TABLEDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione",
+    "Inserted": "2021-02-06T22:17:30.140",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:22:03.710",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TABLEID",
+    "LanguageID": "EN",
+    "TextDescr": "Table",
+    "Inserted": "2021-02-06T22:17:30.020",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:22:08.647",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TABLEID",
+    "LanguageID": "IT",
+    "TextDescr": "Tabella",
+    "Inserted": "2021-02-06T22:17:30.127",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T23:22:11.990",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TABLEROW",
+    "LanguageID": "EN",
+    "TextDescr": "Tablerow",
+    "Inserted": "2026-02-16T13:47:42.807",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:58.703",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLEROW",
+    "LanguageID": "IT",
+    "TextDescr": "Riga tabella",
+    "Inserted": "2026-02-16T13:47:42.813",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:59.320",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLEROWDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Description",
+    "Inserted": "2022-05-05T12:46:23.563",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:47:23.773",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLEROWDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione",
+    "Inserted": "2022-05-05T12:46:23.580",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:47:23.773",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLEROWID",
+    "LanguageID": "EN",
+    "TextDescr": "Table Row",
+    "Inserted": "2021-02-07T20:11:23.950",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T20:33:42.917",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TABLEROWID",
+    "LanguageID": "IT",
+    "TextDescr": "Riga Tabella",
+    "Inserted": "2021-02-07T20:11:24.060",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T20:33:47.907",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TABLEROWS",
+    "LanguageID": "EN",
+    "TextDescr": "Table rows",
+    "Inserted": "2026-02-16T13:47:39.420",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:24:59.823",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLEROWS",
+    "LanguageID": "IT",
+    "TextDescr": "Righe tabella",
+    "Inserted": "2026-02-16T13:47:39.483",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:25:00.360",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLEROWVALUE",
+    "LanguageID": "EN",
+    "TextDescr": "Row Value",
+    "Inserted": "2021-02-07T20:11:24.067",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T20:33:55.357",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TABLEROWVALUE",
+    "LanguageID": "IT",
+    "TextDescr": "Valore riga",
+    "Inserted": "2021-02-07T20:11:24.073",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T20:34:00.427",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TABLES",
+    "LanguageID": "EN",
+    "TextDescr": "Tables",
+    "Inserted": "2026-02-16T13:45:59.727",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:48:40.827",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TABLES",
+    "LanguageID": "IT",
+    "TextDescr": "Tabelle",
+    "Inserted": "2026-02-16T13:45:59.733",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:48:40.827",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TEMPLATE-EMAIL",
+    "LanguageID": "EN",
+    "TextDescr": "Template Email",
+    "Inserted": "2021-02-08T23:07:14.617",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:07:14.617",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TEMPLATE-EMAIL",
+    "LanguageID": "IT",
+    "TextDescr": "Template Email",
+    "Inserted": "2021-02-08T23:07:14.727",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:07:14.727",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TEMPLATETEST",
+    "LanguageID": "EN",
+    "TextDescr": "Template Test",
+    "Inserted": "2022-05-05T22:16:05.970",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T22:45:20.560",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TEMPLATETEST",
+    "LanguageID": "IT",
+    "TextDescr": "Template Test",
+    "Inserted": "2022-05-05T22:16:07.063",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T22:45:20.560",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TEST-EMAIL",
+    "LanguageID": "EN",
+    "TextDescr": "Test Email",
+    "Inserted": "2021-02-08T21:49:32.723",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:02:36.720",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TEST-EMAIL",
+    "LanguageID": "IT",
+    "TextDescr": "Test Email",
+    "Inserted": "2021-02-08T21:49:32.750",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:02:41.130",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TEXT",
+    "LanguageID": "EN",
+    "TextDescr": "Text",
+    "Inserted": "2026-02-16T13:53:26.313",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:09:26.753",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TEXT",
+    "LanguageID": "IT",
+    "TextDescr": "Testo",
+    "Inserted": "2026-02-16T13:53:26.317",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:25:01.517",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TEXTDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Description",
+    "Inserted": "2021-02-04T23:39:55.283",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.283",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TEXTDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione",
+    "Inserted": "2021-02-04T23:39:55.390",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.390",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TEXTEDIT",
+    "LanguageID": "EN",
+    "TextDescr": "Translation Management",
+    "Inserted": "2021-02-04T23:43:42.043",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:33:33.783",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TEXTEDIT",
+    "LanguageID": "IT",
+    "TextDescr": "Gestione Traduzioni",
+    "Inserted": "2021-02-04T23:43:42.047",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T11:35:35.017",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TEXTID",
+    "LanguageID": "EN",
+    "TextDescr": "Text ID",
+    "Inserted": "2021-02-04T23:39:55.277",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.277",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TEXTID",
+    "LanguageID": "IT",
+    "TextDescr": "Codice Testo",
+    "Inserted": "2021-02-04T23:39:55.393",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.393",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TEXTS",
+    "LanguageID": "EN",
+    "TextDescr": "Texts",
+    "Inserted": "2026-02-16T09:39:06.850",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:09:26.753",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TEXTS",
+    "LanguageID": "IT",
+    "TextDescr": "Testi",
+    "Inserted": "2026-02-16T09:39:07.083",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:25:02.067",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TIMEAMPM",
+    "LanguageID": "EN",
+    "TextDescr": "Time AM/PM",
+    "Inserted": "2021-02-06T23:22:47.557",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:35:38.833",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TIMEAMPM",
+    "LanguageID": "IT",
+    "TextDescr": "Orario PM/AM",
+    "Inserted": "2021-02-06T23:22:47.560",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:35:46.537",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#TOO-MANY-RESULTS",
+    "LanguageID": "EN",
+    "TextDescr": "Too many result",
+    "Inserted": "2021-03-14T20:06:42.037",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T20:27:07.340",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TOO-MANY-RESULTS",
+    "LanguageID": "IT",
+    "TextDescr": "Troppi risultati",
+    "Inserted": "2021-03-14T20:06:42.160",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T20:27:07.340",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATE",
+    "LanguageID": "EN",
+    "TextDescr": "Translate",
+    "Inserted": "2026-02-16T14:03:50.690",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:33:52.883",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATE",
+    "LanguageID": "IT",
+    "TextDescr": "Traduci",
+    "Inserted": "2026-02-16T14:03:50.697",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:33:52.883",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATED",
+    "LanguageID": "EN",
+    "TextDescr": "Translated",
+    "Inserted": "2026-02-16T14:03:50.970",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:35:30.473",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATED",
+    "LanguageID": "IT",
+    "TextDescr": "Tradotti",
+    "Inserted": "2026-02-16T14:03:50.977",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:35:30.473",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATEPREVIEWDONE",
+    "LanguageID": "EN",
+    "TextDescr": "Preview Done",
+    "Inserted": "2026-02-16T14:44:39.493",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:47:14.913",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATEPREVIEWDONE",
+    "LanguageID": "IT",
+    "TextDescr": "Anteprima completata",
+    "Inserted": "2026-02-16T14:44:39.500",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:47:14.913",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATEPREVIEWHINT",
+    "LanguageID": "EN",
+    "TextDescr": "Clic to translate with AI",
+    "Inserted": "2026-02-16T14:44:39.253",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:47:58.593",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATEPREVIEWHINT",
+    "LanguageID": "IT",
+    "TextDescr": "Fare clic per tradurre le informazioni",
+    "Inserted": "2026-02-16T14:44:39.467",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:47:58.593",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATEWITHOLLAMA",
+    "LanguageID": "EN",
+    "TextDescr": "Translate text with AI",
+    "Inserted": "2026-02-16T14:03:50.547",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:30:36.303",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATEWITHOLLAMA",
+    "LanguageID": "IT",
+    "TextDescr": "Traduci con AI",
+    "Inserted": "2026-02-16T14:03:50.653",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:30:36.303",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATING",
+    "LanguageID": "EN",
+    "TextDescr": "Tranlating",
+    "Inserted": "2026-02-16T14:08:37.837",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:34:12.313",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#TRANSLATING",
+    "LanguageID": "IT",
+    "TextDescr": "Traduzione",
+    "Inserted": "2026-02-16T14:08:37.977",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:34:12.313",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#URL",
+    "LanguageID": "EN",
+    "TextDescr": "URL",
+    "Inserted": "2021-02-08T22:52:12.717",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.717",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#URL",
+    "LanguageID": "IT",
+    "TextDescr": "URL",
+    "Inserted": "2021-02-08T22:52:12.720",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T22:52:12.720",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USER",
+    "LanguageID": "EN",
+    "TextDescr": "User",
+    "Inserted": "2021-02-04T23:39:55.403",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.403",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USER",
+    "LanguageID": "IT",
+    "TextDescr": "Utente",
+    "Inserted": "2021-02-04T23:39:55.407",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-04T23:39:55.407",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USER-DASHBOARD",
+    "LanguageID": "EN",
+    "TextDescr": "User Dashboard",
+    "Inserted": "2023-04-14T12:15:55.500",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-04-14T12:16:48.337",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#USER-DASHBOARD",
+    "LanguageID": "IT",
+    "TextDescr": "Dashboard Utente",
+    "Inserted": "2023-04-14T12:15:55.510",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-04-14T12:16:48.337",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#USERID",
+    "LanguageID": "EN",
+    "TextDescr": "User",
+    "Inserted": "2021-02-06T23:22:47.477",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:35:55.840",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERID",
+    "LanguageID": "IT",
+    "TextDescr": "Utente",
+    "Inserted": "2021-02-06T23:22:47.483",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T00:36:00.270",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERNAME",
+    "LanguageID": "EN",
+    "TextDescr": "Username",
+    "Inserted": "2021-02-08T13:26:46.457",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:29:00.353",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERNAME",
+    "LanguageID": "IT",
+    "TextDescr": "Utente",
+    "Inserted": "2021-02-08T13:26:46.460",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T13:29:08.893",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERNAMEJOB",
+    "LanguageID": "EN",
+    "TextDescr": "Username Job",
+    "Inserted": "2021-02-05T16:45:21.710",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:28:48.200",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERNAMEJOB",
+    "LanguageID": "IT",
+    "TextDescr": "Utente job",
+    "Inserted": "2021-02-05T16:45:21.713",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-06T11:28:56.037",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERPROFILE",
+    "LanguageID": "EN",
+    "TextDescr": "User Profile",
+    "Inserted": "2021-02-08T23:51:26.720",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:51:26.720",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERPROFILE",
+    "LanguageID": "IT",
+    "TextDescr": "Profilo utente",
+    "Inserted": "2021-02-08T23:51:26.833",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-08T23:51:26.833",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERROLEASSIGNEDID",
+    "LanguageID": "EN",
+    "TextDescr": "Roles assigned to user",
+    "Inserted": "2021-02-07T19:50:25.013",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T19:57:34.627",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERROLEASSIGNEDID",
+    "LanguageID": "IT",
+    "TextDescr": "Ruoli assegnati all'utente",
+    "Inserted": "2021-02-07T19:50:25.050",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T19:57:41.390",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERROLES",
+    "LanguageID": "EN",
+    "TextDescr": "Roles",
+    "Inserted": "2021-03-14T21:04:16.283",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T21:04:47.970",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#USERROLES",
+    "LanguageID": "IT",
+    "TextDescr": "Ruoli",
+    "Inserted": "2021-03-14T21:04:16.287",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-03-14T21:04:47.970",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#USER-ROLES",
+    "LanguageID": "EN",
+    "TextDescr": "User Roles",
+    "Inserted": "2021-02-07T19:31:58.617",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T19:57:16.413",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USER-ROLES",
+    "LanguageID": "IT",
+    "TextDescr": "Ruoli utente",
+    "Inserted": "2021-02-07T19:31:58.727",
+    "InsertedBy": "desktop-teu65i0\\mauro",
+    "Modified": "2021-02-07T19:57:25.837",
+    "ModifiedBy": "desktop-teu65i0\\mauro"
+  },
+  {
+    "TextID": "#USERS",
+    "LanguageID": "EN",
+    "TextDescr": "Users",
+    "Inserted": "2026-02-16T13:30:02.567",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:49:13.483",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#USERS",
+    "LanguageID": "IT",
+    "TextDescr": "Utenti",
+    "Inserted": "2026-02-16T13:30:02.570",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:49:13.483",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#VIEW",
+    "LanguageID": "EN",
+    "TextDescr": "View",
+    "Inserted": "2023-04-14T12:15:55.523",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-04-14T12:16:54.237",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#VIEW",
+    "LanguageID": "IT",
+    "TextDescr": "Visualizza",
+    "Inserted": "2023-04-14T12:15:55.533",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2023-04-14T12:16:54.237",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#WELCOME",
+    "LanguageID": "EN",
+    "TextDescr": "Welcome.",
+    "Inserted": "2026-02-16T09:21:00.670",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:25:04.240",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#WELCOME",
+    "LanguageID": "IT",
+    "TextDescr": "Benvenuti.",
+    "Inserted": "2026-02-16T09:21:00.780",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:25:04.727",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#WELCOME-MESSAGE",
+    "LanguageID": "EN",
+    "TextDescr": "WELCOME TO OUR SERVICES.",
+    "Inserted": "2026-02-16T09:21:00.793",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:09:26.753",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#WELCOME-MESSAGE",
+    "LanguageID": "IT",
+    "TextDescr": "Messaggio di benvenuto.",
+    "Inserted": "2026-02-16T09:21:00.797",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T14:25:05.370",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "TextID": "#EMAILTEMPLATE",
+    "LanguageID": "EN",
+    "TextDescr": "Email Template",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATES",
+    "LanguageID": "EN",
+    "TextDescr": "Email Templates",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATETYPE",
+    "LanguageID": "EN",
+    "TextDescr": "Template Type",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATETYPES",
+    "LanguageID": "EN",
+    "TextDescr": "Template Types",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATEFIELD",
+    "LanguageID": "EN",
+    "TextDescr": "Template Field",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATEFIELDS",
+    "LanguageID": "EN",
+    "TextDescr": "Template Fields",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATEID",
+    "LanguageID": "EN",
+    "TextDescr": "ID",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATETYPEID",
+    "LanguageID": "EN",
+    "TextDescr": "Type ID",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATETYPEDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Type Description",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATEFIELDID",
+    "LanguageID": "EN",
+    "TextDescr": "Field ID",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATESUBJECT",
+    "LanguageID": "EN",
+    "TextDescr": "Subject",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATEBODY",
+    "LanguageID": "EN",
+    "TextDescr": "Body",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#AVAILABLEFIELDS",
+    "LanguageID": "EN",
+    "TextDescr": "Available Fields",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#CLICKTOINSERTFIELD",
+    "LanguageID": "EN",
+    "TextDescr": "Click a field to insert it",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#MANAGEFIELDS",
+    "LanguageID": "EN",
+    "TextDescr": "Manage Fields",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#MANAGETYPES",
+    "LanguageID": "EN",
+    "TextDescr": "Manage Types",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDTABLE",
+    "LanguageID": "EN",
+    "TextDescr": "Table",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDNAME",
+    "LanguageID": "EN",
+    "TextDescr": "Field",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Description",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#PLACEHOLDER",
+    "LanguageID": "EN",
+    "TextDescr": "Placeholder",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDFORMATINFO",
+    "LanguageID": "EN",
+    "TextDescr": "Format: {{Table.Field}}",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#NOFIELDSDEFINED",
+    "LanguageID": "EN",
+    "TextDescr": "No fields defined yet. Use Manage Fields.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SUBJECTPLACEHOLDER",
+    "LanguageID": "EN",
+    "TextDescr": "Enter the email subject...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#BODYPLACEHOLDER",
+    "LanguageID": "EN",
+    "TextDescr": "Compose your email body here...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDSDEFINITIONINFO",
+    "LanguageID": "EN",
+    "TextDescr": "These fields appear in the editor sidebar. Click to insert {{Table.Field}} placeholders.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDHELPINFO",
+    "LanguageID": "EN",
+    "TextDescr": "How to use fields",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDHELPTEXT",
+    "LanguageID": "EN",
+    "TextDescr": "Define available merge fields that users can insert into email templates.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDTABLEEXAMPLE",
+    "LanguageID": "EN",
+    "TextDescr": "The source table name (e.g. AppUser, App)",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDNAMEEXAMPLE",
+    "LanguageID": "EN",
+    "TextDescr": "The column name (e.g. CompleteName, Email)",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDDESCREXAMPLE",
+    "LanguageID": "EN",
+    "TextDescr": "Human-readable label shown in the editor sidebar",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDDESCRPLACEHOLDER",
+    "LanguageID": "EN",
+    "TextDescr": "e.g. Full Name, Email Address",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDFORMATEXAMPLE",
+    "LanguageID": "EN",
+    "TextDescr": "Example",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#CONFIRMDISABLE",
+    "LanguageID": "EN",
+    "TextDescr": "Are you sure you want to disable this record?",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DISABLE",
+    "LanguageID": "EN",
+    "TextDescr": "Disable",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DISABLED",
+    "LanguageID": "EN",
+    "TextDescr": "Record disabled successfully.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#APPUSER-GRID",
+    "LanguageID": "EN",
+    "TextDescr": "User Role Grid",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#APPUSER-GRID",
+    "LanguageID": "IT",
+    "TextDescr": "Griglia Ruoli Utenti",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SYNC-DATA",
+    "LanguageID": "EN",
+    "TextDescr": "Sync Data",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SYNC-DATA",
+    "LanguageID": "IT",
+    "TextDescr": "Sincronizza Dati",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SYNC-DATA-RESULT",
+    "LanguageID": "EN",
+    "TextDescr": "{0} user(s) updated from People system.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SYNC-DATA-RESULT",
+    "LanguageID": "IT",
+    "TextDescr": "{0} utente/i aggiornato/i dal sistema People.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#MULTISELECT-HINT",
+    "LanguageID": "EN",
+    "TextDescr": "Hold Ctrl to select multiple",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#MULTISELECT-HINT",
+    "LanguageID": "IT",
+    "TextDescr": "Tieni premuto Ctrl per selezione multipla",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATES",
+    "LanguageID": "IT",
+    "TextDescr": "Template Email",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATETYPE",
+    "LanguageID": "IT",
+    "TextDescr": "Tipo Template",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATETYPES",
+    "LanguageID": "IT",
+    "TextDescr": "Tipi Template",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATEFIELD",
+    "LanguageID": "IT",
+    "TextDescr": "Campo Template",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATEFIELDS",
+    "LanguageID": "IT",
+    "TextDescr": "Campi Template",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATEID",
+    "LanguageID": "IT",
+    "TextDescr": "ID",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATETYPEID",
+    "LanguageID": "IT",
+    "TextDescr": "ID Tipo",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATETYPEDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione Tipo",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATEFIELDID",
+    "LanguageID": "IT",
+    "TextDescr": "ID Campo",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATESUBJECT",
+    "LanguageID": "IT",
+    "TextDescr": "Oggetto",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILTEMPLATEBODY",
+    "LanguageID": "IT",
+    "TextDescr": "Corpo",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#AVAILABLEFIELDS",
+    "LanguageID": "IT",
+    "TextDescr": "Campi Disponibili",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#CLICKTOINSERTFIELD",
+    "LanguageID": "IT",
+    "TextDescr": "Clicca un campo per inserirlo",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#MANAGEFIELDS",
+    "LanguageID": "IT",
+    "TextDescr": "Gestisci Campi",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#MANAGETYPES",
+    "LanguageID": "IT",
+    "TextDescr": "Gestisci Tipi",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDTABLE",
+    "LanguageID": "IT",
+    "TextDescr": "Tabella",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDNAME",
+    "LanguageID": "IT",
+    "TextDescr": "Campo",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#PLACEHOLDER",
+    "LanguageID": "IT",
+    "TextDescr": "Segnaposto",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDFORMATINFO",
+    "LanguageID": "IT",
+    "TextDescr": "Formato: {{Tabella.Campo}}",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#NOFIELDSDEFINED",
+    "LanguageID": "IT",
+    "TextDescr": "Nessun campo definito. Usa Gestisci Campi.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SUBJECTPLACEHOLDER",
+    "LanguageID": "IT",
+    "TextDescr": "Inserisci l'oggetto dell'email...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#BODYPLACEHOLDER",
+    "LanguageID": "IT",
+    "TextDescr": "Scrivi il corpo dell'email qui...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDSDEFINITIONINFO",
+    "LanguageID": "IT",
+    "TextDescr": "Questi campi appaiono nella barra laterale. Clicca per inserire il segnaposto {{Tabella.Campo}}.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDHELPINFO",
+    "LanguageID": "IT",
+    "TextDescr": "Come usare i campi",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDHELPTEXT",
+    "LanguageID": "IT",
+    "TextDescr": "Definisci i campi disponibili che gli utenti possono inserire nei template email.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDTABLEEXAMPLE",
+    "LanguageID": "IT",
+    "TextDescr": "Il nome della tabella sorgente (es. AppUser, App)",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDNAMEEXAMPLE",
+    "LanguageID": "IT",
+    "TextDescr": "Il nome della colonna (es. CompleteName, Email)",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDDESCREXAMPLE",
+    "LanguageID": "IT",
+    "TextDescr": "Etichetta leggibile mostrata nella barra laterale",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDDESCRPLACEHOLDER",
+    "LanguageID": "IT",
+    "TextDescr": "es. Nome Completo, Indirizzo Email",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FIELDFORMATEXAMPLE",
+    "LanguageID": "IT",
+    "TextDescr": "Esempio",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#CONFIRMDISABLE",
+    "LanguageID": "IT",
+    "TextDescr": "Sei sicuro di voler disabilitare questo record?",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DISABLE",
+    "LanguageID": "IT",
+    "TextDescr": "Disabilita",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DISABLED",
+    "LanguageID": "IT",
+    "TextDescr": "Record disabilitato con successo.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#USERSETTINGID",
+    "LanguageID": "EN",
+    "TextDescr": "Setting ID",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#USERSETTINGID",
+    "LanguageID": "IT",
+    "TextDescr": "ID Impostazione",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#USERSETTINGDESCRIPTION",
+    "LanguageID": "EN",
+    "TextDescr": "Setting Description",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#USERSETTINGDESCRIPTION",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione Impostazione",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ISLINK",
+    "LanguageID": "EN",
+    "TextDescr": "Is Link",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ISLINK",
+    "LanguageID": "IT",
+    "TextDescr": "È un link",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DATEFROM",
+    "LanguageID": "EN",
+    "TextDescr": "Date From",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DATEFROM",
+    "LanguageID": "IT",
+    "TextDescr": "Data Da",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DATETO",
+    "LanguageID": "EN",
+    "TextDescr": "Date To",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DATETO",
+    "LanguageID": "IT",
+    "TextDescr": "Data A",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILRESENT",
+    "LanguageID": "EN",
+    "TextDescr": "Email resent successfully.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILRESENT",
+    "LanguageID": "IT",
+    "TextDescr": "Email reinviata con successo.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SAVED",
+    "LanguageID": "EN",
+    "TextDescr": "Saved successfully.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SAVED",
+    "LanguageID": "IT",
+    "TextDescr": "Salvato con successo.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#CHECK-ENABLED-API-ERROR",
+    "LanguageID": "EN",
+    "TextDescr": "An error occurred. Please try again.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#CHECK-ENABLED-API-ERROR",
+    "LanguageID": "IT",
+    "TextDescr": "Si è verificato un errore. Riprova.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#USER-ALREADY-EXISTS",
+    "LanguageID": "EN",
+    "TextDescr": "User already exists.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#USER-ALREADY-EXISTS",
+    "LanguageID": "IT",
+    "TextDescr": "L'utente esiste già.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#PASSWORD-MISMATCH",
+    "LanguageID": "EN",
+    "TextDescr": "Passwords do not match.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#PASSWORD-MISMATCH",
+    "LanguageID": "IT",
+    "TextDescr": "Le password non coincidono.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#PASSWORD-MIN-LENGTH",
+    "LanguageID": "EN",
+    "TextDescr": "Password must be at least 6 characters.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#PASSWORD-MIN-LENGTH",
+    "LanguageID": "IT",
+    "TextDescr": "La password deve essere di almeno 6 caratteri.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#LOADING",
+    "LanguageID": "EN",
+    "TextDescr": "Loading...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#LOADING",
+    "LanguageID": "IT",
+    "TextDescr": "Caricamento...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#NO-RESULTS",
+    "LanguageID": "EN",
+    "TextDescr": "No results found.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#NO-RESULTS",
+    "LanguageID": "IT",
+    "TextDescr": "Nessun risultato trovato.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#COMPANY",
+    "LanguageID": "EN",
+    "TextDescr": "Company",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#COMPANY",
+    "LanguageID": "IT",
+    "TextDescr": "Azienda",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ADD",
+    "LanguageID": "EN",
+    "TextDescr": "Add",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ADD",
+    "LanguageID": "IT",
+    "TextDescr": "Aggiungi",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#TYPE-TO-SEARCH",
+    "LanguageID": "EN",
+    "TextDescr": "Type to search for a user...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#TYPE-TO-SEARCH",
+    "LanguageID": "IT",
+    "TextDescr": "Digita per cercare un utente...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#NO-ROLES",
+    "LanguageID": "EN",
+    "TextDescr": "No roles assigned.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#NO-ROLES",
+    "LanguageID": "IT",
+    "TextDescr": "Nessun ruolo assegnato.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILDETAIL",
+    "LanguageID": "EN",
+    "TextDescr": "Email Detail",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMAILDETAIL",
+    "LanguageID": "IT",
+    "TextDescr": "Dettaglio Email",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#PENDING",
+    "LanguageID": "EN",
+    "TextDescr": "Pending",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#PENDING",
+    "LanguageID": "IT",
+    "TextDescr": "In attesa",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ATTACHMENTS",
+    "LanguageID": "EN",
+    "TextDescr": "Attachments",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ATTACHMENTS",
+    "LanguageID": "IT",
+    "TextDescr": "Allegati",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#RESEND",
+    "LanguageID": "EN",
+    "TextDescr": "Resend",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#RESEND",
+    "LanguageID": "IT",
+    "TextDescr": "Reinvia",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#CONFIRMRESEND",
+    "LanguageID": "EN",
+    "TextDescr": "Are you sure you want to resend this email?",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#CONFIRMRESEND",
+    "LanguageID": "IT",
+    "TextDescr": "Sei sicuro di voler reinviare questa email?",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FILTER",
+    "LanguageID": "EN",
+    "TextDescr": "Filter",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FILTER",
+    "LanguageID": "IT",
+    "TextDescr": "Filtro",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SEARCHPLACEHOLDER",
+    "LanguageID": "EN",
+    "TextDescr": "Search...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SEARCHPLACEHOLDER",
+    "LanguageID": "IT",
+    "TextDescr": "Cerca...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#RECORDS",
+    "LanguageID": "EN",
+    "TextDescr": "records",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#RECORDS",
+    "LanguageID": "IT",
+    "TextDescr": "record",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#YES",
+    "LanguageID": "EN",
+    "TextDescr": "Yes",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#YES",
+    "LanguageID": "IT",
+    "TextDescr": "Sì",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SELECT",
+    "LanguageID": "EN",
+    "TextDescr": "Select",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SELECT",
+    "LanguageID": "IT",
+    "TextDescr": "Seleziona",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ALL",
+    "LanguageID": "EN",
+    "TextDescr": "All",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ALL",
+    "LanguageID": "IT",
+    "TextDescr": "Tutti",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#CONFIRM",
+    "LanguageID": "EN",
+    "TextDescr": "Confirm",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#CONFIRM",
+    "LanguageID": "IT",
+    "TextDescr": "Conferma",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SLOOKUP",
+    "LanguageID": "EN",
+    "TextDescr": "Lookup Tables",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SLOOKUP",
+    "LanguageID": "IT",
+    "TextDescr": "Tabelle di Lookup",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SLOOKUPINFO",
+    "LanguageID": "EN",
+    "TextDescr": "Manage all s_* small lookup tables used throughout the application.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SLOOKUPINFO",
+    "LanguageID": "IT",
+    "TextDescr": "Gestisci tutte le piccole tabelle di lookup s_* usate nell'applicazione.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#TOTAL",
+    "LanguageID": "EN",
+    "TextDescr": "total",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#TOTAL",
+    "LanguageID": "IT",
+    "TextDescr": "totale",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ENABLED",
+    "LanguageID": "EN",
+    "TextDescr": "enabled",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ENABLED",
+    "LanguageID": "IT",
+    "TextDescr": "abilitati",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#TOTALDOCUMENTS",
+    "LanguageID": "EN",
+    "TextDescr": "Total Documents",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#TOTALDOCUMENTS",
+    "LanguageID": "IT",
+    "TextDescr": "Documenti Totali",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#TOTALSIZE",
+    "LanguageID": "EN",
+    "TextDescr": "Total Size",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#TOTALSIZE",
+    "LanguageID": "IT",
+    "TextDescr": "Dimensione Totale",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SUMMARYBYTYPE",
+    "LanguageID": "EN",
+    "TextDescr": "Summary by Type",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SUMMARYBYTYPE",
+    "LanguageID": "IT",
+    "TextDescr": "Riepilogo per Tipo",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ENTITYTYPE",
+    "LanguageID": "EN",
+    "TextDescr": "Entity Type",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ENTITYTYPE",
+    "LanguageID": "IT",
+    "TextDescr": "Tipo Entità",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ENTITYID",
+    "LanguageID": "EN",
+    "TextDescr": "Entity ID",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ENTITYID",
+    "LanguageID": "IT",
+    "TextDescr": "ID Entità",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ACTIVE",
+    "LanguageID": "EN",
+    "TextDescr": "Active",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ACTIVE",
+    "LanguageID": "IT",
+    "TextDescr": "Attivo",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ACCEPTED",
+    "LanguageID": "EN",
+    "TextDescr": "Accepted",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ACCEPTED",
+    "LanguageID": "IT",
+    "TextDescr": "Accettato",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#REJECTED",
+    "LanguageID": "EN",
+    "TextDescr": "Rejected",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#REJECTED",
+    "LanguageID": "IT",
+    "TextDescr": "Rifiutato",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#OBSOLETE",
+    "LanguageID": "EN",
+    "TextDescr": "Obsolete",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#OBSOLETE",
+    "LanguageID": "IT",
+    "TextDescr": "Obsoleto",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SEARCHDOCUMENTS",
+    "LanguageID": "EN",
+    "TextDescr": "Search Documents",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SEARCHDOCUMENTS",
+    "LanguageID": "IT",
+    "TextDescr": "Cerca Documenti",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#STATUS",
+    "LanguageID": "EN",
+    "TextDescr": "Status",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#STATUS",
+    "LanguageID": "IT",
+    "TextDescr": "Stato",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#KEYWORD",
+    "LanguageID": "EN",
+    "TextDescr": "Keyword",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#KEYWORD",
+    "LanguageID": "IT",
+    "TextDescr": "Parola chiave",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FILENAMEORLABEL",
+    "LanguageID": "EN",
+    "TextDescr": "File name or label...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FILENAMEORLABEL",
+    "LanguageID": "IT",
+    "TextDescr": "Nome file o etichetta...",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FILENAME",
+    "LanguageID": "EN",
+    "TextDescr": "File Name",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#FILENAME",
+    "LanguageID": "IT",
+    "TextDescr": "Nome File",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#LABEL",
+    "LanguageID": "EN",
+    "TextDescr": "Label",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#LABEL",
+    "LanguageID": "IT",
+    "TextDescr": "Etichetta",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SIZE",
+    "LanguageID": "EN",
+    "TextDescr": "Size",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SIZE",
+    "LanguageID": "IT",
+    "TextDescr": "Dimensione",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DOWNLOAD",
+    "LanguageID": "EN",
+    "TextDescr": "Download",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DOWNLOAD",
+    "LanguageID": "IT",
+    "TextDescr": "Scarica",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ACTIONS",
+    "LanguageID": "EN",
+    "TextDescr": "Actions",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ACTIONS",
+    "LanguageID": "IT",
+    "TextDescr": "Azioni",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SELECTFILE",
+    "LanguageID": "EN",
+    "TextDescr": "Select File",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SELECTFILE",
+    "LanguageID": "IT",
+    "TextDescr": "Seleziona File",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#OPTIONAL",
+    "LanguageID": "EN",
+    "TextDescr": "Optional",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#OPTIONAL",
+    "LanguageID": "IT",
+    "TextDescr": "Facoltativo",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#UPLOAD",
+    "LanguageID": "EN",
+    "TextDescr": "Upload",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#UPLOAD",
+    "LanguageID": "IT",
+    "TextDescr": "Carica",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#NODOCUMENTSFOUND",
+    "LanguageID": "EN",
+    "TextDescr": "No documents found.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#NODOCUMENTSFOUND",
+    "LanguageID": "IT",
+    "TextDescr": "Nessun documento trovato.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#PLEASESELECTFILE",
+    "LanguageID": "EN",
+    "TextDescr": "Please select a file to upload.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#PLEASESELECTFILE",
+    "LanguageID": "IT",
+    "TextDescr": "Seleziona un file da caricare.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#UPLOADSUCCESS",
+    "LanguageID": "EN",
+    "TextDescr": "File uploaded successfully.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#UPLOADSUCCESS",
+    "LanguageID": "IT",
+    "TextDescr": "File caricato con successo.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#UPLOADERROR",
+    "LanguageID": "EN",
+    "TextDescr": "An error occurred during upload.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#UPLOADERROR",
+    "LanguageID": "IT",
+    "TextDescr": "Si è verificato un errore durante il caricamento.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#LOADERROR",
+    "LanguageID": "EN",
+    "TextDescr": "Failed to load documents.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#LOADERROR",
+    "LanguageID": "IT",
+    "TextDescr": "Caricamento documenti non riuscito.",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#WARNING",
+    "LanguageID": "EN",
+    "TextDescr": "Warning",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#WARNING",
+    "LanguageID": "IT",
+    "TextDescr": "Attenzione",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SUCCESS",
+    "LanguageID": "EN",
+    "TextDescr": "Success",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SUCCESS",
+    "LanguageID": "IT",
+    "TextDescr": "Successo",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ERROR",
+    "LanguageID": "EN",
+    "TextDescr": "Error",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ERROR",
+    "LanguageID": "IT",
+    "TextDescr": "Errore",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SHOWONHOME",
+    "LanguageID": "EN",
+    "TextDescr": "Show on Home",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#SHOWONHOME",
+    "LanguageID": "IT",
+    "TextDescr": "Mostra in Home",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DOCUMENTS",
+    "LanguageID": "EN",
+    "TextDescr": "Documents",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DOCUMENTS",
+    "LanguageID": "IT",
+    "TextDescr": "Documenti",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DOCUMENTSTATUS",
+    "LanguageID": "EN",
+    "TextDescr": "Document Status",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DOCUMENTSTATUS",
+    "LanguageID": "IT",
+    "TextDescr": "Stato Documento",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ENTITYTYPES",
+    "LanguageID": "EN",
+    "TextDescr": "Entity Types",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#ENTITYTYPES",
+    "LanguageID": "IT",
+    "TextDescr": "Tipi di Entità",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#APPCOMPANY",
+    "LanguageID": "EN",
+    "TextDescr": "Companies",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#APPCOMPANY",
+    "LanguageID": "IT",
+    "TextDescr": "Aziende",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#COMPANYDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Company Description",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#COMPANYDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Descrizione Azienda",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#LOCATIONDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Location",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#LOCATIONDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Sede",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DEPARTMENTDESCR",
+    "LanguageID": "EN",
+    "TextDescr": "Department",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#DEPARTMENTDESCR",
+    "LanguageID": "IT",
+    "TextDescr": "Reparto",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMPLOYEEJOBDESCRIPTION",
+    "LanguageID": "EN",
+    "TextDescr": "Job Description",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#EMPLOYEEJOBDESCRIPTION",
+    "LanguageID": "IT",
+    "TextDescr": "Mansione",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#COMPANYID-EXISTS",
+    "LanguageID": "EN",
+    "TextDescr": "Company ID already exists",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "TextID": "#COMPANYID-EXISTS",
+    "LanguageID": "IT",
+    "TextDescr": "Il codice azienda esiste già",
+    "Inserted": "2026-02-23T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-23T00:00:00.000",
+    "ModifiedBy": "system"
+  }
+]

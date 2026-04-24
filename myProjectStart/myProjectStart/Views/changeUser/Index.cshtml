@@ -1,0 +1,25 @@
+﻿@model myProjectStart.ViewModels.ChangeUserViewModel
+
+@using (Html.BeginForm())
+{
+    <div class="row">
+        <div class="col-lg-6 col-sm-6 col-xs-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">@("#CHANGE-USER".Translate())</h6>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+
+                        @Html.DropDownListFor(x => x.username, Model.Users, "", new { @class = "form-control" })
+
+                        <span class="input-group-btn">
+                            <button class="btn btn-success" type="submit">@("#CHANGE".Translate())</button>
+                        </span>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

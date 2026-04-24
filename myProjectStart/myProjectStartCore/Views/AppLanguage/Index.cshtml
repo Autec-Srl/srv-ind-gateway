@@ -1,0 +1,39 @@
+@model IEnumerable<myProjectStartCore.Models.AppLanguage>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="m-0 fw-bold text-primary">@("#LANGUAGES".Translate())</h6>
+                <a asp-action="Create" asp-controller="AppLanguage" class="btn btn-primary btn-sm">
+                    <i class="ri-add-line"></i> @("#NEW".Translate())
+                </a>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-bordered shadow datatable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th></th>
+                            <th>@Html.DisplayNameFor(model => model.First().LanguageID)</th>
+                            <th>@Html.DisplayNameFor(model => model.First().LanguageDescr)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    <a asp-action="Edit" asp-controller="AppLanguage" asp-route-id="@item.LanguageID" class="btn btn-warning btn-sm">
+                                        <i class="ri-pencil-line"></i> @("#EDIT".Translate())
+                                    </a>
+                                </td>
+                                <td>@Html.DisplayFor(modelItem => item.LanguageID)</td>
+                                <td>@Html.DisplayFor(modelItem => item.LanguageDescr)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

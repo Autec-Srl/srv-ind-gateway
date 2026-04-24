@@ -1,0 +1,73 @@
+@model myProjectStartCore.ViewModels.LoginViewModel
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>myProjectStartCore - Login</title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/lib/remixicon/remixicon.css" rel="stylesheet">
+    <link href="~/lib/nunito-font/nunito.css" rel="stylesheet">
+    <link href="~/css/autec.css" rel="stylesheet" />
+    <script>
+        (function () {
+            var theme = localStorage.getItem('autec-theme') || 'dark';
+            if (theme === 'dark') {
+                document.documentElement.style.background = '#0a0a1a';
+            }
+        })();
+    </script>
+</head>
+<body class="autec-login-body">
+    <div class="container">
+        <form method="post" asp-action="Login" asp-controller="Auth">
+            <div class="row justify-content-center">
+                <div class="col-xl-6 col-lg-7 col-md-9">
+                    <div class="card autec-login-card o-hidden border-0 shadow-lg my-5">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <img src="~/img/logo_yellow.svg" class="autec-login-logo" onerror="this.src='/img/logo.png'; this.onerror=null;" />
+                            </div>
+                            <hr />
+                            <h4 class="text-center mb-4" style="color: var(--text-primary);">Access myProjectStartCore</h4>
+                            <hr />
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="username" name="username" placeholder="Username or email" value="@Model.username" autocomplete="username">
+                            </div>
+                            <div class="mb-3">
+                                <input type="password" class="form-control" id="password" name="password" placeholder="Password">
+                            </div>
+                            @if (!string.IsNullOrEmpty(Model.Error))
+                            {
+                                <div class="text-center mb-3">
+                                    <span class="text-danger fw-bold">@Model.Error</span>
+                                </div>
+                            }
+                            <button type="submit" class="btn btn-primary w-100 mb-2">
+                                <i class="ri-login-box-line"></i> Login
+                            </button>
+                            <hr />
+                            <a href="/Auth/WindowsLogin" class="btn btn-outline-secondary w-100">
+                                <i class="ri-windows-line"></i> Login with Windows
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            var theme = localStorage.getItem('autec-theme') || 'dark';
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+            } else {
+                document.body.classList.add('light-theme');
+            }
+            document.documentElement.style.background = '';
+        })();
+    </script>
+</body>
+</html>

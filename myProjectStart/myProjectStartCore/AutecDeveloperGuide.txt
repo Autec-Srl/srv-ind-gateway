@@ -1,0 +1,480 @@
+
+How to develop in AUTEC (.NET 10 Core) - 21-02-2026
+
+=== TECHNOLOGY STACK ===
+ - ASP.NET Core 10 with C# MVC
+ - Entity Framework Core (Code First) with SQL Server
+ - Html5, Bootstrap 5, JavaScript, jQuery 3.7.1, CSS3
+ - Remix Icons (remixicon) for all iconography (ri-* classes)
+ - Quill.js for rich text editing
+ - DataTables for table pagination and search
+ - JWT Authentication with Windows Auth (Negotiate) as login method
+ - NLog for structured logging to database
+ - MailKit for sending emails
+
+=== CORE PRINCIPLES ===
+ - Users have multiple roles. Each controller or method can be authorized to only one role.
+ - App uses server-side Session (ISession via IHttpContextAccessor). Add more variables if necessary.
+ - Important: We NEVER delete data from the database. We use the isEnabled field to disable data.
+   In case somebody deletes data we set isEnabled = false.
+ - All tables have 4 audit fields: Inserted, InsertedBy, Modified, ModifiedBy.
+   These are set automatically by AppDbContext.SaveChanges() override via the IDataUpdated interface.
+   When adding a new row: Modified and ModifiedBy have the same value as Inserted and InsertedBy.
+   When modifying a row: only Modified and ModifiedBy are updated.
+ - Little tables: for tables with few records that normally have ID and descr, use tables s_Xxxxx
+   (s_ is for small). Don't write enums manually, add small tables and link them to the main table.
+   Small tables normally have: ID, descr, rowOrder (int with sort value), isEnabled, and the 4 audit fields.
+   All s_* tables are managed through the single SLookupController (/SLookup), accessible from the Admin menu.
+   When adding a new s_* table:
+   1. Create the model class in Models/ (e.g. SMyLookup.cs) implementing IDataUpdated with the standard fields.
+   2. Add DbSet<SMyLookup> to AppDbContext and configure Fluent API (ToTable("s_MyLookup")).
+   3. Add the Index, Create, Edit, and Disable actions to SLookupController.
+   4. Add the new table card to the SLookupController.Index() method (add a new SLookupTableItem to the list).
+   5. Create specific views in Views/SLookup/: MyLookupIndex.cshtml and MyLookupEdit.cshtml.
+   6. Add seed data as .json files in SQL/ folder AND update SQL/demodata.sql for SQL Server.
+   7. No separate AppMenu entry needed — the table is accessed via the existing SLookup menu entry.
+
+=== DATA TABLES (existing) ===
+ - App: contains the name of the app, SMTP config, and other global settings
+ - AppSettings: Application settings as key-value pairs
+ - AppSettingsUser: List of per-user setting definitions
+ - AppUser: Contains user data (identity, preferences, locale settings)
+ - AppUserSettings: Contains per-user setting values linked to AppSettingsUser
+ - AppUserRole: Contains the role assignments for each user
+ - AppMenu / AppMenuDetail: Menu items with roles; menu is generated dynamically according to user roles
+ - AppLanguage / AppText: Multi-language translation system
+ - AppTable / AppTableRow: Generic lookup/reference tables
+ - AppEmail / AppEmailAttachment: Email queue and log
+ - AppDashboard / AppDashboardLog / AppDashboardUser: Dashboard management
+ - s_EmailTemplateType: Small lookup — email template type classification
+ - s_EmailTemplateField: Small lookup — available merge fields for email templates
+ - s_DocumentStatus: Small lookup — document lifecycle status (Active, Accepted, Rejected, Obsolete, Disabled)
+ - s_EntityType: Small lookup — registry of entity types that can own documents (AppUser, Contract, Invoice, ...)
+ - AppDocument: Tracks every uploaded file with metadata, FK to s_EntityType and s_DocumentStatus, audit fields
+
+=== FILE UPLOAD / DOCUMENT STORAGE ===
+The app has a reusable document upload infrastructure. Any module can attach documents to any entity.
+
+How it works:
+ - Files are stored on disk under App.AppDataPath (configured in the App table, read via CodeUtil.GetAPPDATA()).
+ - Each file is saved with a GUID-based name (prevents directory traversal and enumeration).
+ - Every file has a row in AppDocument tracking: original name, stored name, subfolder, label, status, size, MIME type.
+ - Files are NEVER placed in wwwroot. Downloads go through AppDocumentController.Download(id) which enforces auth.
+ - File type and size limits are configured in appsettings.json under "FileUpload":
+     "FileUpload": { "MaxFileSizeBytes": 10485760, "AllowedExtensions": [".pdf",".docx",".xlsx",".png",".jpg",".jpeg"] }
+ - A virus-scan hook exists in AppDocumentService.ScanAsync(). Default returns true. Swap for real AV as needed.
+ - Azure Blob Storage stub is commented out in AppDocumentService with // TODO: replace with Azure BlobServiceClient.
+
+Linking documents to an entity:
+ - AppDocument uses a polymorphic link: EntityTypeID (FK → s_EntityType) + EntityID (string = PK of owning record).
+ - To add a new entity type (e.g. "PurchaseOrder"), add one row to s_EntityType via Admin > Lookup Tables. No code change needed.
+ - EntityID is stored as string so it works with int, GUID, or composite PKs.
+
+Document status lifecycle:
+ - Managed via s_DocumentStatus (Admin > Lookup Tables). Default on upload: Active (ID=1).
+ - Status can be changed inline in the partial view via dropdown → AJAX POST /AppDocument/SetStatus.
+ - Status badge colors: Active=bg-secondary, Accepted=bg-success, Rejected=bg-danger, Obsolete=bg-warning, Disabled=bg-dark.
+
+Using the reusable partial view in any module:
+ Drop one line into any detail view (Razor):
+
+   @await Html.PartialAsync("_AppDocumentUpload", new AppDocumentUploadViewModel {
+       EntityTypeID = 2,   // row ID from s_EntityType (e.g. 2 = "Contract")
+       EntityID     = Model.ContractID.ToString(),
+       SubFolder    = "contracts"  // subfolder inside AppDataPath; leave empty for root
+   })
+
+ The partial renders: file input + label field + upload button + progress bar + file list with download,
+ status badge, inline status dropdown, and disable (trash) button. All feedback uses showMessageModal().
+
+Service interface (AppsCore/AppDocumentService.cs):
+   IAppDocumentService.UploadAsync(file, entityTypeID, entityID, subFolder, documentLabel)
+   IAppDocumentService.DownloadAsync(documentID)
+   IAppDocumentService.GetListAsync(entityTypeID, entityID)
+   IAppDocumentService.DisableAsync(documentID)
+   IAppDocumentService.SetStatusAsync(documentID, statusID)
+   IAppDocumentService.ScanAsync(fileStream)  // virus scan hook
+
+Controller endpoints:
+   [USER]  POST /AppDocument/Upload        — upload a file, returns JSON { success, documentID, fileName }
+   [USER]  GET  /AppDocument/Download/{id} — stream file with Content-Disposition: attachment
+   [USER]  POST /AppDocument/Disable       — soft disable (isEnabled=false), returns JSON
+   [USER]  POST /AppDocument/SetStatus     — change status, returns JSON { success, statusDescr, badgeClass }
+   [USER]  GET  /AppDocument/List          — list for entityTypeID+entityID, used by partial view
+   [ADMIN] GET  /AppDocument/Index         — admin dashboard: stats per entity type + search
+   [ADMIN] GET  /AppDocument/Search        — AJAX search endpoint used by admin DataTable
+
+Admin dashboard (/AppDocument):
+   Shows total document count, total disk size, count per entity type (Active/Accepted/Rejected/Obsolete/Disabled),
+   and a searchable DataTable filtered by entity type, status, and keyword.
+   Accessible from Admin menu > Documents.
+
+When adding a new module that needs documents:
+   1. Add a row to s_EntityType via Admin > Lookup Tables (e.g. "PurchaseOrder", RowOrder=40).
+   2. Drop the partial view into the module's detail view (see usage above).
+   3. No migration, no code change needed.
+
+=== CODING CONVENTIONS ===
+ - Code is always in English in CamelCase. Avoid using _ (legacy only).
+ - We don't use plurals. For a list use ListOfXxxx or XxxxList.
+ - For translations use "#TEXT".Translate() or [CodeLabel("#TEXT")].
+   Translation keys are always UPPERCASE, less than 30 chars, without _ or -.
+ - Avoid repeating code. Extract to Services, AppsCore helpers, attributes, etc.
+ - One class per file, file name matches the class name.
+ - Use dependency injection (constructor injection) for all services and DbContext.
+ - Never use HttpContext.Current (does not exist in .NET Core). Use IHttpContextAccessor.
+ - Never use ViewBag or dynamic fields. Use ViewModels instead.
+
+Query on other databases:
+ - Sometimes we use raw SQL or external HttpClient calls to connect to external databases or services.
+   This should be avoided when possible. Prefer EF Core and typed services.
+
+=== PROJECT STRUCTURE ===
+
+AppsCore/ - Core application utilities and attributes
+ - Attributes/
+   - CodeAuthorizeAttribute => Custom IAuthorizationFilter for role-based access.
+     Usage: [CodeAuthorize(Role.ADMIN)] on controller or method.
+     Checks roles from session (stored as JSON in ISession).
+     Redirects to /Auth/Login if not authenticated.
+     Shows AccessError view if authenticated but missing the required role.
+   - CodeLabelAttribute => Inherits DisplayNameAttribute. Uses .Translate() for display names.
+     Usage: [CodeLabel("#FIELDNAME")] on model properties.
+   - CodeRequiredAttribute => Inherits RequiredAttribute with translated error message.
+     Usage: [CodeRequired] instead of [Required].
+   - CodeMaxLengthAttribute => Inherits MaxLengthAttribute with translated error message.
+     Usage: [CodeMaxLength(50)] instead of [MaxLength(50)].
+   - MultipleButtonAttribute => ActionMethodSelectorAttribute for handling multiple submit buttons.
+   - Role => Static class with string constants: ADMIN, SUPERVISOR, USER.
+ - MySession.cs => Server-side session management via IHttpContextAccessor.
+   Stores user info, roles, language, date/number format preferences in ISession as strings/JSON.
+   Has static Current property for backward-compatible access.
+   SetUser() loads user data and roles from database into session.
+ - CodeUtil.cs => Static utility class.
+   Uses IServiceProvider to resolve scoped AppDbContext instances.
+   Key methods: GetAPPDescr(), GetAPP(), AppSettingsGetValue(), Translate(), GetMenu(),
+   LoginAD(), GetUserComplete(), GetUserImage(), InsertMessages().
+   The GetMenu() method generates Bootstrap 5 HTML for the navigation based on user roles.
+ - CodeExtension.cs => Extension methods on string, DateTime, decimal.
+   .Translate() => Translates a #KEY string via AppText table.
+   .ToStringApp() => Formats dates and numbers using the user's locale preferences from session.
+   .ToStringDateTimeApp(), .ToTimeStringApp() => DateTime formatting.
+ - CodeAdUserManagement.cs => Active Directory integration (Windows-only).
+   Uses System.DirectoryServices.AccountManagement.
+   Reads AD config from AppSettings table (SDOMAIN, SDEFAULTOU, SSERVICEUSER, SSERVICEPASSWORD).
+ - CodeEmailService.cs => Email service using MailKit.
+   Logs emails to AppEmail table, then sends via SMTP from App configuration.
+   Uses MimeKit for message composition.
+
+Data/ - Entity Framework Core layer
+ - AppDbContext.cs => The main DbContext.
+   Registered via DI in Program.cs. UseSqlite() in Development, UseSqlServer() in Production.
+   Contains DbSet<T> for all 18 entities.
+   OnModelCreating() configures all keys, relationships, and max lengths via Fluent API.
+   SaveChanges() override auto-populates Inserted/InsertedBy/Modified/ModifiedBy
+   for any entity implementing IDataUpdated.
+   SaveWithoutSession() bypasses audit field population (for system/batch operations).
+ - IDataUpdated.cs => Interface with 4 audit properties.
+   All entity models implement this interface.
+ - JsonDataSeeder.cs => Reads per-table JSON files from SQL/ folder and seeds the SQLite database.
+   Processes tables in foreign-key dependency order. Uses INSERT OR IGNORE with parameterized queries.
+   Called by DbInitializer when JSON files are found in the SQL/ folder.
+ - DbInitializer.cs => Initializes SQLite database on startup.
+   Calls EnsureCreated() (EF Core creates schema from models), then checks for *.json files in SQL/.
+   If JSON files found: calls JsonDataSeeder.Seed(). If not: falls back to SeedViaCode() (minimal data).
+   Also ensures the admin user has a PasswordHash for immediate login.
+
+Models/ - Entity models (Code First)
+ - In .NET Core we do NOT use MetadataType or partial classes.
+   All attributes ([CodeRequired], [CodeLabel], [CodeMaxLength], [UIHint]) go DIRECTLY on properties.
+ - Relationships are configured via Fluent API in AppDbContext, not via data annotations.
+ - Navigation properties use ICollection<T> (initialized in constructors).
+ - When adding a new table:
+   1. Create the model class in Models/ implementing IDataUpdated
+   2. Add DbSet<T> to AppDbContext
+   3. Configure Fluent API in OnModelCreating()
+   4. Create and run a migration: dotnet ef migrations add MigrationName
+   5. Apply the migration: dotnet ef database update
+   6. Add seed data as a new {TableName}.json file in SQL/ folder (for SQLite Development)
+   7. Update SQL/demodata.sql with INSERT statements (for SQL Server Production)
+   8. If the new table has a dependency order, add it to JsonDataSeeder.TableOrder
+
+ViewModels/ - View models for controller methods
+ - Used to avoid ViewBag and dynamic fields.
+ - Remember to add Code* attributes as needed.
+ - One class per file, file name matches class name.
+ - SelectList from Microsoft.AspNetCore.Mvc.Rendering (not System.Web.Mvc).
+
+Controllers/ - MVC and API controllers
+ - Authorization via [CodeAuthorize(Role.XXXX)] at class or method level.
+ - Receive AppDbContext and services via constructor injection.
+ - Methods should return Models or ViewModels, never raw ViewBag data.
+ - For AJAX endpoints returning JSON, use Json(new { success = true, message = "..." }).
+ - For posted JSON data, use [FromBody] on parameters.
+ - [ValidateAntiForgeryToken] on all POST form submissions.
+ - [AllowAnonymous] overrides CodeAuthorize when needed (e.g., login page).
+ - API controllers are in Controllers/Api/ with [ApiController] and [Route("api/[controller]")].
+
+=== S_* LOOKUP TABLES AND SLookupController ===
+All small lookup (s_*) tables are managed through a single SLookupController.
+ - Route: /SLookup  |  Role: ADMIN  |  Menu: Admin > Lookup Tables
+ - Index() builds a SLookupIndexViewModel containing one SLookupTableItem card per table.
+   Each card shows: table name, translation key, icon, total count, enabled count, and a link to the list.
+ - Each s_* table has its own Index, Create, Edit, and Disable actions named with the table name prefix.
+   Example for s_EmailTemplateType:
+     EmailTemplateTypeIndex  (GET)  — list with disable button
+     EmailTemplateTypeCreate (GET/POST) — create, redirects to view "EmailTemplateTypeEdit"
+     EmailTemplateTypeEdit   (GET/POST) — edit existing
+     EmailTemplateTypeDisable (POST)   — soft disable (isEnabled = false)
+ - Views live in Views/SLookup/ and follow the same naming: EmailTemplateTypeIndex.cshtml, EmailTemplateTypeEdit.cshtml
+ - The Edit view uses the model class directly (no separate ViewModel needed for simple s_* tables).
+ - When adding a new s_* table, follow the steps in the CORE PRINCIPLES section above.
+
+Services/ - Business logic and helper services
+ - JwtTokenService => Generates JWT tokens with user claims (NameIdentifier, Name, Roles).
+   Registered as scoped via DI. Configuration from appsettings.json Jwt section.
+ - NotificationService => TempData-based flash notifications (success, error, warning, info).
+ - SecurityService => Static TripleDES encryption/decryption utility.
+ - WebRequestHelper => Static HTTP request helper using HttpClient with DefaultCredentials.
+
+Views/ - Razor views
+ - _ViewImports.cshtml: @using directives and @addTagHelper for tag helpers.
+ - _ViewStart.cshtml: Sets default layout.
+ - Shared/_Layout.cshtml: Main layout.
+   Contains Bootstrap 5 navbar, dynamic menu from CodeUtil.GetMenu(), breadcrumbs,
+   user dropdown, notification partial, loading overlay, modal container.
+   All libraries are loaded locally from ~/lib/ (no CDN dependencies):
+   Bootstrap 5.3.3, Remix Icons 4.6.0, Nunito Font, jQuery 3.7.1,
+   DataTables 1.13.7, Quill 2.0.3.
+   Custom styles from ~/css/autec.css.
+   The menu is generated with CodeUtil.GetMenu(). For new views, always add the
+   menu entry to AppMenu.json / AppMenuDetail.json in SQL/ and also to demodata.sql.
+ - Shared/DisplayTemplates/ and EditorTemplates/: Keep consistent graphics across the app.
+   Boolean => Bootstrap 5 form-switch (display and edit).
+   CodeDatePicker => Date input with calendar icon.
+   CodeDateTimePicker => DateTime-local input.
+   CodeEmail => Email input with mail icon / mailto link.
+   CodePhone => Phone input with phone icon / tel link.
+   CodeTextEditor => Quill.js rich text editor with hidden input sync.
+   CodeUser => Avatar image + complete name display.
+   Add new templates if you find code that can be managed with [UIHint] attributes.
+
+wwwroot/ - Static files
+ - css/autec.css: ALL custom styles go here. Never use inline styles in views.
+ - img/: Images for the interface (logo.png, etc.)
+ - lib/: All third-party libraries are stored locally (no CDN, no external dependencies).
+   Everything must work offline. Never reference external CDN URLs.
+   - lib/bootstrap/        => Bootstrap 5.3.3 (CSS + JS bundle)
+   - lib/jquery/            => jQuery 3.7.1
+   - lib/jquery-validation/ => jQuery Validation
+   - lib/jquery-validation-unobtrusive/ => Unobtrusive Validation
+   - lib/remixicon/         => Remix Icons 4.6.0 (CSS + font files)
+   - lib/nunito-font/       => Nunito font (local @font-face, woff2 files)
+   - lib/datatables/        => DataTables 1.13.7 (CSS + JS, Bootstrap 5 integration)
+   - lib/quill/             => Quill Editor 2.0.3 (CSS + JS)
+   - lib/sortablejs/        => SortableJS 1.15.0
+   When adding a new library, download it locally to lib/ and reference with ~/lib/ paths.
+   Never use CDN links. All assets must be served from the application itself.
+
+SQL/ - Database scripts and JSON seed data
+ - *.json files: Per-table seed data for Development (SQLite).
+   Each file is named {TableName}.json (e.g. AppRole.json, AppText.json, s_DocumentStatus.json).
+   Contains a JSON array of row objects with column names as keys.
+   These files are the PRIMARY source of seed data for Development.
+   JsonDataSeeder reads them in foreign-key dependency order and inserts via INSERT OR IGNORE.
+
+   IMPORTANT — When adding new demo data:
+   Always add data as .json files in the SQL/ folder. One file per table.
+   When adding a new table, create a new {TableName}.json file with seed rows.
+   When adding rows to an existing table, edit the corresponding .json file.
+   JSON files are version-control friendly (readable, diffable, easy to edit).
+   Boolean fields use integer values (0/1). Dates use ISO format ("2026-02-22T00:00:00.000").
+   Null values use JSON null. String values use regular JSON strings.
+
+ - demodata.sql: SQL Server T-SQL script with table definitions and seed data.
+   ATTENTION: This file serves DUAL purposes and is parsed by both SQL Server and SQLite:
+   1. Production (SQL Server): Contains CREATE TABLE statements and INSERT data.
+      Run manually or via migration to set up the production database.
+   2. Reference: Keeps the full SQL Server schema definition for documentation.
+   The demodata.sql is NO LONGER used for SQLite seeding (JSON files replaced it).
+   However, keep it updated when adding new tables or data so it stays in sync
+   with the JSON files for SQL Server deployments.
+
+   CRITICAL — SQL Server / SQLite compatibility rules for demodata.sql:
+   Since this file is used for SQL Server production, follow these rules:
+     a) Use IF NOT EXISTS checks for idempotent execution:
+            IF NOT EXISTS (SELECT 1 FROM [table] WHERE [col] = value)
+            INSERT [table] (...) VALUES (...)
+     b) For IDENTITY columns, wrap inserts with SET IDENTITY_INSERT ON/OFF
+        in separate GO batches.
+     c) Use CAST(N'...' AS DateTime) for date values.
+     d) Use N'value' for Unicode string literals.
+     e) Use [dbo].[TableName] for table references.
+     f) Separate each statement with GO.
+   When adding new data, update BOTH demodata.sql (for SQL Server) AND the
+   corresponding .json file (for SQLite Development seeding).
+
+=== AUTHENTICATION ===
+ - JWT tokens are the primary authentication mechanism.
+ - Tokens are stored in HttpOnly secure cookies named "JwtToken" for seamless MVC page navigation.
+   No manual Authorization header is needed for page requests.
+ - Windows Auth (Negotiate scheme) is available as a login method at /Auth/WindowsLogin.
+   It reads the Windows identity and issues a JWT token.
+ - Username/password login at /Auth/Login:
+   1. Validates via Active Directory first
+   2. Falls back to PasswordExternal field in AppUser table
+   3. On success: generates JWT, sets cookie, initializes session via MySession.SetUser()
+ - Session initialization loads: username, roles, language, date/number preferences, app title.
+ - Roles stored in session as JSON array, checked by CodeAuthorizeAttribute.
+ - Program.cs configures dual auth: JWT (default) + Negotiate (for login endpoint).
+
+WindowsAutoLogin setting (appsettings.json):
+ - WindowsAutoLogin: false (default) => /Auth/Login shows the username/password form.
+   The "Login with Windows" button is still visible for manual Windows auth.
+ - WindowsAutoLogin: true => /Auth/Login immediately redirects to /Auth/WindowsLogin.
+   The browser is challenged via Negotiate (NTLM/Kerberos) and authenticated silently.
+   If the Windows user is not found in AppUser or has no enabled roles, the AccessError
+   view is displayed (no fallback to the login form, to avoid redirect loops).
+   Set this to true in environments where all users are on the Windows domain (e.g. Test, Production).
+
+=== GRAPHICS AND UI ===
+ - Keep the same consistency graphics throughout the application.
+ - Application should always be responsive (computer / tablet / mobile).
+ - Bootstrap 5 classes: use data-bs-toggle, data-bs-target, data-bs-dismiss, ms-*/me-*, etc.
+ - On tables keep consistency, action buttons always on the left column.
+ - Save and Create buttons are always on the RIGHT side.
+ - Back or Delete/Disable buttons are always on the LEFT side.
+ - Avoid inline styles. Write all new styles to wwwroot/css/autec.css.
+ - Bootstrap button colors:
+   Save => btn-success (green)
+   Delete/Disable => btn-danger (red)
+   Back => btn-info (blue)
+   New => btn-primary (dark blue)
+   Edit => btn-warning (yellow)
+ - Use Remix Icons on buttons (ri-* classes). Common icons:
+   ri-home-line, ri-user-line, ri-pencil-line, ri-delete-bin-line,
+   ri-add-line, ri-save-line, ri-arrow-left-line, ri-settings-line,
+   ri-search-line, ri-mail-line, ri-lock-line, ri-logout-box-line,
+   ri-menu-line, ri-file-line, ri-shield-user-line, ri-translate-2,
+   ri-table-line, ri-calendar-line, ri-phone-line
+ - Love to use Modals for Edit/Create if there are not too many fields.
+   For modals, use partial views loaded via AJAX into a Bootstrap 5 modal.
+   In modal footers, use "modal-footer justify-content-between" to keep Cancel on the LEFT and Save on the RIGHT.
+ - Do NOT use JavaScript alert(), confirm(), or prompt(). To show messages use the app message modal:
+   showMessageModal(title, body, options) where options can have { type: 'success'|'error'|'warning'|'info', onClose: function() {} }.
+   The message modal is defined in Shared/_Layout.cshtml (id="messageModal"). Use it for user feedback after AJAX or validation.
+ - Tables use the "datatable" CSS class for automatic DataTables initialization.
+
+=== SECURITY ===
+ - App should be super secure. Always keep security in mind.
+ - Add [CodeAuthorize(Role.XXX)] to every controller and method that needs protection.
+ - Use [ValidateAntiForgeryToken] on all POST form actions.
+ - JWT tokens have configurable expiration (appsettings.json => Jwt:ExpireMinutes).
+ - Cookies are HttpOnly and Secure.
+ - Never expose sensitive data in ViewBag or client-side JavaScript.
+ - Validate all user input via model attributes and ModelState.IsValid.
+
+=== HEALTH CHECKS ===
+ - The app exposes a /health endpoint powered by ASP.NET Core's built-in health checks middleware.
+ - Registered in Program.cs:
+     builder.Services.AddHealthChecks()
+         .AddDbContextCheck<AppDbContext>();
+     app.MapHealthChecks("/health");
+ - Package required: Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore (same version as EF Core).
+ - AddDbContextCheck<AppDbContext>() issues a lightweight canary query (SELECT 1 or equivalent) against
+   the configured database (SQLite in Development, SQL Server in Production).
+ - The endpoint is anonymous (no [CodeAuthorize] needed) so load balancers and health monitors can probe it
+   without credentials.
+ - Response:
+     200 OK  + body "Healthy"   — all checks passed.
+     503     + body "Unhealthy" — one or more checks failed (e.g. DB unreachable).
+ - Common integration points:
+     IIS Application Initialization: set the health check URL as the warm-up URL in web.config.
+     Azure / AWS load balancers: configure /health as the target group health check path.
+     Kubernetes: use /health for readinessProbe and livenessProbe in the pod spec.
+ - Adding more checks: chain additional calls after AddDbContextCheck<AppDbContext>():
+     .AddCheck("disk", () => ...)           — custom inline check
+     .AddUrlGroup(new Uri("..."), "ext-api") — external dependency check
+ - If you need to restrict /health to internal networks only, add a host filter or IP policy:
+     app.MapHealthChecks("/health").RequireHost("internal-host");
+
+=== DATABASE ENVIRONMENTS ===
+Three environments are supported. ASPNETCORE_ENVIRONMENT controls which appsettings file is loaded
+and which database provider is used (SQLite for Development, SQL Server for Test/Production).
+
+ - Development (SQLite): ASPNETCORE_ENVIRONMENT=Development (default in launchSettings.json)
+   Uses AppData/autec.db stored in the project folder.
+   The database is auto-created by DbInitializer.Initialize() on startup if it does not exist.
+   Data is seeded from JSON files in SQL/ folder (one .json file per table).
+   JsonDataSeeder reads each file and inserts rows via INSERT OR IGNORE in dependency order.
+   If no JSON files are found, falls back to SeedViaCode() with minimal seed data.
+   If you delete AppData/autec.db, it will be recreated automatically on next run.
+   Login credentials: admin / admin123 (PasswordExternal migrated to PasswordHash on first run).
+   Config file: appsettings.Development.json (overrides DbContext with SQLite path).
+
+ - Test (SQL Server): ASPNETCORE_ENVIRONMENT=Test
+   Uses the SQL Server connection string from appsettings.Test.json (DbContext key).
+   Use the "https-test" profile in launchSettings.json to run locally against the test database.
+   No auto-seeding. The database must already exist (run demodata.sql manually if needed).
+   Config file: appsettings.Test.json (overrides DbContext and NLogConnection for the test server).
+
+ - Production (SQL Server): ASPNETCORE_ENVIRONMENT=Production
+   Uses the SQL Server connection string from appsettings.json (DbContext key).
+   Use Entity Framework migrations: dotnet ef migrations add <Name> / dotnet ef database update.
+   ASPNETCORE_ENVIRONMENT must be set to "Production" on the server (IIS application settings).
+   Config file: appsettings.json (base PROD connection strings — never commit real passwords).
+
+=== CONFIGURATION FILES ===
+ - appsettings.json: Production base defaults. Connection strings (DbContext → SQL Server PROD,
+   NLogConnection → PROD log server), JWT config (Key, Issuer, Audience, ExpireMinutes),
+   ActiveDirectory config. Never commit real production passwords; use environment variable overrides
+   or secrets on the server.
+ - appsettings.Development.json: Overrides DbContext with SQLite path (Data Source=AppData/autec.db).
+   The absolute path is resolved in Program.cs relative to ContentRootPath.
+ - appsettings.Test.json: Overrides DbContext and NLogConnection with TEST SQL Server connection strings.
+   Loaded automatically when ASPNETCORE_ENVIRONMENT=Test.
+ - nlog.config: NLog database logging configuration.
+   Logs to dbo.AppNLog table in the NLogConnection database.
+   Uses NLog.Web.AspNetCore extensions for ASP.NET Core layout renderers.
+ - Program.cs: Application startup. Configures DI services, authentication schemes,
+   session, EF Core (SQLite or SQL Server based on environment), NLog, static files,
+   routing, and middleware pipeline.
+
+=== PUBLISH PROFILES ===
+ - Properties/PublishProfiles/Production-SqlServer.pubxml
+   Publishes Release build to bin\Publish\Production with ASPNETCORE_ENVIRONMENT=Production.
+   Uses SQL Server connection string from appsettings.json.
+   Deploy the output to IIS: set ASPNETCORE_ENVIRONMENT=Production in the IIS application settings.
+ - Properties/PublishProfiles/Development-SQLite.pubxml
+   Publishes Debug build to bin\Publish\Development with ASPNETCORE_ENVIRONMENT=Development.
+   Uses SQLite (AppData/autec.db) with auto-seeding from JSON files in SQL/ folder.
+ - Publish command (CLI): dotnet publish -p:PublishProfile=Production-SqlServer
+   Or from Visual Studio: right-click project > Publish > select profile.
+
+=== MIGRATIONS (Entity Framework Core) ===
+ - Migrations apply only to Production (SQL Server). SQLite uses EnsureCreated() + JSON seed files.
+ - To add a new migration (Production): dotnet ef migrations add <MigrationName>
+ - To apply migrations (Production): dotnet ef database update
+ - To revert: dotnet ef database update <PreviousMigrationName>
+ - The database was originally created from the existing myProjectStart (Database First).
+   This project uses Code First going forward. The initial schema matches the existing database.
+ - When you add a new model/table:
+   1. Create the model class in Models/ implementing IDataUpdated
+   2. Add DbSet<T> to AppDbContext
+   3. Configure Fluent API in OnModelCreating()
+   4. Add seed data as {TableName}.json in SQL/ folder (for SQLite Development)
+   5. Update SQL/demodata.sql with INSERT statements (for SQL Server Production)
+   6. Add the table name to JsonDataSeeder.TableOrder (respect foreign key dependencies)
+   7. Production: dotnet ef migrations add <MigrationName> && dotnet ef database update
+   8. Development (SQLite): delete AppData/autec.db — it will be auto-recreated from JSON files
+
+=== JOB PROJECTS ===
+ - Often our solution has an additional job project scheduled on servers for long-running tasks.
+ - The job project has its own database reference without Code* attributes.
+ - Some jobs may have multiple database connections.
+ - Program.cs has the Main method:
+   - No arguments: runs the default workflow.
+   - With arguments: runs specific parts (useful for debugging).
+ - Use NLog in every method: log when it starts and ends.
+ - Every method needs try/catch with logger.Fatal.
+ - logger.Fatal sends an email. In loops, collect errors and send one email at the end.

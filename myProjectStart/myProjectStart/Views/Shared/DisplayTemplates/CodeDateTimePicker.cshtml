@@ -1,0 +1,22 @@
+@model DateTime?
+
+@{
+    // make use of MVC4 nullable class attribute values
+    var MyValue = Model.ToStringApp();
+
+
+    // get the name of the ID - this is to support multiple fields
+    var htmlField = ViewData.TemplateInfo.HtmlFieldPrefix;
+}
+
+
+<ul class="fa-ul">
+    <li>
+        @if (Model != null)
+        {
+            <i class="fa-li ri-calendar-line"></i>
+            <i class="fa-li ri-time-line"></i>
+            @MyValue
+        }
+    </li>
+</ul>

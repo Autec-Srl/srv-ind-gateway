@@ -1,0 +1,31 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@("#ACCESSERROR".Translate())</title>
+</head>
+<body class="autec-access-error-body">
+    <div class="text-center">        
+        <img src="~/Assets/img/Error.png" />
+        <h1>@("#NOT-AUTHORIZED".Translate())</h1><br />
+
+    </div>
+
+    <div class="autec-access-error-content">
+        @("#APP".Translate()): <b>@Code_util.GetAPP()</b><br />
+        @("#APP-DESCR".Translate()): <b>@mySession.Current.AppTitle</b><br />
+        @("#USER".Translate()):<b>@mySession.Current.Username  - @mySession.Current.CompleteName</b><br />
+        
+    </div>
+    <br />
+    @{
+        Session.Clear();
+
+    }
+</body>
+</html>

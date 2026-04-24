@@ -1,0 +1,159 @@
+@model myProjectStartCore.ViewModels.AppEmailTemplateEditViewModel
+@{
+    var isEdit = Model.EmailTemplateID > 0;
+    var formAction = isEdit ? "Edit" : "Create";
+    var pageTitle = (isEdit ? "#EDIT".Translate() : "#NEW".Translate()) + " " + "#EMAILTEMPLATE".Translate();
+}
+
+<div class="row g-3">
+
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary">
+                    <i class="ri-mail-settings-line"></i> @pageTitle
+                </h6>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm(formAction, "AppEmailTemplate", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.EmailTemplateID)
+
+                    <div class="row mb-3 g-3">
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.EmailTemplateTypeID, new { @class = "form-label fw-semibold" })
+                            @Html.DropDownListFor(m => m.EmailTemplateTypeID, Model.ListOfType, "— " + "#SELECT".Translate() + " —", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(m => m.EmailTemplateTypeID, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-4">
+                            @Html.LabelFor(m => m.LanguageID, new { @class = "form-label fw-semibold" })
+                            @Html.DropDownListFor(m => m.LanguageID, Model.ListOfLanguage, "— " + "#SELECT".Translate() + " —", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(m => m.LanguageID, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <div class="w-100">
+                                @Html.LabelFor(m => m.isEnabled, new { @class = "form-label fw-semibold d-block" })
+                                <div class="form-check form-switch mt-1">
+                                    @Html.CheckBoxFor(m => m.isEnabled, new { @class = "form-check-input" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.EmailTemplateSubject, new { @class = "form-label fw-semibold" })
+                        @Html.TextBoxFor(m => m.EmailTemplateSubject, new { @class = "form-control", placeholder = "#SUBJECTPLACEHOLDER".Translate() })
+                        @Html.ValidationMessageFor(m => m.EmailTemplateSubject, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.EmailTemplateBody, new { @class = "form-label fw-semibold" })
+                        <div id="emailBodyEditor" class="autec-quill-email-editor">@Html.Raw(Model.EmailTemplateBody)</div>
+                        @Html.HiddenFor(m => m.EmailTemplateBody, new { id = "EmailTemplateBody" })
+                        @Html.ValidationMessageFor(m => m.EmailTemplateBody, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <div>
+                            <a asp-action="Index" asp-controller="AppEmailTemplate" class="btn btn-info">
+                                <i class="ri-arrow-left-line"></i> @("#BACK".Translate())
+                            </a>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="ri-save-line"></i> @("#SAVE".Translate())
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow autec-field-panel-card">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-braces-line"></i> @("#AVAILABLEFIELDS".Translate())</h6>
+                <small class="text-muted">@("#CLICKTOINSERTFIELD".Translate())</small>
+            </div>
+            <div class="card-body autec-field-panel-body">
+                @if (!Model.ListOfFieldGroup.Any())
+                {
+                    <p class="text-muted small"><i class="ri-information-line"></i> @("#NOFIELDSDEFINED".Translate())</p>
+                }
+                @foreach (var group in Model.ListOfFieldGroup)
+                {
+                    <div class="mb-3">
+                        <div class="fw-semibold text-secondary small mb-1 text-uppercase">
+                            <i class="ri-table-line me-1"></i>@group.TableName
+                        </div>
+                        @foreach (var field in group.ListOfField)
+                        {
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-primary me-1 mb-1 btn-insert-field"
+                                    data-placeholder="@field.Placeholder"
+                                    title="@field.Placeholder">
+                                <i class="ri-key-line"></i> @field.FieldDescr
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="card-footer bg-transparent">
+                <small class="text-muted"><i class="ri-information-line"></i> @("#FIELDFORMATINFO".Translate())</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+<script>
+$(function () {
+    var toolbarOptions = [
+        [{ 'header': [1, 2, 3, false] }],
+        ['bold', 'italic', 'underline', 'strike'],
+        [{ 'color': [] }, { 'background': [] }],
+        [{ 'align': [] }],
+        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+        [{ 'indent': '-1' }, { 'indent': '+1' }],
+        ['blockquote', 'code-block'],
+        ['link', 'image'],
+        ['clean']
+    ];
+
+    var quill = new Quill('#emailBodyEditor', {
+        theme: 'snow',
+        modules: {
+            toolbar: toolbarOptions
+        },
+        placeholder: '@("#BODYPLACEHOLDER".Translate())'
+    });
+
+    quill.on('text-change', function () {
+        document.getElementById('EmailTemplateBody').value = quill.root.innerHTML;
+    });
+
+    // Insert field placeholder at cursor position
+    $(document).on('click', '.btn-insert-field', function () {
+        var placeholder = $(this).data('placeholder');
+        var range = quill.getSelection(true);
+        var index = range ? range.index : quill.getLength();
+        quill.insertText(index, placeholder, 'user');
+        quill.setSelection(index + placeholder.length);
+        quill.focus();
+    });
+
+    // Validate body before submit
+    $('form').on('submit', function () {
+        var bodyHtml = quill.root.innerHTML.trim();
+        if (bodyHtml === '<p><br></p>' || bodyHtml === '') {
+            document.getElementById('EmailTemplateBody').value = '';
+        } else {
+            document.getElementById('EmailTemplateBody').value = bodyHtml;
+        }
+    });
+});
+</script>
+}

@@ -1,0 +1,50 @@
+@model myProjectStart.Models.AppTable
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">@("#CREATE".Translate())</h6>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("Create"))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="row">
+                        <div class="col-12">
+                            @Html.LabelFor(x => x.TableDescr, new { @class = "control-label" })
+                            @Html.TextBoxFor(x => x.TableDescr, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.TableDescr, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-3">
+                            @Html.LabelFor(x => x.TableCode, new { @class = "control-label" })
+                            @Html.TextBoxFor(x => x.TableCode, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.TableCode, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-3">
+                            @Html.LabelFor(x => x.isEnabled, new { @class = "control-label" })
+                            <br>@Html.CheckBoxFor(x => Model.isEnabled, new { id = "isEnabled_" + Model.isEnabled, data_toggle = "toggle", data_onstyle = "primary" })<br>
+                            @Html.ValidationMessageFor(x => x.isEnabled, "", new { @class = "text-danger" })
+                        </div>
+
+                    </div>
+                    <hr />
+                    <div class="navbar navbar-expand-md navbar-light">
+                        <table class="autec-full-width-table">
+                            <tr>
+                                <td>
+                                    <a href="/s_Table/Index" class="btn btn-info">@("#BACK".Translate())</a>
+                                </td>
+                                <td class="text-right">
+                                    <button type="submit" class="btn btn-success">@("#SAVE".Translate())</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                }
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+

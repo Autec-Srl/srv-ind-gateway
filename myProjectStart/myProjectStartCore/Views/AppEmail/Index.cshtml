@@ -1,0 +1,129 @@
+@model myProjectStartCore.ViewModels.AppEmailIndexViewModel
+
+<div class="row">
+    <div class="col-12">
+
+        <div class="card shadow mb-3">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-filter-line"></i> @("#FILTER".Translate())</h6>
+            </div>
+            <div class="card-body">
+                <form method="get" asp-action="Index" asp-controller="AppEmail">
+                    <div class="row align-items-end g-3">
+                        <div class="col-md-2">
+                            <label class="form-label">@("#DATEFROM".Translate())</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="ri-calendar-line"></i></span>
+                                <input type="date" name="filterDateFrom" class="form-control"
+                                       value="@Model.FilterDateFrom.ToString("yyyy-MM-dd")" />
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">@("#DATETO".Translate())</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="ri-calendar-line"></i></span>
+                                <input type="date" name="filterDateTo" class="form-control"
+                                       value="@Model.FilterDateTo.ToString("yyyy-MM-dd")" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">@("#SEARCH".Translate())</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="ri-search-line"></i></span>
+                                <input type="text" name="filterText" class="form-control"
+                                       value="@Model.FilterText"
+                                       placeholder="@("#SEARCHPLACEHOLDER".Translate())" />
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="ri-search-line"></i> @("#SEARCH".Translate())
+                            </button>
+                            <a asp-action="Index" asp-controller="AppEmail" class="btn btn-secondary ms-1">
+                                <i class="ri-refresh-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-mail-line"></i> @("#APPEMAIL".Translate())</h6>
+                <span class="badge bg-secondary">@Model.ListOfEmail.Count @("#RECORDS".Translate())</span>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-bordered shadow datatable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th></th>
+                            <th>@("#EMAILFROM".Translate())</th>
+                            <th>@("#EMAILFROMTO".Translate())</th>
+                            <th>@("#EMAILSUBJECT".Translate())</th>
+                            <th>@("#EMAILSENT".Translate())</th>
+                            <th>@("#EMAILSENTTIME".Translate())</th>
+                            <th>@("#INSERTED".Translate())</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ListOfEmail)
+                        {
+                            <tr>
+                                <td class="text-center text-nowrap">
+                                    <a asp-action="Detail" asp-controller="AppEmail" asp-route-id="@item.EmailID"
+                                       class="btn btn-warning btn-sm">
+                                        <i class="ri-eye-line"></i> @("#DETAIL".Translate())
+                                    </a>
+                                    <form asp-action="Resend" asp-controller="AppEmail" method="post"
+                                          class="d-inline ms-1" onsubmit="return confirmResend(this)">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@item.EmailID" />
+                                        <button type="submit" class="btn btn-info btn-sm text-white">
+                                            <i class="ri-send-plane-line"></i> @("#RESEND".Translate())
+                                        </button>
+                                    </form>
+                                </td>
+                                <td class="text-nowrap">@item.EmailFrom</td>
+                                <td>@item.EmailFromTo</td>
+                                <td>@item.EmailSubject</td>
+                                <td class="text-center">
+                                    @if (item.EmailSent)
+                                    {
+                                        <span class="badge bg-success"><i class="ri-check-line"></i> @("#YES".Translate())</span>
+                                    }
+                                    else if (!string.IsNullOrEmpty(item.EmailErrors))
+                                    {
+                                        <span class="badge bg-danger" title="@item.EmailErrors">
+                                            <i class="ri-error-warning-line"></i> @("#ERROR".Translate())
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark"><i class="ri-time-line"></i> @("#PENDING".Translate())</span>
+                                    }
+                                </td>
+                                <td class="text-nowrap">@(item.EmailSentTime?.ToStringDateTimeApp())</td>
+                                <td class="text-nowrap">@item.Inserted.ToStringDateTimeApp()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function confirmResend(form) {
+        showConfirmModal(
+            '@("#RESEND".Translate())',
+            '@("#CONFIRMRESEND".Translate())',
+            function () { form.submit(); }
+        );
+        return false;
+    }
+</script>
+}

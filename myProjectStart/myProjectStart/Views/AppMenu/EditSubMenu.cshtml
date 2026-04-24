@@ -1,0 +1,85 @@
+@model myProjectStart.ViewModels.AppMenuDetailEditViewModel
+@using (Html.BeginForm("Edit"))
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">@("#EDIT".Translate())</h6>
+                </div>
+                <div class="card-body">
+
+                    @Html.AntiForgeryToken()
+                    <div class="row">
+                        @Html.HiddenFor(c => c.AppMenuDetail.SubMenuID)
+                        @Html.HiddenFor(c => c.AppMenuDetail.MenuID)
+                        <div class="col-3">
+                            @Html.LabelFor(x => x.AppMenuDetail.SubMenuDescr, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuDescr, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuDescr, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            @Html.LabelFor(x => x.AppMenuDetail.SubMenuPage, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuPage, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuPage, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            @Html.LabelFor(x => x.AppMenuDetail.SubMenuClass, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuClass, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuClass, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            @Html.LabelFor(x => x.AppMenuDetail.SubMenuOrder, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuOrder, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuOrder, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            @Html.LabelFor(x => x.AppMenuDetail.ShowMenuLine, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.CheckBoxFor(x => x.AppMenuDetail.ShowMenuLine, new { id = "ShowMenuLine_" + Model.AppMenuDetail.ShowMenuLine, data_toggle = "toggle", data_onstyle = "primary" })
+                                @Html.ValidationMessageFor(x => x.AppMenuDetail.ShowMenuLine, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            @Html.LabelFor(x => x.AppMenuDetail.RoleID, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.DropDownListFor(x => x.AppMenuDetail.RoleID, Model.AppRoleSelectList, "", new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppMenuDetail.RoleID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <div class="navbar navbar-expand-md navbar-light"  >
+                        <table class="autec-full-width-table">
+                            <tr>
+                                <td>
+                                    <a href="/AppMenu" class="btn btn-info"><i class="ri-arrow-left-line"></i>&nbsp;@("#BACK".Translate())</a>
+                                    &nbsp;
+                                    <a href="/AppMenu/DeleteSubMenu/@Model.AppMenuDetail.SubMenuID" class="btn btn-danger">@("#DELETE".Translate())</a>
+                                </td>
+                                <td class="text-right">
+                                    <button type="submit" class="btn btn-primary">@("#SAVE".Translate())</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+}

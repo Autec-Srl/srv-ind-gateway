@@ -1,0 +1,8 @@
+@model string
+@{
+    var MyValue = (Model ?? "").ToString();
+}
+<div class="d-flex align-items-center">
+    <img class="rounded-circle autec-avatar-img me-2" src="/Home/GetUserImage?UserID=@MyValue" width="32" height="32" onerror="this.style.display='none'" />
+    <span>@CodeUtil.GetUserComplete(MyValue)</span>
+</div>

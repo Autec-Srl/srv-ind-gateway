@@ -1,0 +1,965 @@
+2026-04-03 10:09:17.4838 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 10:09:17.5125 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 10:09:17.5125 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 10:09:17.5175 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 10:09:17.5385 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 10:10:34.7822 Info LogFactory shutting down ...
+2026-04-03 10:10:34.7822 Info Closing old configuration.
+2026-04-03 10:10:34.7849 Info LogFactory shutdown completed.
+2026-04-03 10:10:43.1525 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 10:10:43.1818 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 10:10:43.1851 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 10:10:43.1851 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 10:10:43.2087 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 10:11:28.6614 Info LogFactory shutting down ...
+2026-04-03 10:11:28.6614 Info Closing old configuration.
+2026-04-03 10:11:28.6614 Info LogFactory shutdown completed.
+2026-04-03 10:11:46.0586 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 10:11:46.0875 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 10:11:46.0909 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 10:11:46.0927 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 10:11:46.1143 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 10:14:06.9195 Info LogFactory shutting down ...
+2026-04-03 10:14:06.9195 Info Closing old configuration.
+2026-04-03 10:14:06.9221 Info LogFactory shutdown completed.
+2026-04-03 10:16:19.1137 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 10:16:19.1430 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 10:16:19.1464 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 10:16:19.1464 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 10:16:19.1699 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 10:20:47.7847 Info LogFactory shutting down ...
+2026-04-03 10:20:47.7847 Info Closing old configuration.
+2026-04-03 10:20:47.7847 Info LogFactory shutdown completed.
+2026-04-03 10:20:51.9799 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 10:20:52.0083 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 10:20:52.0083 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 10:20:52.0133 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 10:20:52.0341 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 10:21:15.7108 Info LogFactory shutting down ...
+2026-04-03 10:21:15.7108 Info Closing old configuration.
+2026-04-03 10:21:15.7133 Info LogFactory shutdown completed.
+2026-04-03 10:21:20.6043 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 10:21:20.6330 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 10:21:20.6363 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 10:21:20.6363 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 10:21:20.6593 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 11:34:36.3107 Info LogFactory shutting down ...
+2026-04-03 11:34:36.3107 Info Closing old configuration.
+2026-04-03 11:34:36.3134 Info LogFactory shutdown completed.
+2026-04-03 11:34:41.0196 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 11:34:41.0481 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 11:34:41.0514 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 11:34:41.0531 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 11:34:41.0741 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 12:13:38.5557 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 12:13:38.5849 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 12:13:38.5884 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 12:13:38.5884 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 12:13:38.6119 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 12:22:49.7886 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 12:22:49.8176 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 12:22:49.8210 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 12:22:49.8210 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 12:22:49.8441 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 12:22:51.0392 Info LogFactory shutting down ...
+2026-04-03 12:22:51.0392 Info Closing old configuration.
+2026-04-03 12:22:51.0415 Info LogFactory shutdown completed.
+2026-04-03 12:32:32.1193 Info LogFactory shutting down ...
+2026-04-03 12:32:32.1193 Info Closing old configuration.
+2026-04-03 12:32:32.1218 Info LogFactory shutdown completed.
+2026-04-03 12:32:40.3974 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 12:32:40.4263 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 12:32:40.4297 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 12:32:40.4297 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 12:32:40.4534 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 12:50:08.9461 Info LogFactory shutting down ...
+2026-04-03 12:50:08.9461 Info Closing old configuration.
+2026-04-03 12:50:08.9489 Info LogFactory shutdown completed.
+2026-04-03 12:50:19.8378 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 12:50:19.8667 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 12:50:19.8701 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 12:50:19.8701 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 12:50:19.8933 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 12:54:17.9550 Info LogFactory shutting down ...
+2026-04-03 12:54:17.9550 Info Closing old configuration.
+2026-04-03 12:54:17.9577 Info LogFactory shutdown completed.
+2026-04-03 12:58:14.6379 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 12:58:14.6675 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 12:58:14.6709 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 12:58:14.6727 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 12:58:14.6943 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:00:11.4607 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:00:11.4897 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:00:11.4931 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:00:11.4931 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:00:11.5165 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:00:12.7145 Info LogFactory shutting down ...
+2026-04-03 13:00:12.7145 Info Closing old configuration.
+2026-04-03 13:00:12.7170 Info LogFactory shutdown completed.
+2026-04-03 13:01:44.5010 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:01:44.5300 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:01:44.5333 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:01:44.5333 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:01:44.5568 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:01:45.7496 Info LogFactory shutting down ...
+2026-04-03 13:01:45.7496 Info Closing old configuration.
+2026-04-03 13:01:45.7496 Info LogFactory shutdown completed.
+2026-04-03 13:02:31.6480 Info LogFactory shutting down ...
+2026-04-03 13:02:31.6480 Info Closing old configuration.
+2026-04-03 13:02:31.6512 Info LogFactory shutdown completed.
+2026-04-03 13:02:34.1326 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:02:34.1620 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:02:34.1654 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:02:34.1654 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:02:34.1886 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:04:51.1477 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:04:51.1771 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:04:51.1805 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:04:51.1805 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:04:51.2033 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:04:52.4039 Info LogFactory shutting down ...
+2026-04-03 13:04:52.4043 Info Closing old configuration.
+2026-04-03 13:04:52.4043 Info LogFactory shutdown completed.
+2026-04-03 13:05:23.1404 Info LogFactory shutting down ...
+2026-04-03 13:05:23.1404 Info Closing old configuration.
+2026-04-03 13:05:23.1404 Info LogFactory shutdown completed.
+2026-04-03 13:05:26.5977 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:05:26.6277 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:05:26.6311 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:05:26.6329 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:05:26.6542 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:07:07.3329 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:07:07.3623 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:07:07.3658 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:07:07.3658 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:07:07.3888 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:07:08.5896 Info LogFactory shutting down ...
+2026-04-03 13:07:08.5896 Info Closing old configuration.
+2026-04-03 13:07:08.5896 Info LogFactory shutdown completed.
+2026-04-03 13:07:14.5030 Info LogFactory shutting down ...
+2026-04-03 13:07:14.5030 Info Closing old configuration.
+2026-04-03 13:07:14.5058 Info LogFactory shutdown completed.
+2026-04-03 13:07:16.9004 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:07:16.9290 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:07:16.9323 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:07:16.9323 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:07:16.9551 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:12:33.5877 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:12:33.6172 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:12:33.6206 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:12:33.6206 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:12:33.6441 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:23:24.4520 Info LogFactory shutting down ...
+2026-04-03 13:23:24.4520 Info Closing old configuration.
+2026-04-03 13:23:24.4546 Info LogFactory shutdown completed.
+2026-04-03 13:23:36.4102 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:23:36.4392 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:23:36.4427 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:23:36.4445 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:23:36.4660 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:24:40.3801 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:24:40.4093 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:24:40.4127 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:24:40.4127 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:24:40.4360 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:24:41.6900 Info LogFactory shutting down ...
+2026-04-03 13:24:41.6900 Info Closing old configuration.
+2026-04-03 13:24:41.6952 Info LogFactory shutdown completed.
+2026-04-03 13:25:23.6755 Info LogFactory shutting down ...
+2026-04-03 13:25:23.6755 Info Closing old configuration.
+2026-04-03 13:25:23.6780 Info LogFactory shutdown completed.
+2026-04-03 13:25:29.7172 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:25:29.7458 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:25:29.7492 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:25:29.7492 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:25:29.7723 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:26:18.0983 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:26:18.1274 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:26:18.1308 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:26:18.1327 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:26:18.1545 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:26:19.4100 Info LogFactory shutting down ...
+2026-04-03 13:26:19.4100 Info Closing old configuration.
+2026-04-03 13:26:19.4125 Info LogFactory shutdown completed.
+2026-04-03 13:26:41.5971 Info LogFactory shutting down ...
+2026-04-03 13:26:41.5971 Info Closing old configuration.
+2026-04-03 13:26:41.5971 Info LogFactory shutdown completed.
+2026-04-03 13:26:45.9812 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:26:46.0114 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:26:46.0150 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:26:46.0168 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:26:46.0397 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:27:43.3653 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:27:43.3941 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:27:43.3975 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:27:43.3975 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:27:43.4205 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:27:44.6706 Info LogFactory shutting down ...
+2026-04-03 13:27:44.6706 Info Closing old configuration.
+2026-04-03 13:27:44.6733 Info LogFactory shutdown completed.
+2026-04-03 13:27:51.4836 Info LogFactory shutting down ...
+2026-04-03 13:27:51.4836 Info Closing old configuration.
+2026-04-03 13:27:51.4862 Info LogFactory shutdown completed.
+2026-04-03 13:27:53.9068 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:27:53.9357 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:27:53.9390 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:27:53.9408 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:27:53.9623 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:28:41.7955 Info LogFactory shutting down ...
+2026-04-03 13:28:41.7955 Info Closing old configuration.
+2026-04-03 13:28:41.7981 Info LogFactory shutdown completed.
+2026-04-03 13:28:45.5757 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:28:45.6046 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:28:45.6046 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:28:45.6098 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:28:45.6309 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:41:43.1054 Info LogFactory shutting down ...
+2026-04-03 13:41:43.1054 Info Closing old configuration.
+2026-04-03 13:41:43.1095 Info LogFactory shutdown completed.
+2026-04-03 13:42:01.8891 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:42:01.9185 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:42:01.9220 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:42:01.9220 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:42:01.9453 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-03 13:46:25.5460 Info LogFactory shutting down ...
+2026-04-03 13:46:25.5460 Info Closing old configuration.
+2026-04-03 13:46:25.5487 Info LogFactory shutdown completed.
+2026-04-03 13:46:29.0069 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-03 13:46:29.0365 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-03 13:46:29.0365 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-03 13:46:29.0416 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-03 13:46:29.0635 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 09:22:37.1619 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 09:22:37.1907 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 09:22:37.1940 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 09:22:37.1940 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 09:22:37.2171 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 10:26:57.4884 Info LogFactory shutting down ...
+2026-04-09 10:26:57.4884 Info Closing old configuration.
+2026-04-09 10:26:57.4884 Info LogFactory shutdown completed.
+2026-04-09 10:27:01.7668 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 10:27:01.7956 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 10:27:01.7990 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 10:27:01.8008 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 10:27:01.8221 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 11:06:15.8016 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 11:06:15.8301 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 11:06:15.8334 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 11:06:15.8334 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 11:06:15.8567 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 11:08:16.6658 Info LogFactory shutting down ...
+2026-04-09 11:08:16.6658 Info Closing old configuration.
+2026-04-09 11:08:16.6685 Info LogFactory shutdown completed.
+2026-04-09 11:08:23.0652 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 11:08:23.0941 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 11:08:23.0975 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 11:08:23.0975 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 11:08:23.1204 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 11:27:16.5243 Info LogFactory shutting down ...
+2026-04-09 11:27:16.5243 Info Closing old configuration.
+2026-04-09 11:27:16.5243 Info LogFactory shutdown completed.
+2026-04-09 11:27:18.9014 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 11:27:18.9300 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 11:27:18.9334 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 11:27:18.9334 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 11:27:18.9561 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 11:30:27.6177 Info LogFactory shutting down ...
+2026-04-09 11:30:27.6177 Info Closing old configuration.
+2026-04-09 11:30:27.6205 Info LogFactory shutdown completed.
+2026-04-09 11:30:39.0215 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 11:30:39.0510 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 11:30:39.0544 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 11:30:39.0544 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 11:30:39.0777 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 11:35:24.4089 Info LogFactory shutting down ...
+2026-04-09 11:35:24.4089 Info Closing old configuration.
+2026-04-09 11:35:24.4089 Info LogFactory shutdown completed.
+2026-04-09 11:35:28.1778 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 11:35:28.2069 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 11:35:28.2102 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 11:35:28.2102 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 11:35:28.2332 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 11:39:44.1122 Info LogFactory shutting down ...
+2026-04-09 11:39:44.1123 Info Closing old configuration.
+2026-04-09 11:39:44.1123 Info LogFactory shutdown completed.
+2026-04-09 11:40:15.2817 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 11:40:15.3107 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 11:40:15.3141 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 11:40:15.3141 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 11:40:15.3377 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 11:41:47.6066 Info LogFactory shutting down ...
+2026-04-09 11:41:47.6066 Info Closing old configuration.
+2026-04-09 11:41:47.6093 Info LogFactory shutdown completed.
+2026-04-09 11:41:49.9638 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 11:41:49.9928 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 11:41:49.9928 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 11:41:49.9980 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 11:41:50.0197 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 11:48:15.0566 Info LogFactory shutting down ...
+2026-04-09 11:48:15.0566 Info Closing old configuration.
+2026-04-09 11:48:15.0566 Info LogFactory shutdown completed.
+2026-04-09 11:48:32.5516 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 11:48:32.5807 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 11:48:32.5807 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 11:48:32.5857 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 11:48:32.6068 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 12:00:23.2175 Info LogFactory shutting down ...
+2026-04-09 12:00:23.2175 Info Closing old configuration.
+2026-04-09 12:00:23.2175 Info LogFactory shutdown completed.
+2026-04-09 12:01:23.5405 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 12:01:23.5698 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 12:01:23.5732 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 12:01:23.5732 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 12:01:23.5966 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 12:12:16.9621 Info LogFactory shutting down ...
+2026-04-09 12:12:16.9621 Info Closing old configuration.
+2026-04-09 12:12:16.9650 Info LogFactory shutdown completed.
+2026-04-09 12:12:30.4970 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 12:12:30.5259 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 12:12:30.5293 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 12:12:30.5293 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 12:12:30.5523 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 12:14:20.6739 Info LogFactory shutting down ...
+2026-04-09 12:14:20.6739 Info Closing old configuration.
+2026-04-09 12:14:20.6766 Info LogFactory shutdown completed.
+2026-04-09 12:15:05.9804 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 12:15:06.0091 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 12:15:06.0125 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 12:15:06.0125 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 12:15:06.0356 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 12:18:20.0067 Info LogFactory shutting down ...
+2026-04-09 12:18:20.0067 Info Closing old configuration.
+2026-04-09 12:18:20.0094 Info LogFactory shutdown completed.
+2026-04-09 12:23:27.0082 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 12:23:27.0377 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 12:23:27.0411 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 12:23:27.0411 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 12:23:27.0641 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 12:23:49.6339 Info LogFactory shutting down ...
+2026-04-09 12:23:49.6339 Info Closing old configuration.
+2026-04-09 12:23:49.6365 Info LogFactory shutdown completed.
+2026-04-09 12:23:53.9613 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 12:23:53.9906 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 12:23:53.9940 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 12:23:53.9940 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 12:23:54.0173 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 12:24:40.7336 Info LogFactory shutting down ...
+2026-04-09 12:24:40.7336 Info Closing old configuration.
+2026-04-09 12:24:40.7336 Info LogFactory shutdown completed.
+2026-04-09 12:24:43.1013 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 12:24:43.1299 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 12:24:43.1332 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 12:24:43.1332 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 12:24:43.1558 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 12:25:49.7136 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 12:25:49.7432 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 12:25:49.7466 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 12:25:49.7483 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 12:25:49.7693 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 12:29:17.9916 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 12:29:18.0205 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 12:29:18.0205 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 12:29:18.0257 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 12:29:18.0474 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 13:11:02.5600 Info LogFactory shutting down ...
+2026-04-09 13:11:02.5600 Info Closing old configuration.
+2026-04-09 13:11:02.5627 Info LogFactory shutdown completed.
+2026-04-09 13:11:06.2795 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 13:11:06.3090 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 13:11:06.3124 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 13:11:06.3124 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 13:11:06.3359 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 13:13:12.8529 Info LogFactory shutting down ...
+2026-04-09 13:13:12.8529 Info Closing old configuration.
+2026-04-09 13:13:12.8529 Info LogFactory shutdown completed.
+2026-04-09 13:13:31.2611 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 13:13:31.2909 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 13:13:31.2943 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 13:13:31.2943 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 13:13:31.3178 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 13:16:39.7429 Info LogFactory shutting down ...
+2026-04-09 13:16:39.7429 Info Closing old configuration.
+2026-04-09 13:16:39.7454 Info LogFactory shutdown completed.
+2026-04-09 13:16:46.2415 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 13:16:46.2708 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 13:16:46.2742 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 13:16:46.2742 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 13:16:46.2976 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 13:20:09.0029 Info LogFactory shutting down ...
+2026-04-09 13:20:09.0029 Info Closing old configuration.
+2026-04-09 13:20:09.0056 Info LogFactory shutdown completed.
+2026-04-09 13:20:20.2887 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 13:20:20.3179 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 13:20:20.3213 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 13:20:20.3213 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 13:20:20.3447 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 13:31:04.8023 Info LogFactory shutting down ...
+2026-04-09 13:31:04.8023 Info Closing old configuration.
+2026-04-09 13:31:04.8050 Info LogFactory shutdown completed.
+2026-04-09 13:31:11.4014 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 13:31:11.4301 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 13:31:11.4334 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 13:31:11.4334 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 13:31:11.4563 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 13:49:44.0578 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 13:49:44.0871 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 13:49:44.0905 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 13:49:44.0923 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 13:49:44.1138 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 13:56:50.1657 Info LogFactory shutting down ...
+2026-04-09 13:56:50.1657 Info Closing old configuration.
+2026-04-09 13:56:50.1686 Info LogFactory shutdown completed.
+2026-04-09 13:56:57.0502 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 13:56:57.0790 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 13:56:57.0824 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 13:56:57.0824 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 13:56:57.1053 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 14:17:25.9964 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 14:17:26.0257 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 14:17:26.0291 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 14:17:26.0291 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 14:17:26.0524 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 14:20:08.9074 Info LogFactory shutting down ...
+2026-04-09 14:20:08.9074 Info Closing old configuration.
+2026-04-09 14:20:08.9102 Info LogFactory shutdown completed.
+2026-04-09 14:20:15.8677 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 14:20:15.8972 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 14:20:15.9007 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 14:20:15.9007 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 14:20:15.9242 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 14:23:01.3126 Info LogFactory shutting down ...
+2026-04-09 14:23:01.3126 Info Closing old configuration.
+2026-04-09 14:23:01.3126 Info LogFactory shutdown completed.
+2026-04-09 14:27:51.5179 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 14:27:51.5469 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 14:27:51.5503 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 14:27:51.5503 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 14:27:51.5740 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 14:28:24.7421 Info LogFactory shutting down ...
+2026-04-09 14:28:24.7421 Info Closing old configuration.
+2026-04-09 14:28:24.7447 Info LogFactory shutdown completed.
+2026-04-09 14:28:28.3400 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 14:28:28.3696 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 14:28:28.3731 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 14:28:28.3731 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 14:28:28.3972 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 14:34:12.7748 Info LogFactory shutting down ...
+2026-04-09 14:34:12.7748 Info Closing old configuration.
+2026-04-09 14:34:12.7775 Info LogFactory shutdown completed.
+2026-04-09 14:34:17.3755 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 14:34:17.4048 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 14:34:17.4083 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 14:34:17.4083 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 14:34:17.4315 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 14:48:28.6800 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 14:48:28.7089 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 14:48:28.7089 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 14:48:28.7140 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 14:48:28.7354 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 14:51:33.0824 Info LogFactory shutting down ...
+2026-04-09 14:51:33.0824 Info Closing old configuration.
+2026-04-09 14:51:33.0850 Info LogFactory shutdown completed.
+2026-04-09 14:51:49.7659 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 14:51:49.7952 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 14:51:49.7986 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 14:51:49.8005 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 14:51:49.8220 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 14:53:13.3149 Info LogFactory shutting down ...
+2026-04-09 14:53:13.3149 Info Closing old configuration.
+2026-04-09 14:53:13.3176 Info LogFactory shutdown completed.
+2026-04-09 14:53:25.7292 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 14:53:25.7583 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 14:53:25.7617 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 14:53:25.7617 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 14:53:25.7847 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 15:28:02.8215 Info LogFactory shutting down ...
+2026-04-09 15:28:02.8215 Info Closing old configuration.
+2026-04-09 15:28:02.8215 Info LogFactory shutdown completed.
+2026-04-09 15:32:37.0426 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 15:32:37.0720 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 15:32:37.0753 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 15:32:37.0771 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 15:32:37.0984 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 15:38:34.3450 Info LogFactory shutting down ...
+2026-04-09 15:38:34.3450 Info Closing old configuration.
+2026-04-09 15:38:34.3450 Info LogFactory shutdown completed.
+2026-04-09 15:38:38.0977 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 15:38:38.1266 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 15:38:38.1299 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 15:38:38.1299 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 15:38:38.1531 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 15:50:44.0490 Info LogFactory shutting down ...
+2026-04-09 15:50:44.0490 Info Closing old configuration.
+2026-04-09 15:50:44.0490 Info LogFactory shutdown completed.
+2026-04-09 15:50:51.9187 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 15:50:51.9474 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 15:50:51.9507 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 15:50:51.9524 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 15:50:51.9739 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 16:03:32.5205 Info LogFactory shutting down ...
+2026-04-09 16:03:32.5205 Info Closing old configuration.
+2026-04-09 16:03:32.5205 Info LogFactory shutdown completed.
+2026-04-09 16:03:36.2108 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 16:03:36.2398 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 16:03:36.2432 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 16:03:36.2450 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 16:03:36.2662 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 16:17:47.6352 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 16:17:47.6641 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 16:17:47.6675 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 16:17:47.6692 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 16:17:47.6906 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 16:53:32.9355 Info LogFactory shutting down ...
+2026-04-09 16:53:32.9355 Info Closing old configuration.
+2026-04-09 16:53:32.9386 Info LogFactory shutdown completed.
+2026-04-09 16:53:41.5719 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 16:53:41.6009 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 16:53:41.6009 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 16:53:41.6060 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 16:53:41.6272 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 17:00:48.3861 Info LogFactory shutting down ...
+2026-04-09 17:00:48.3861 Info Closing old configuration.
+2026-04-09 17:00:48.3889 Info LogFactory shutdown completed.
+2026-04-09 17:02:51.5422 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 17:02:51.5714 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 17:02:51.5748 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 17:02:51.5766 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 17:02:51.5982 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-09 17:10:39.1914 Info LogFactory shutting down ...
+2026-04-09 17:10:39.1914 Info Closing old configuration.
+2026-04-09 17:10:39.1942 Info LogFactory shutdown completed.
+2026-04-09 17:10:44.0626 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-09 17:10:44.0915 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-09 17:10:44.0949 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-09 17:10:44.0967 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-09 17:10:44.1183 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 09:56:58.6031 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 09:56:58.6321 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 09:56:58.6355 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 09:56:58.6372 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 09:56:58.6592 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 09:59:36.6690 Info LogFactory shutting down ...
+2026-04-10 09:59:36.6690 Info Closing old configuration.
+2026-04-10 09:59:36.6690 Info LogFactory shutdown completed.
+2026-04-10 10:56:43.9195 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 10:56:43.9486 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 10:56:43.9486 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 10:56:43.9538 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 10:56:43.9756 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 10:58:32.2453 Info LogFactory shutting down ...
+2026-04-10 10:58:32.2453 Info Closing old configuration.
+2026-04-10 10:58:32.2453 Info LogFactory shutdown completed.
+2026-04-10 10:58:36.4575 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 10:58:36.4871 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 10:58:36.4905 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 10:58:36.4923 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 10:58:36.5139 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 11:14:11.8140 Info LogFactory shutting down ...
+2026-04-10 11:14:11.8140 Info Closing old configuration.
+2026-04-10 11:14:11.8167 Info LogFactory shutdown completed.
+2026-04-10 11:18:32.1299 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 11:18:32.1593 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 11:18:32.1626 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 11:18:32.1643 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 11:18:32.1853 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 11:19:01.9712 Info LogFactory shutting down ...
+2026-04-10 11:19:01.9712 Info Closing old configuration.
+2026-04-10 11:19:01.9738 Info LogFactory shutdown completed.
+2026-04-10 11:22:37.6694 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 11:22:37.6984 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 11:22:37.7017 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 11:22:37.7017 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 11:22:37.7243 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 11:45:24.6673 Info LogFactory shutting down ...
+2026-04-10 11:45:24.6673 Info Closing old configuration.
+2026-04-10 11:45:24.6699 Info LogFactory shutdown completed.
+2026-04-10 12:17:00.7166 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:17:00.7453 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:17:00.7487 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:17:00.7487 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:17:00.7716 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 12:20:52.5951 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:20:52.6247 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:20:52.6247 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:20:52.6298 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:20:52.6521 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 12:23:32.7933 Info LogFactory shutting down ...
+2026-04-10 12:23:32.7933 Info Closing old configuration.
+2026-04-10 12:23:32.7933 Info LogFactory shutdown completed.
+2026-04-10 12:23:36.7256 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:23:36.7553 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:23:36.7587 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:23:36.7605 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:23:36.7821 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 12:25:17.7288 Info LogFactory shutting down ...
+2026-04-10 12:25:17.7288 Info Closing old configuration.
+2026-04-10 12:25:17.7288 Info LogFactory shutdown completed.
+2026-04-10 12:25:30.7235 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:25:30.7526 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:25:30.7526 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:25:30.7577 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:25:30.7788 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 12:38:38.3826 Info LogFactory shutting down ...
+2026-04-10 12:38:38.3826 Info Closing old configuration.
+2026-04-10 12:38:38.3862 Info LogFactory shutdown completed.
+2026-04-10 12:38:50.9478 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:38:50.9767 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:38:50.9767 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:38:50.9818 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:38:51.0030 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 12:40:20.1014 Info LogFactory shutting down ...
+2026-04-10 12:40:20.1014 Info Closing old configuration.
+2026-04-10 12:40:20.1014 Info LogFactory shutdown completed.
+2026-04-10 12:40:24.7475 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:40:24.7767 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:40:24.7767 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:40:24.7819 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:40:24.8035 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 12:45:49.5432 Info LogFactory shutting down ...
+2026-04-10 12:45:49.5432 Info Closing old configuration.
+2026-04-10 12:45:49.5461 Info LogFactory shutdown completed.
+2026-04-10 12:45:53.6996 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:45:53.7289 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:45:53.7289 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:45:53.7340 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:45:53.7552 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 12:47:51.3413 Info LogFactory shutting down ...
+2026-04-10 12:47:51.3413 Info Closing old configuration.
+2026-04-10 12:47:51.3413 Info LogFactory shutdown completed.
+2026-04-10 12:48:00.2778 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:48:00.3125 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:48:00.3125 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:48:00.3180 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:48:00.3428 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 12:49:15.7879 Info LogFactory shutting down ...
+2026-04-10 12:49:15.7879 Info Closing old configuration.
+2026-04-10 12:49:15.7907 Info LogFactory shutdown completed.
+2026-04-10 12:49:19.4256 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:49:19.4548 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:49:19.4583 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:49:19.4583 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:49:19.4823 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 12:52:05.5859 Info LogFactory shutting down ...
+2026-04-10 12:52:05.5859 Info Closing old configuration.
+2026-04-10 12:52:05.5885 Info LogFactory shutdown completed.
+2026-04-10 12:52:16.1619 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:52:16.1907 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:52:16.1941 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:52:16.1941 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:52:16.2168 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 12:53:05.3740 Info LogFactory shutting down ...
+2026-04-10 12:53:05.3740 Info Closing old configuration.
+2026-04-10 12:53:05.3767 Info LogFactory shutdown completed.
+2026-04-10 12:57:05.2337 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 12:57:05.2626 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 12:57:05.2661 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 12:57:05.2661 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 12:57:05.2890 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 13:01:35.8892 Info LogFactory shutting down ...
+2026-04-10 13:01:35.8892 Info Closing old configuration.
+2026-04-10 13:01:35.8892 Info LogFactory shutdown completed.
+2026-04-10 13:16:53.8217 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 13:16:53.8507 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 13:16:53.8542 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 13:16:53.8542 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 13:16:53.8775 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 13:23:47.0442 Info LogFactory shutting down ...
+2026-04-10 13:23:47.0443 Info Closing old configuration.
+2026-04-10 13:23:47.0443 Info LogFactory shutdown completed.
+2026-04-10 13:46:07.9651 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 13:46:07.9937 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 13:46:07.9971 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 13:46:07.9971 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 13:46:08.0202 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 13:55:12.7371 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 13:55:12.7663 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 13:55:12.7696 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 13:55:12.7696 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 13:55:12.7926 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 13:55:14.0479 Info LogFactory shutting down ...
+2026-04-10 13:55:14.0479 Info Closing old configuration.
+2026-04-10 13:55:14.0504 Info LogFactory shutdown completed.
+2026-04-10 13:55:29.7469 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 13:55:29.7762 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 13:55:29.7796 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 13:55:29.7814 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 13:55:29.8027 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 13:55:31.0603 Info LogFactory shutting down ...
+2026-04-10 13:55:31.0603 Info Closing old configuration.
+2026-04-10 13:55:31.0603 Info LogFactory shutdown completed.
+2026-04-10 13:55:49.3283 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 13:55:49.3575 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 13:55:49.3610 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 13:55:49.3610 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 13:55:49.3844 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 13:59:21.6226 Info LogFactory shutting down ...
+2026-04-10 13:59:21.6226 Info Closing old configuration.
+2026-04-10 13:59:21.6253 Info LogFactory shutdown completed.
+2026-04-10 13:59:26.1676 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 13:59:26.1965 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 13:59:26.1965 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 13:59:26.2016 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 13:59:26.2227 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-10 14:01:05.0911 Info LogFactory shutting down ...
+2026-04-10 14:01:05.0911 Info Closing old configuration.
+2026-04-10 14:01:05.0939 Info LogFactory shutdown completed.
+2026-04-10 14:01:11.6501 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-10 14:01:11.6806 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-10 14:01:11.6843 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-10 14:01:11.6843 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-10 14:01:11.7087 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-16 11:24:10.5005 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-16 11:24:10.5295 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-16 11:24:10.5329 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-16 11:24:10.5329 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-16 11:24:10.5563 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-16 11:25:22.1222 Info LogFactory shutting down ...
+2026-04-16 11:25:22.1222 Info Closing old configuration.
+2026-04-16 11:25:22.1249 Info LogFactory shutdown completed.
+2026-04-17 08:46:50.8097 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-17 08:46:50.8385 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-17 08:46:50.8419 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-17 08:46:50.8419 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-17 08:46:50.8647 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-17 08:47:13.8076 Info LogFactory shutting down ...
+2026-04-17 08:47:13.8076 Info Closing old configuration.
+2026-04-17 08:47:13.8102 Info LogFactory shutdown completed.
+2026-04-17 13:19:57.9598 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-17 13:19:57.9892 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-17 13:19:57.9925 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-17 13:19:57.9925 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-17 13:19:58.0159 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-17 13:19:59.3103 Info LogFactory shutting down ...
+2026-04-17 13:19:59.3103 Info Closing old configuration.
+2026-04-17 13:19:59.3130 Info LogFactory shutdown completed.
+2026-04-17 13:21:10.5738 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-17 13:21:10.6030 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-17 13:21:10.6064 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-17 13:21:10.6064 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-17 13:21:10.6295 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-17 13:21:11.8915 Info LogFactory shutting down ...
+2026-04-17 13:21:11.8915 Info Closing old configuration.
+2026-04-17 13:21:11.8940 Info LogFactory shutdown completed.
+2026-04-17 13:22:00.5301 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-17 13:22:00.5591 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-17 13:22:00.5624 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-17 13:22:00.5624 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-17 13:22:00.5856 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-17 13:22:01.8630 Info LogFactory shutting down ...
+2026-04-17 13:22:01.8630 Info Closing old configuration.
+2026-04-17 13:22:01.8656 Info LogFactory shutdown completed.
+2026-04-17 13:26:26.8863 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-17 13:26:26.9153 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-17 13:26:26.9187 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-17 13:26:26.9205 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-17 13:26:26.9421 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config
+2026-04-17 13:28:09.7084 Info LogFactory shutting down ...
+2026-04-17 13:28:09.7084 Info Closing old configuration.
+2026-04-17 13:28:09.7084 Info LogFactory shutdown completed.
+2026-04-23 11:19:37.7476 Error Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included? Exception: NLog.NLogConfigurationException: Failed to create Target with unknown type-alias: 'Database' - Extension NLog.Database not included?
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-04-23 11:19:37.7769 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-04-23 11:19:37.7803 Warn Error has been raised. Exception: NLog.NLogConfigurationException: Target 'database' not found for logging rule: *.
+2026-04-23 11:19:37.7803 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.0.4914. Product version: 6.1.0+5b1846554f5a8f98878ca64cce5a485ca3b8275c. GlobalAssemblyCache: False
+2026-04-23 11:19:37.8037 Info Configuration initialized: TargetNames=lifetimeConsole, ConfigItems=7, AutoReload=true, FilePath=/home/mvalandro/Desktop/_template_Net/myProjectStart/myProjectStartCore/bin/Debug/net10.0/nlog.config

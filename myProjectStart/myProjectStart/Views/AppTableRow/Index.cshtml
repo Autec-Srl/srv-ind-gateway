@@ -1,0 +1,53 @@
+@model myProjectStart.ViewModels.AppTableRowIndexViewModel
+
+<div class="autec-header-row row"> 
+    <div class="col-1">
+        <a href="/s_Table/Index" class="btn btn-info">@("#BACK".Translate())</a>
+    </div>
+    <div class="col-11 autec-header-text">
+        @Model.TableDescr
+    </div>
+</div>
+
+<div class="navbar navbar-expand-md navbar-light">
+    <table class="autec-full-width-table">
+        <tr>
+            <td>
+            </td>
+            <td class="text-right">
+                <a class='btn btn-primary' href='@Url.Action("Create", new {id=Model.TableID})'>
+                    <i class='ri-file-line'></i>&nbsp;@("#ADD-VALUE".Translate())
+                </a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+
+<div class="table-responsive">
+    <table class="table tablem-sm table-striped table-bordered bootstrap-datatable datatable dataTable shadow autec-table-small">
+        <thead class="thead-dark">
+            <tr>
+                <th class="autec-col-120"></th>
+                <th class="autec-col-200">@Html.DisplayNameFor(model => model.AppTableRowList.First().TableRowValue)</th>
+                <th>@Html.DisplayNameFor(model => model.AppTableRowList.First().TableRowDescr)</th>
+                <th class="autec-col-120">@Html.DisplayNameFor(model => model.AppTableRowList.First().isEnabled)</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.AppTableRowList)
+            {
+                <tr>
+                    <td>
+                        @Html.ActionLink("#EDIT".Translate(), "Edit", new { id = item.TableRowID }, new { @class = "btn btn-warning btn-xs" })
+                    </td>
+                    <td>@Html.DisplayFor(i => item.TableRowValue)</td>
+                    <td>@Html.DisplayFor(i => item.TableRowDescr)</td>
+                    <td>@Html.DisplayFor(i => item.isEnabled)</td>
+                </tr>
+
+            }
+        </tbody>
+    </table>
+</div>

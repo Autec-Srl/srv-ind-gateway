@@ -1,0 +1,123 @@
+@model myProjectStart.ViewModels.AppUserEditViewModel
+@using (Html.BeginForm("Edit"))
+{
+    <div class="row">
+        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">@("#EDIT".Translate())</h6>
+                </div>
+                <div class="card-body">
+
+                    @Html.AntiForgeryToken()
+                    <div class="row">
+                        @Html.HiddenFor(c => c.AppUser.UserID)
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            @Html.LabelFor(x => x.AppUser.UserID, new { @class = "control-label" })
+                            <div class="controls">
+                                <div class="form-control autec-readonly-field">@Model.AppUser.UserID</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            @Html.LabelFor(x => x.AppUser.Firstname, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppUser.Firstname, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppUser.Firstname, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            @Html.LabelFor(x => x.AppUser.Surname, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppUser.Surname, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppUser.Surname, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            @Html.LabelFor(x => x.AppUser.Language, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.DropDownListFor(x => x.AppUser.Language, Model.AppLanguageSelectList, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppUser.Language, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            @Html.LabelFor(x => x.AppUser.CompleteName, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppUser.CompleteName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppUser.CompleteName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                            @Html.LabelFor(x => x.AppUser.Email, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppUser.Email, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppUser.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            @Html.LabelFor(x => x.AppUser.CompanyID, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppUser.CompanyID, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppUser.CompanyID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            @Html.LabelFor(x => x.AppUser.DateFormat, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppUser.DateFormat, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppUser.DateFormat, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            @Html.LabelFor(x => x.AppUser.TimeAMPM, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.CheckBoxFor(x => x.AppUser.TimeAMPM, new { id = "TimeAMPM_" + Model.AppUser.TimeAMPM, data_toggle = "toggle", data_onstyle = "primary" })
+                                @Html.ValidationMessageFor(x => x.AppUser.TimeAMPM, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            @Html.LabelFor(x => x.AppUser.NumberDecimalSeparator, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppUser.NumberDecimalSeparator, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppUser.NumberDecimalSeparator, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            @Html.LabelFor(x => x.AppUser.NumberGroupSeparator, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.AppUser.NumberGroupSeparator, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AppUser.NumberGroupSeparator, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                            @Html.LabelFor(x => x.AppUser.isEnabled, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.CheckBoxFor(x => x.AppUser.isEnabled, new { id = "isEnabled_" + Model.AppUser.isEnabled, data_toggle = "toggle", data_onstyle = "primary" })
+                                @Html.ValidationMessageFor(x => x.AppUser.isEnabled, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+                    <hr />
+
+
+
+                    <div class="navbar navbar-expand-md   navbar-light">
+                        <table class="autec-full-width-table">
+                            <tr>
+                                <td>
+                                    <a href="/AppUser" class="btn btn-info"><i class="ri-arrow-left-line"></i>&nbsp;@("#BACK".Translate())</a>
+                                </td>
+                                <td class="text-right">
+                                    <button type="submit" class="btn btn-primary">@("#SAVE".Translate())</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+} 

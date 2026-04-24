@@ -1,0 +1,328 @@
+@model myProjectStartCore.ViewModels.AppUserViewModel
+
+<div class="row">
+    <div class="col-12">
+
+        <div class="card shadow mb-3">
+            <div class="card-body py-2">
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <button type="button" class="btn btn-primary" onclick="openAddUserFromPeopleModal()">
+                        <i class="ri-user-add-line"></i> @("#ADD-USER".Translate())
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="openCreateExternalUserModal()">
+                        <i class="ri-user-settings-line"></i> @("#NEW-EXTERNAL-USER".Translate())
+                    </button>
+                    <a asp-action="Grid" asp-controller="AppUser" class="btn btn-primary">
+                        <i class="ri-grid-line"></i> @("#APPUSER-GRID".Translate())
+                    </a>
+                    <div class="vr mx-1 d-none d-md-block"></div>
+                    <button type="button" class="btn btn-secondary" id="btnCheckEnabled" onclick="checkEnabledWithPeopleApi()">
+                        <i class="ri-user-search-line"></i> @("#CHECK-ENABLED".Translate())
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btnSyncData" onclick="syncDataFromPeople()">
+                        <i class="ri-refresh-line"></i> @("#SYNC-DATA".Translate())
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow mb-3">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-search-line"></i> @("#SEARCH".Translate())</h6>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("Search", "AppUser", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label">@("#SEARCHNAME".Translate())</label>
+                            @Html.TextBoxFor(x => x.SearchName, new { @class = "form-control", placeholder = "#SEARCHNAME".Translate() })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@("#ROLES".Translate())</label>
+                            <div class="d-flex flex-wrap gap-3">
+                                @foreach (var role in Model.AllRoleList)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="SelectedRoleList"
+                                               value="@role.RoleID" id="role_@role.RoleID"
+                                               @(Model.SelectedRoleList.Contains(role.RoleID) ? "checked" : "") />
+                                        <label class="form-check-label" for="role_@role.RoleID">@role.RoleDescr</label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="ri-search-line"></i> @("#SEARCH".Translate())
+                                </button>
+                                <button type="submit" formaction="@Url.Action("ClearSearch", "AppUser")" class="btn btn-secondary">
+                                    <i class="ri-close-line"></i> @("#CLEAR".Translate())
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary">@("#USERS".Translate()) (@Model.Users.Count)</h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-bordered shadow datatable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th>@("#ROLES".Translate())</th>
+                            <th>@Html.DisplayNameFor(model => model.Users.First().UserID)</th>
+                            <th>@Html.DisplayNameFor(model => model.Users.First().Firstname)</th>
+                            <th>@Html.DisplayNameFor(model => model.Users.First().Surname)</th>
+                            <th>@Html.DisplayNameFor(model => model.Users.First().Email)</th>
+                            <th>@Html.DisplayNameFor(model => model.Users.First().CompanyID)</th>
+                            <th>@Html.DisplayNameFor(model => model.Users.First().LocationDescr)</th>
+                            <th>@Html.DisplayNameFor(model => model.Users.First().DepartmentDescr)</th>
+                            <th>@Html.DisplayNameFor(model => model.Users.First().EmployeeJobDescription)</th>
+                            <th>@Html.DisplayNameFor(model => model.Users.First().isEnabled)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Users)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    <a asp-action="Edit" asp-controller="AppUser" asp-route-UserID="@item.UserID" class="btn btn-warning btn-sm">
+                                        <i class="ri-pencil-line"></i> @("#EDIT".Translate())
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="UserRoles" asp-controller="AppUser" asp-route-UserID="@item.UserID" class="btn btn-info btn-sm">
+                                        <i class="ri-user-settings-line"></i> @("#ROLES".Translate())
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    @if (item.AppUserRole.Count() == 0)
+                                    {
+                                        <a asp-action="UserDelete" asp-controller="AppUser" asp-route-UserID="@item.UserID" class="btn btn-danger btn-sm user-delete-link" href="@Url.Action("UserDelete", "AppUser", new { UserID = item.UserID })">
+                                            <i class="ri-delete-bin-line"></i> @("#DELETE".Translate())
+                                        </a>
+                                    }
+                                </td>
+                                <td>
+                                    @foreach (var r1 in item.AppUserRole)
+                                    {
+                                        <span class="badge bg-primary">@r1.AppRole?.RoleDescr</span>
+                                    }
+                                </td>
+                                <td>@Html.DisplayFor(i => item.UserID)</td>
+                                <td>@Html.DisplayFor(i => item.Firstname)</td>
+                                <td>@Html.DisplayFor(i => item.Surname)</td>
+                                <td>@Html.DisplayFor(i => item.Email)</td>
+                                <td>
+                                    <span class="fw-semibold">@item.CompanyID</span>
+                                    @if (item.AppCompany != null && !string.IsNullOrEmpty(item.AppCompany.CompanyDescr))
+                                    {
+                                        <br /><small class="text-muted">@item.AppCompany.CompanyDescr</small>
+                                    }
+                                </td>
+                                <td>@Html.DisplayFor(i => item.LocationDescr)</td>
+                                <td>@Html.DisplayFor(i => item.DepartmentDescr)</td>
+                                <td>@Html.DisplayFor(i => item.EmployeeJobDescription)</td>
+                                <td>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" disabled @(item.isEnabled ? "checked" : "")>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    var _token = $('input[name="__RequestVerificationToken"]').first().val();
+
+    $(function () {
+        $(document).on('click', 'a.user-delete-link', function (e) {
+            e.preventDefault();
+            var url = $(this).attr('href');
+            showConfirmModal('@("#CONFIRM-DELETE".Translate())', '<p>@("#CONFIRM-DELETE".Translate())</p>', function () { location.href = url; }, { cancelText: '@("#CANCEL".Translate())', okText: '@("#DELETE".Translate())' });
+        });
+    });
+
+    // ── Add User from People modal ──────────────────────────────────────────
+
+    function openAddUserFromPeopleModal() {
+        openModal('@Url.Action("GetAddUserFromPeopleModal", "AppUser")');
+    }
+
+    function searchPeopleUsers() {
+        var searchTerm = $('#peopleSearchInput').val();
+        var btn = document.getElementById('btnPeopleSearch');
+        if (btn) btn.disabled = true;
+        $('#peopleSearchResults').html('<p class="text-center text-muted"><i class="ri-loader-4-line"></i> @("#LOADING".Translate())</p>');
+
+        $.ajax({
+            url: '@Url.Action("SearchPeopleUsers", "AppUser")',
+            type: 'POST',
+            data: { searchTerm: searchTerm, __RequestVerificationToken: $('#modalContent input[name="__RequestVerificationToken"]').val() || _token },
+            success: function (response) {
+                if (!response.success) {
+                    $('#peopleSearchResults').html('<p class="text-danger text-center"><i class="ri-error-warning-line"></i> ' + (response.message || '') + '</p>');
+                    return;
+                }
+                if (response.results.length === 0) {
+                    $('#peopleSearchResults').html('<p class="text-muted text-center small">@("#NO-RESULTS".Translate())</p>');
+                    return;
+                }
+                var html = '<div class="table-responsive"><table class="table table-sm table-hover table-bordered mb-0"><thead class="table-secondary"><tr>'
+                    + '<th></th>'
+                    + '<th>@("#USERID".Translate())</th>'
+                    + '<th>@("#COMPLETENAME".Translate())</th>'
+                    + '<th>@("#EMAIL".Translate())</th>'
+                    + '<th>@("#COMPANY".Translate())</th>'
+                    + '</tr></thead><tbody>';
+                $.each(response.results, function (i, u) {
+                    var companyCell = escapeHtml(u.companyID) + (u.companyDescr ? ' - ' + escapeHtml(u.companyDescr) : '');
+                    html += '<tr>'
+                        + '<td class="text-center"><button type="button" class="btn btn-success btn-sm"'
+                        + ' data-userid="' + escapeHtml(u.userID) + '"'
+                        + ' data-locationdescr="' + escapeHtml(u.locationDescr || '') + '"'
+                        + ' data-departmentdescr="' + escapeHtml(u.departmentDescr || '') + '"'
+                        + ' data-jobdescription="' + escapeHtml(u.employeeJobDescription || '') + '"'
+                        + ' onclick="addUserFromPeople(this)">'
+                        + '<i class="ri-add-line"></i> @("#ADD".Translate())</button></td>'
+                        + '<td>' + escapeHtml(u.userID) + '</td>'
+                        + '<td>' + escapeHtml(u.userCompleteName) + '</td>'
+                        + '<td>' + escapeHtml(u.userEmail) + '</td>'
+                        + '<td>' + companyCell + '</td>'
+                        + '</tr>';
+                });
+                html += '</tbody></table></div>';
+                $('#peopleSearchResults').html(html);
+            },
+            error: function () {
+                $('#peopleSearchResults').html('<p class="text-danger text-center"><i class="ri-error-warning-line"></i> @("#ERROR".Translate())</p>');
+            },
+            complete: function () { if (btn) btn.disabled = false; }
+        });
+    }
+
+    function addUserFromPeople(btn) {
+        var userID = btn.dataset.userid;
+        var locationDescr = btn.dataset.locationdescr || '';
+        var departmentDescr = btn.dataset.departmentdescr || '';
+        var jobDescription = btn.dataset.jobdescription || '';
+        var token = $('#modalContent input[name="__RequestVerificationToken"]').val() || _token;
+        $.ajax({
+            url: '@Url.Action("AddUserFromPeople", "AppUser")',
+            type: 'POST',
+            data: { userID: userID, locationDescr: locationDescr, departmentDescr: departmentDescr, jobDescription: jobDescription, __RequestVerificationToken: token },
+            success: function (response) {
+                if (response.success) {
+                    closeModal();
+                    location.reload();
+                } else {
+                    showMessageModal('@("#ERROR".Translate())', response.message || '', { type: 'error' });
+                }
+            },
+            error: function () {
+                showMessageModal('@("#ERROR".Translate())', '', { type: 'error' });
+            }
+        });
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ── New External User modal ──────────────────────────────────────────────
+
+    function openCreateExternalUserModal() {
+        openModal('@Url.Action("GetCreateExternalUserModal", "AppUser")');
+    }
+
+    function submitCreateExternalUser() {
+        var form = $('#createExternalUserForm');
+        if (!form[0].checkValidity()) {
+            form[0].reportValidity();
+            return;
+        }
+        if (form.find('input[name="Password"]').val() !== form.find('input[name="ConfirmPassword"]').val()) {
+            showMessageModal('@("#ERROR".Translate())', $('#createExternalUserForm').attr('data-password-mismatch') || 'Passwords do not match.', { type: 'error' });
+            return;
+        }
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            success: function (response) {
+                if (response.success) {
+                    closeModal();
+                    showMessageModal('@("#SAVED-SUCCESSFULLY".Translate())', response.message, { type: 'success', onClose: function () { location.reload(); } });
+                } else {
+                    showMessageModal('@("#ERROR".Translate())', response.message || '', { type: 'error' });
+                }
+            },
+            error: function () {
+                showMessageModal('@("#ERROR".Translate())', '', { type: 'error' });
+            }
+        });
+    }
+
+    // ── Check Enabled / Sync Data ────────────────────────────────────────────
+
+    function checkEnabledWithPeopleApi() {
+        var btn = document.getElementById('btnCheckEnabled');
+        if (btn) btn.disabled = true;
+        $.ajax({
+            url: '@Url.Action("CheckEnabledWithPeopleApi", "AppUser")',
+            type: 'POST',
+            data: { __RequestVerificationToken: _token },
+            success: function (response) {
+                if (response.success) {
+                    showMessageModal('@("#CHECK-ENABLED".Translate())', response.message, { type: 'info', onClose: function () { location.reload(); } });
+                } else {
+                    showMessageModal('@("#ERROR".Translate())', response.message || '', { type: 'error' });
+                }
+            },
+            error: function () {
+                showMessageModal('@("#ERROR".Translate())', '', { type: 'error' });
+            },
+            complete: function () { if (btn) btn.disabled = false; }
+        });
+    }
+
+    function syncDataFromPeople() {
+        var btn = document.getElementById('btnSyncData');
+        if (btn) btn.disabled = true;
+        $.ajax({
+            url: '@Url.Action("SyncDataFromPeople", "AppUser")',
+            type: 'POST',
+            data: { __RequestVerificationToken: _token },
+            success: function (response) {
+                if (response.success) {
+                    showMessageModal('@("#SYNC-DATA".Translate())', response.message, { type: 'info', onClose: function () { location.reload(); } });
+                } else {
+                    showMessageModal('@("#ERROR".Translate())', response.message || '', { type: 'error' });
+                }
+            },
+            error: function () {
+                showMessageModal('@("#ERROR".Translate())', '', { type: 'error' });
+            },
+            complete: function () { if (btn) btn.disabled = false; }
+        });
+    }
+</script>
+}

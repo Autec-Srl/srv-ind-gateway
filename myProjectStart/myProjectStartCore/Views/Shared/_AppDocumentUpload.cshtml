@@ -1,0 +1,225 @@
+@model myProjectStartCore.ViewModels.AppDocumentUploadViewModel
+@using myProjectStartCore.AppsCore
+
+<div class="card mb-3">
+    <div class="card-header bg-light">
+        <h5 class="mb-0"><i class="ri-attachment-line text-primary"></i> @("#DOCUMENTS".Translate())</h5>
+    </div>
+    <div class="card-body">
+
+        <!-- Upload Form -->
+        <form id="uploadForm_@Model.EntityTypeID" enctype="multipart/form-data" class="mb-4">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="entityTypeID_@Model.EntityTypeID" value="@Model.EntityTypeID" />
+            <input type="hidden" id="entityID_@Model.EntityTypeID" value="@Model.EntityID" />
+            <input type="hidden" id="subFolder_@Model.EntityTypeID" value="@Model.SubFolder" />
+
+            <div class="row align-items-end">
+                <div class="col-md-5 mb-2">
+                    <label class="form-label">@("#SELECTFILE".Translate())</label>
+                    <input type="file" id="fileInput_@Model.EntityTypeID" class="form-control" />
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">@("#DOCUMENTLABEL".Translate())</label>
+                    <input type="text" id="documentLabel_@Model.EntityTypeID" class="form-control" placeholder="@("#OPTIONAL".Translate())" />
+                </div>
+                <div class="col-md-3 mb-2 d-grid">
+                    <button type="button" class="btn btn-primary" onclick="uploadDocument_@(Model.EntityTypeID)()">
+                        <i class="ri-upload-cloud-2-line"></i> @("#UPLOAD".Translate())
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress mt-2 d-none" id="uploadProgress_@Model.EntityTypeID" style="height: 10px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </form>
+
+        <!-- Document List -->
+        <div class="table-responsive">
+            <table class="table table-hover table-sm" id="documentTable_@Model.EntityTypeID">
+                <thead class="table-dark">
+                    <tr>
+                        <th width="40"></th>
+                        <th>@("#FILENAME".Translate())</th>
+                        <th>@("#LABEL".Translate())</th>
+                        <th>@("#SIZE".Translate())</th>
+                        <th>@("#INSERTED".Translate())</th>
+                        <th>@("#STATUS".Translate())</th>
+                        <th width="50" class="text-center">@("#ACTIONS".Translate())</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated by AJAX -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        loadDocumentList_@(Model.EntityTypeID)();
+    });
+
+    function loadDocumentList_@(Model.EntityTypeID)() {
+        var entityTypeID = $('#entityTypeID_@Model.EntityTypeID').val();
+        var entityID = $('#entityID_@Model.EntityTypeID').val();
+
+        $.ajax({
+            url: '@Url.Action("List", "AppDocument")',
+            type: 'GET',
+            data: { entityTypeID: entityTypeID, entityID: entityID },
+            success: function (response) {
+                var tbody = $('#documentTable_@Model.EntityTypeID tbody');
+                tbody.empty();
+
+                if (response.data && response.data.length > 0) {
+                    $.each(response.data, function (i, doc) {
+                        var icon = "ri-file-line";
+                        var ext = doc.fileName.split('.').pop().toLowerCase();
+                        if (ext === 'pdf') icon = "ri-file-pdf-line text-danger";
+                        else if (['jpg', 'jpeg', 'png', 'gif'].includes(ext)) icon = "ri-image-line text-success";
+                        else if (['doc', 'docx'].includes(ext)) icon = "ri-file-word-line text-primary";
+                        else if (['xls', 'xlsx'].includes(ext)) icon = "ri-file-excel-line text-success";
+
+                        var tr = $('<tr>');
+
+                        // Download button
+                        tr.append($('<td>').addClass('text-nowrap').html(
+                            '<a href="/AppDocument/Download/' + doc.documentID + '" class="btn btn-sm btn-info" title="@("#DOWNLOAD".Translate())" target="_blank"><i class="ri-download-2-line"></i></a>'
+                        ));
+
+                        tr.append($('<td>').html('<i class="' + icon + ' me-1"></i> ' + doc.fileName));
+                        tr.append($('<td>').text(doc.label));
+                        tr.append($('<td>').text(doc.size));
+                        tr.append($('<td>').text(doc.inserted));
+
+                        // Status badge + dropdown
+                        var tdStatus = $('<td>');
+                        tdStatus.append($('<span>').attr('id', 'statusBadge_' + doc.documentID).addClass(doc.badgeClass).text(doc.statusDescr));
+
+                        @if (Model.StatusList != null && Model.StatusList.Any())
+                        {
+                            <text>
+                            var select = $('<select>').addClass('form-select form-select-sm d-inline-block w-auto ms-2 border-0')
+                                          .attr('onchange', 'changeDocumentStatus(' + doc.documentID + ', this.value)');
+                            select.append($('<' + 'option' + '>').val('').text('...'));
+                            @foreach (var status in Model.StatusList)
+                            {
+                            <text>select.append($('<' + 'option' + '>').val('@status.Value').text('@status.Text'));</text>
+                            }
+                            tdStatus.append(select);
+                            </text>
+                        }
+                        tr.append(tdStatus);
+
+                        // Disable button
+                        tr.append($('<td>').addClass('text-center').html(
+                            '<button type="button" class="btn btn-sm btn-danger" onclick="disableDocument_@(Model.EntityTypeID)(' + doc.documentID + ')" title="@("#DISABLE".Translate())"><i class="ri-delete-bin-line"></i></button>'
+                        ));
+
+                        tbody.append(tr);
+                    });
+                } else {
+                    tbody.append('<tr><td colspan="7" class="text-center text-muted py-3">@("#NODOCUMENTSFOUND".Translate())</td></tr>');
+                }
+            },
+            error: function () {
+                showMessageModal('@("#ERROR".Translate())', '@("#LOADERROR".Translate())', { type: 'error' });
+            }
+        });
+    }
+
+    function uploadDocument_@(Model.EntityTypeID)() {
+        var fileInput = $('#fileInput_@Model.EntityTypeID')[0];
+        if (fileInput.files.length === 0) {
+            showMessageModal('@("#WARNING".Translate())', '@("#PLEASESELECTFILE".Translate())', { type: 'warning' });
+            return;
+        }
+
+        var formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+        formData.append('entityTypeID', $('#entityTypeID_@Model.EntityTypeID').val());
+        formData.append('entityID', $('#entityID_@Model.EntityTypeID').val());
+        formData.append('subFolder', $('#subFolder_@Model.EntityTypeID').val());
+        formData.append('documentLabel', $('#documentLabel_@Model.EntityTypeID').val());
+        formData.append('__RequestVerificationToken', $('#uploadForm_@Model.EntityTypeID input[name="__RequestVerificationToken"]').val());
+
+        var progressBar = $('#uploadProgress_@Model.EntityTypeID');
+        var bar = progressBar.find('.progress-bar');
+        progressBar.removeClass('d-none');
+        bar.css('width', '0%').attr('aria-valuenow', 0);
+
+        $.ajax({
+            url: '@Url.Action("Upload", "AppDocument")',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            xhr: function () {
+                var xhr = new window.XMLHttpRequest();
+                xhr.upload.addEventListener("progress", function (evt) {
+                    if (evt.lengthComputable) {
+                        var pct = Math.round((evt.loaded / evt.total) * 100);
+                        bar.css('width', pct + '%').attr('aria-valuenow', pct);
+                    }
+                }, false);
+                return xhr;
+            },
+            success: function (response) {
+                progressBar.addClass('d-none');
+                if (response.success) {
+                    $('#fileInput_@Model.EntityTypeID').val('');
+                    $('#documentLabel_@Model.EntityTypeID').val('');
+                    loadDocumentList_@(Model.EntityTypeID)();
+                    showMessageModal('@("#SUCCESS".Translate())', '@("#UPLOADSUCCESS".Translate())', { type: 'success' });
+                } else {
+                    showMessageModal('@("#ERROR".Translate())', response.message, { type: 'error' });
+                }
+            },
+            error: function (xhr, status, error) {
+                progressBar.addClass('d-none');
+                showMessageModal('@("#ERROR".Translate())', '@("#UPLOADERROR".Translate())', { type: 'error' });
+            }
+        });
+    }
+
+    function disableDocument_@(Model.EntityTypeID)(documentID) {
+        showConfirmModal(
+            '@("#DISABLE".Translate())',
+            '@("#CONFIRMDISABLE".Translate())',
+            function () {
+                var token = $('input[name="__RequestVerificationToken"]').first().val();
+                $.ajax({
+                    url: '@Url.Action("Disable", "AppDocument")',
+                    type: 'POST',
+                    data: { id: documentID, __RequestVerificationToken: token },
+                    success: function (response) {
+                        if (response.success) {
+                            loadDocumentList_@(Model.EntityTypeID)();
+                        }
+                    }
+                });
+            }
+        );
+    }
+
+    if (typeof changeDocumentStatus !== 'function') {
+        window.changeDocumentStatus = function (documentID, statusID) {
+            if (!statusID) return;
+            var token = $('input[name="__RequestVerificationToken"]').first().val();
+            $.ajax({
+                url: '@Url.Action("SetStatus", "AppDocument")',
+                type: 'POST',
+                data: { id: documentID, statusID: statusID, __RequestVerificationToken: token },
+                success: function (response) {
+                    if (response.success) {
+                        $('#statusBadge_' + documentID).removeClass().addClass(response.badgeClass).text(response.statusDescr);
+                    }
+                }
+            });
+        };
+    }
+</script>

@@ -1,0 +1,43 @@
+@model IEnumerable<myProjectStart.Models.AppRole>
+
+ 
+
+<div class="navbar navbar-expand-md  navbar-light" >
+    <table class="autec-full-width-table">
+        <tr>
+            <td>
+            </td>
+            <td class="text-right">
+                <a class='btn btn-primary' href='@Url.Action("Create")'>
+                    <i class='ri-file-line'></i>&nbsp;@("#NEW".Translate())
+                </a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<table class="table table-striped table-bordered shadow autec-table-small">
+    <thead class="thead-dark">
+        <tr>
+            <th class="autec-col-80"></th> 
+            <th class="autec-col-80">@Html.DisplayNameFor(model => model.RoleID)</th>
+            <th>@Html.DisplayNameFor(model => model.RoleDescr)</th>
+            <th class="autec-col-120">@Html.DisplayNameFor(model => model.isEnabled)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.ActionLink("#EDIT".Translate(), "Edit", new { id = item.RoleID }, new { @class = "btn btn-warning " })
+                </td>
+                <td>@Html.DisplayFor(i => item.RoleID)</td>
+                <td>@Html.DisplayFor(i => item.RoleDescr)</td>
+                <td class="text-center">@Html.DisplayFor(i => item.isEnabled)</td>
+            </tr>
+
+        }
+    </tbody>
+</table>
+

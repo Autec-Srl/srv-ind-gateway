@@ -1,0 +1,69 @@
+@model myProjectStartCore.ViewModels.DashboardViewModel
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary">@("#DASHBOARD".Translate())</h6>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("Index", "AppDashboard", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.DashboardID, new { @class = "form-label" })
+                            @Html.DropDownListFor(m => m.DashboardID, new SelectList(Model.DashboardList, "DashboardID", "DashboardDescr", Model.DashboardID), "", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(m => m.DashboardID, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.EditNow, new { @class = "form-label" })
+                            <div class="form-check form-switch mt-2">
+                                @Html.CheckBoxFor(m => m.EditNow, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <div></div>
+                        <div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="ri-save-line"></i> @("#SAVE".Translate())
+                            </button>
+                        </div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.DashboardID))
+                {
+                    <div class="mt-4">
+                        <div id="dashboard-container">
+                            <!-- Dashboard content will be loaded here -->
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Load dashboard if DashboardID is set
+            @if (!string.IsNullOrEmpty(Model.DashboardID))
+            {
+                <text>
+                loadDashboard('@Model.DashboardID');
+                </text>
+            }
+        });
+
+        function loadDashboard(dashboardId) {
+            // This would typically load the dashboard content via AJAX
+            // Implementation depends on your dashboard system
+            $('#dashboard-container').html('<p>@("#LOADING-DASHBOARD".Translate())...</p>');
+        }
+    </script>
+}

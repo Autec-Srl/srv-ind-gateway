@@ -1,0 +1,22 @@
+[
+  {
+    "SettingsUserID": 1,
+    "UserID": "dom1\\mauro.rilla",
+    "UserSettingID": "APPUSER_SEARCHNAME",
+    "UserSettingValue": "",
+    "Inserted": "2026-02-16T15:20:40.930",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:20:43.180",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "SettingsUserID": 2,
+    "UserID": "dom1\\mauro.rilla",
+    "UserSettingID": "APPUSER_SEARCHROLES",
+    "UserSettingValue": "USER",
+    "Inserted": "2026-02-16T15:20:40.980",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:21:08.580",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  }
+]

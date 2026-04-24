@@ -1,0 +1,32 @@
+[
+  {
+    "EmailTemplateTypeID": 1,
+    "EmailTemplateTypeDescr": "Welcome Email",
+    "RowOrder": 10,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "EmailTemplateTypeID": 2,
+    "EmailTemplateTypeDescr": "Password Reset",
+    "RowOrder": 20,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "EmailTemplateTypeID": 3,
+    "EmailTemplateTypeDescr": "Notification",
+    "RowOrder": 30,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  }
+]

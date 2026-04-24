@@ -1,0 +1,987 @@
+@model myProjectStartCore.ViewModels.DbBrowserViewModel
+@{
+    ViewData["Title"] = "Database Browser";
+    var pkCol = Model.PrimaryKeyColumn;
+    var hasEditSupport = !string.IsNullOrEmpty(pkCol);
+}
+
+@Html.AntiForgeryToken()
+
+<div class="row g-3">
+
+    <!-- Left: Table list -->
+    <div class="col-md-3 col-lg-2">
+        <div class="card shadow h-100">
+            <div class="card-header py-2">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-list-unordered me-1"></i>Tables</h6>
+            </div>
+            <div class="card-body p-0 overflow-auto" style="max-height: calc(100vh - 210px);">
+                <ul class="list-group list-group-flush">
+                    @foreach (var t in Model.Tables)
+                    {
+                        <li class="list-group-item list-group-item-action p-0 @(t == Model.SelectedTable ? "active" : "")">
+                            <a href="@Url.Action("Index", new { table = t, page = 1 })"
+                               class="d-block px-3 py-2 text-decoration-none small @(t == Model.SelectedTable ? "text-white" : "")">
+                                @t
+                            </a>
+                        </li>
+                    }
+                </ul>
+                @if (Model.Tables.Count == 0)
+                {
+                    <div class="p-3 text-muted small">No tables found</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Content tabs -->
+    <div class="col-md-9 col-lg-10">
+
+        <ul class="nav nav-tabs mb-0" id="dbBrowserTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-data-btn" data-bs-toggle="tab"
+                        data-bs-target="#tabData" type="button" role="tab">
+                    <i class="ri-table-line me-1"></i>Data
+                    @if (Model.TotalCount >= 0)
+                    {
+                        <span class="badge bg-secondary ms-1">@Model.TotalCount</span>
+                    }
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-sql-btn" data-bs-toggle="tab"
+                        data-bs-target="#tabSql" type="button" role="tab">
+                    <i class="ri-code-s-slash-line me-1"></i>SQL Runner
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- ===== DATA TAB ===== -->
+            <div class="tab-pane fade show active" id="tabData" role="tabpanel">
+                <div class="card shadow border-top-0" style="border-radius: 0 0 .375rem .375rem;">
+                    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2 py-2">
+                        <div class="fw-bold text-primary">
+                            @if (!string.IsNullOrEmpty(Model.SelectedTable))
+                            {
+                                <span><i class="ri-database-2-line me-1"></i>@Model.SelectedTable</span>
+                                if (!hasEditSupport)
+                                {
+                                    <span class="badge bg-warning text-dark ms-2 small">No PK — editing disabled</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted">Select a table</span>
+                            }
+                        </div>
+                        <div class="d-flex gap-2 align-items-center">
+                            <form method="get" asp-action="Index" class="d-flex gap-2">
+                                <input type="hidden" name="table" value="@Model.SelectedTable" />
+                                <input type="search" name="search" value="@Model.Search"
+                                       placeholder="Search..." class="form-control form-control-sm"
+                                       style="max-width:180px;" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">
+                                    <i class="ri-search-line"></i>
+                                </button>
+                            </form>
+                            @if (!string.IsNullOrEmpty(Model.SelectedTable))
+                            {
+                                <a href="@Url.Action("Index", new { table = Model.SelectedTable, page = 1 })"
+                                   class="btn btn-sm btn-outline-secondary" title="Refresh">
+                                    <i class="ri-refresh-line"></i>
+                                </a>
+                                @if (hasEditSupport)
+                                {
+                                    <button type="button" class="btn btn-primary btn-sm btn-add-row"
+                                            data-table="@Model.SelectedTable">
+                                        <i class="ri-add-line"></i> Add New
+                                    </button>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <div class="card-body p-0">
+                        @if (!string.IsNullOrEmpty(Model.SelectedTable) && Model.ColumnInfo.Count > 0)
+                        {
+                            <div class="table-responsive" style="max-height: calc(100vh - 340px); overflow-y: auto;">
+                                <table class="table table-striped table-bordered table-sm mb-0 align-middle">
+                                    <thead class="table-dark sticky-top">
+                                        <tr>
+                                            @if (hasEditSupport)
+                                            {
+                                                <th style="width:50px;" class="text-center">&nbsp;</th>
+                                            }
+                                            @foreach (var col in Model.ColumnInfo)
+                                            {
+                                                <th class="text-nowrap">
+                                                    @col.Name
+                                                    @if (col.IsPrimaryKey)
+                                                    {
+                                                        <span class="badge bg-primary ms-1" style="font-size:.6rem;">PK</span>
+                                                    }
+                                                </th>
+                                            }
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var row in Model.Rows)
+                                        {
+                                            var pkDict = Model.ColumnInfo
+                                                .Where(c => c.IsPrimaryKey)
+                                                .ToDictionary(c => c.Name, c => row.TryGetValue(c.Name, out var pv) ? pv?.ToString() : "");
+                                            var pkJson = System.Text.Json.JsonSerializer.Serialize(pkDict);
+                                            <tr>
+                                                @if (hasEditSupport)
+                                                {
+                                                    <td class="text-center text-nowrap">
+                                                        <button type="button"
+                                                                class="btn btn-warning btn-sm btn-edit-row"
+                                                                data-table="@Model.SelectedTable"
+                                                                data-pk-json="@pkJson"
+                                                                title="Edit row">
+                                                            <i class="ri-pencil-line"></i>
+                                                        </button>
+                                                        <button type="button"
+                                                                class="btn btn-outline-secondary btn-sm btn-clone-row ms-1"
+                                                                data-table="@Model.SelectedTable"
+                                                                data-pk-json="@pkJson"
+                                                                title="Clone row">
+                                                            <i class="ri-file-copy-line"></i>
+                                                        </button>
+                                                    </td>
+                                                }
+                                                @foreach (var col in Model.ColumnInfo)
+                                                {
+                                                    var val = row.TryGetValue(col.Name, out var v) ? v : null;
+                                                    <td class="text-nowrap small">
+                                                        @if (val == null || val == DBNull.Value)
+                                                        {
+                                                            <span class="text-muted fst-italic">NULL</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            var strVal = val.ToString() ?? "";
+                                                            if (strVal.Length > 120)
+                                                            {
+                                                                <span title="@strVal">@(strVal.Substring(0, 120))…</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                @strVal
+                                                            }
+                                                        }
+                                                    </td>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            @if (Model.Rows.Count == 0)
+                            {
+                                <div class="p-4 text-center text-muted">
+                                    No rows @(!string.IsNullOrEmpty(Model.Search) ? "match the search" : "in this table")
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="px-3 py-2 small text-muted border-top">
+                                    Showing @Model.Rows.Count of @Model.TotalCount rows (max @Model.PageSize per page)
+                                </div>
+                            }
+
+                            @if (Model.TotalPages > 1)
+                            {
+                                <nav class="px-3 pb-2 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2">
+                                    <span class="small text-muted">Page @Model.PageIndex of @Model.TotalPages</span>
+                                    <ul class="pagination pagination-sm mb-0">
+                                        <li class="page-item @(Model.PageIndex <= 1 ? "disabled" : "")">
+                                            <a class="page-link" href="@Url.Action("Index", new { table = Model.SelectedTable, search = Model.Search, page = Model.PageIndex - 1 })">
+                                                <i class="ri-arrow-left-s-line"></i>
+                                            </a>
+                                        </li>
+                                        @for (var i = Math.Max(1, Model.PageIndex - 2); i <= Math.Min(Model.TotalPages, Model.PageIndex + 2); i++)
+                                        {
+                                            <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                                                <a class="page-link" href="@Url.Action("Index", new { table = Model.SelectedTable, search = Model.Search, page = i })">@i</a>
+                                            </li>
+                                        }
+                                        <li class="page-item @(Model.PageIndex >= Model.TotalPages ? "disabled" : "")">
+                                            <a class="page-link" href="@Url.Action("Index", new { table = Model.SelectedTable, search = Model.Search, page = Model.PageIndex + 1 })">
+                                                <i class="ri-arrow-right-s-line"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            }
+                        }
+                        else if (!string.IsNullOrEmpty(Model.SelectedTable))
+                        {
+                            <div class="p-4 text-center text-muted">No columns found for this table.</div>
+                        }
+                        else
+                        {
+                            <div class="p-4 text-center text-muted">Select a table from the list.</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SQL RUNNER TAB ===== -->
+            <div class="tab-pane fade" id="tabSql" role="tabpanel">
+                <div class="card shadow border-top-0" style="border-radius: 0 0 .375rem .375rem;">
+                    <div class="card-header py-2 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 fw-bold text-primary"><i class="ri-code-s-slash-line me-1"></i>SQL Runner</h6>
+                        <span class="badge bg-warning text-dark">
+                            <i class="ri-shield-line me-1"></i>SELECT · INSERT · UPDATE only
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <textarea id="sqlInput" class="form-control font-monospace"
+                                      rows="5"
+                                      placeholder="SELECT * FROM AppUser LIMIT 10;&#10;INSERT INTO ...&#10;UPDATE ... SET ... WHERE ..."></textarea>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="text-muted small">
+                                <i class="ri-information-line me-1"></i>
+                                DELETE, TRUNCATE, DROP, and ALTER are blocked for safety.
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" id="saveQueryBtn" class="btn btn-outline-primary">
+                                    <i class="ri-bookmark-line me-1"></i>Save
+                                </button>
+                                <button type="button" id="loadQueryBtn" class="btn btn-outline-secondary">
+                                    <i class="ri-folder-open-line me-1"></i>Load
+                                </button>
+                                <button type="button" id="runSqlBtn" class="btn btn-primary">
+                                    <i class="ri-play-line me-1"></i>Run SQL
+                                </button>
+                            </div>
+                        </div>
+                        <div id="sqlResults"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ===== EDIT ROW MODAL ===== -->
+<div class="modal fade" id="editRowModal" tabindex="-1" aria-labelledby="editRowModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editRowModalLabel">
+                    <i class="ri-pencil-line me-2"></i>Edit Row
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="editRowModalBody">
+                <div class="text-center p-4">
+                    <div class="spinner-border text-primary"></div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-info" data-bs-dismiss="modal">
+                        <i class="ri-arrow-left-line me-1"></i>Cancel
+                    </button>
+                    <button type="button" id="editRowDeleteBtn" class="btn btn-danger d-none">
+                        <i class="ri-delete-bin-line me-1"></i>Delete
+                    </button>
+                </div>
+                <button type="button" id="editRowSaveBtn" class="btn btn-success">
+                    <i class="ri-save-line me-1"></i>Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== SAVE QUERY MODAL ===== -->
+<div class="modal fade" id="saveQueryModal" tabindex="-1" aria-labelledby="saveQueryModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="saveQueryModalLabel">
+                    <i class="ri-bookmark-line me-2"></i>Save Query
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Query Name</label>
+                    <input type="text" id="saveQueryName" class="form-control"
+                           placeholder="e.g. Active users" maxlength="200" />
+                    <div class="form-text">If a query with the same name already exists it will be overwritten.</div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-info" data-bs-dismiss="modal">
+                    <i class="ri-arrow-left-line me-1"></i>Cancel
+                </button>
+                <button type="button" id="saveQueryConfirmBtn" class="btn btn-success">
+                    <i class="ri-save-line me-1"></i>Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== LOAD QUERY MODAL ===== -->
+<div class="modal fade" id="loadQueryModal" tabindex="-1" aria-labelledby="loadQueryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="loadQueryModalLabel">
+                    <i class="ri-folder-open-line me-2"></i>Saved Queries
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0" id="loadQueryModalBody">
+                <div class="text-center p-4">
+                    <div class="spinner-border text-primary"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info" data-bs-dismiss="modal">
+                    <i class="ri-arrow-left-line me-1"></i>Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== CREATE / CLONE ROW MODAL ===== -->
+<div class="modal fade" id="createRowModal" tabindex="-1" aria-labelledby="createRowModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createRowModalLabel">
+                    <i class="ri-add-line me-2"></i>Add New Row
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="createRowModalBody">
+                <div class="text-center p-4">
+                    <div class="spinner-border text-primary"></div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-info" data-bs-dismiss="modal">
+                    <i class="ri-arrow-left-line me-1"></i>Cancel
+                </button>
+                <button type="button" id="createRowSaveBtn" class="btn btn-success">
+                    <i class="ri-save-line me-1"></i>Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    'use strict';
+
+    const antiforgeryToken = document.querySelector('input[name="__RequestVerificationToken"]')?.value ?? '';
+
+    // ── Helpers ──────────────────────────────────────────────────────────────
+
+    function escapeHtml(text) {
+        const d = document.createElement('div');
+        d.appendChild(document.createTextNode(String(text ?? '')));
+        return d.innerHTML;
+    }
+
+    // Reads a field value correctly for both checkboxes and text inputs / textareas.
+    function readFieldValue(field) {
+        if (!field) return null;
+        if (field.type === 'checkbox') return field.checked ? '1' : '0';
+        return field.value === '' ? null : field.value;
+    }
+
+    // Returns true when a column should render as <textarea> instead of <input>.
+    // Uses the EF Core CLR type + maxLength when available (SQLite reports all
+    // strings AND datetimes as TEXT, so we cannot rely on the declared type alone).
+    function isLongTextField(col, dispVal) {
+        // Non-string CLR types (DateTime, Boolean, Int32…) are never textareas
+        if (col.clrTypeName != null && col.clrTypeName !== 'String') return false;
+        // String with known max length: textarea only when > 300
+        if (col.maxLength != null) return col.maxLength > 300;
+        // Fallback for non-EF tables: parse declared SQLite type
+        const upper = (col.type || '').toUpperCase();
+        if (upper === 'TEXT' || upper.includes('MAX')) return true;
+        const m = upper.match(/\((\d+)\)/);
+        if (m && parseInt(m[1], 10) > 300) return true;
+        return dispVal.length > 300;
+    }
+
+    function setLoading(el, loading) {
+        el.disabled = loading;
+        el.innerHTML = loading
+            ? '<span class="spinner-border spinner-border-sm me-1"></span>Saving...'
+            : '<i class="ri-save-line me-1"></i>Save';
+    }
+
+    async function postForm(url, data) {
+        const fd = new FormData();
+        fd.append('__RequestVerificationToken', antiforgeryToken);
+        for (const [k, v] of Object.entries(data)) fd.append(k, v ?? '');
+        const res = await fetch(url, { method: 'POST', body: fd });
+        return res.json();
+    }
+
+    // ── Edit Row ─────────────────────────────────────────────────────────────
+
+    const editModal     = new bootstrap.Modal(document.getElementById('editRowModal'));
+    const editBody      = document.getElementById('editRowModalBody');
+    const editTitle     = document.getElementById('editRowModalLabel');
+    const editSaveBtn   = document.getElementById('editRowSaveBtn');
+    const editDeleteBtn = document.getElementById('editRowDeleteBtn');
+
+    // Hide delete button whenever the modal is closed/hidden
+    document.getElementById('editRowModal').addEventListener('hidden.bs.modal', function () {
+        editDeleteBtn.classList.add('d-none');
+        editSaveBtn.removeAttribute('data-ready');
+    });
+
+    document.addEventListener('click', async function (e) {
+        const btn = e.target.closest('.btn-edit-row');
+        if (!btn) return;
+
+        const table  = btn.dataset.table;
+        const pkJson = btn.dataset.pkJson;
+
+        editTitle.innerHTML = `<i class="ri-pencil-line me-2"></i>Edit Row — <strong>${escapeHtml(table)}</strong>`;
+        editBody.innerHTML  = '<div class="text-center p-4"><div class="spinner-border text-primary"></div></div>';
+        editSaveBtn.removeAttribute('data-ready');
+        editModal.show();
+
+        try {
+            const url = `/DbBrowser/GetRow?table=${encodeURIComponent(table)}&pkJson=${encodeURIComponent(pkJson)}`;
+            const res  = await fetch(url);
+            const data = await res.json();
+
+            if (!data.success) {
+                editBody.innerHTML = `<div class="alert alert-danger">${escapeHtml(data.message)}</div>`;
+                return;
+            }
+
+            let html = '<div class="row g-3">';
+            for (const col of data.columns) {
+                const rawVal     = data.values[col.name];
+                const dispVal    = rawVal == null ? '' : String(rawVal);
+                const isPk       = col.isPrimaryKey;
+                const colType    = (col.type || '').toUpperCase();
+                const isBool     = col.clrTypeName === 'Boolean';
+                const isLongText = !isPk && isLongTextField(col, dispVal);
+                const colWidth   = isLongText ? 'col-12' : 'col-md-6';
+                const badge      = isPk ? ' <span class="badge bg-primary" style="font-size:.6rem;">PK</span>' : '';
+                const roBadge    = isPk ? ' <span class="badge bg-secondary" style="font-size:.6rem;">read-only</span>' : '';
+                const fieldId    = `edit_field_${col.name}`;
+                const inputClass = `form-control form-control-sm${isPk ? ' bg-light text-muted' : ''}`;
+                const placeholder = col.notNull && !isPk ? 'required' : 'null';
+
+                let fieldHtml;
+                if (isBool) {
+                    const isChecked = dispVal === '1' || dispVal.toLowerCase() === 'true';
+                    fieldHtml = `<div class="form-check form-switch mt-1">
+                           <input type="checkbox" class="form-check-input" role="switch"
+                                  id="${fieldId}"
+                                  data-col="${escapeHtml(col.name)}"
+                                  ${isChecked ? 'checked' : ''}
+                                  ${isPk ? 'disabled' : ''}>
+                           </div>`;
+                } else if (col.clrTypeName === 'DateTime') {
+                    const dtVal = dispVal.length >= 16 ? dispVal.substring(0, 16) : dispVal;
+                    fieldHtml = `<input type="datetime-local"
+                           class="${inputClass}"
+                           id="${fieldId}"
+                           data-col="${escapeHtml(col.name)}"
+                           data-is-pk="${isPk}"
+                           value="${escapeHtml(dtVal)}"
+                           ${isPk ? 'readonly' : ''}>`;
+                } else if (isLongText) {
+                    fieldHtml = `<textarea
+                           class="${inputClass} font-monospace"
+                           id="${fieldId}"
+                           data-col="${escapeHtml(col.name)}"
+                           data-is-pk="${isPk}"
+                           rows="4"
+                           placeholder="${placeholder}"
+                           style="resize:vertical;">${escapeHtml(dispVal)}</textarea>`;
+                } else {
+                    fieldHtml = `<input type="text"
+                           class="${inputClass}"
+                           id="${fieldId}"
+                           data-col="${escapeHtml(col.name)}"
+                           data-is-pk="${isPk}"
+                           value="${escapeHtml(dispVal)}"
+                           placeholder="${placeholder}"
+                           ${isPk ? 'readonly' : ''}>`;
+                }
+
+                html += `
+                <div class="${colWidth}">
+                    <label class="form-label small fw-semibold mb-1">
+                        ${escapeHtml(col.name)}${badge}${roBadge}
+                        <span class="text-muted fw-normal">(${escapeHtml(col.type || 'text')})</span>
+                    </label>
+                    ${fieldHtml}
+                </div>`;
+            }
+            html += '</div>';
+
+            editBody.innerHTML = html;
+
+            editSaveBtn.dataset.table    = table;
+            editSaveBtn.dataset.pkJson   = pkJson;
+            editSaveBtn.dataset.columns  = JSON.stringify(data.columns);
+            editSaveBtn.dataset.ready    = '1';
+            editDeleteBtn.classList.remove('d-none');
+
+        } catch (err) {
+            editBody.innerHTML = `<div class="alert alert-danger">Failed to load row data.</div>`;
+        }
+    });
+
+    editDeleteBtn.addEventListener('click', function () {
+        if (!editSaveBtn.dataset.ready) return;
+        const table  = editSaveBtn.dataset.table;
+        const pkJson = editSaveBtn.dataset.pkJson;
+        showConfirmModal(
+            'Delete Row',
+            `Permanently delete this row from <strong>${escapeHtml(table)}</strong>? This cannot be undone.`,
+            async function () {
+                editDeleteBtn.disabled = true;
+                editDeleteBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Deleting...';
+                try {
+                    const data = await postForm('/DbBrowser/DeleteRow', { table, pkJson });
+                    editModal.hide();
+                    if (data.success) {
+                        showMessageModal('Deleted', data.message, {
+                            type   : 'success',
+                            onClose: () => location.reload()
+                        });
+                    } else {
+                        showMessageModal('Error', data.message, { type: 'error' });
+                    }
+                } catch (err) {
+                    showMessageModal('Error', 'An unexpected error occurred.', { type: 'error' });
+                } finally {
+                    editDeleteBtn.disabled = false;
+                    editDeleteBtn.innerHTML = '<i class="ri-delete-bin-line me-1"></i>Delete';
+                }
+            }
+        );
+    });
+
+    editSaveBtn.addEventListener('click', async function () {
+        if (!this.dataset.ready) return;
+
+        const table   = this.dataset.table;
+        const pkJson  = this.dataset.pkJson;
+        const columns = JSON.parse(this.dataset.columns);
+
+        const values = {};
+        for (const col of columns) {
+            if (col.isPrimaryKey) continue;
+            const input = document.getElementById(`edit_field_${col.name}`);
+            values[col.name] = readFieldValue(input);
+        }
+
+        setLoading(this, true);
+        try {
+            const data = await postForm('/DbBrowser/SaveRow', {
+                table,
+                pkJson,
+                valuesJson: JSON.stringify(values)
+            });
+
+            editModal.hide();
+            if (data.success) {
+                showMessageModal('Saved', data.message, {
+                    type   : 'success',
+                    onClose: () => location.reload()
+                });
+            } else {
+                showMessageModal('Error', data.message, { type: 'error' });
+            }
+        } catch (err) {
+            showMessageModal('Error', 'An unexpected error occurred.', { type: 'error' });
+        } finally {
+            setLoading(this, false);
+        }
+    });
+
+    // ── Create / Clone Row ───────────────────────────────────────────────────
+
+    const createModal   = new bootstrap.Modal(document.getElementById('createRowModal'));
+    const createBody    = document.getElementById('createRowModalBody');
+    const createTitle   = document.getElementById('createRowModalLabel');
+    const createSaveBtn = document.getElementById('createRowSaveBtn');
+
+    function buildCreateForm(columns, values) {
+        let html = '<div class="row g-3">';
+        for (const col of columns) {
+            const rawVal     = values && values[col.name] != null ? String(values[col.name]) : '';
+            const colType    = (col.type || '').toUpperCase();
+            const isAutoIntPk = col.isPrimaryKey && (colType === 'INTEGER' || colType === 'INT');
+            const isStringPk  = col.isPrimaryKey && !isAutoIntPk;
+            const isLongText  = !col.isPrimaryKey && isLongTextField(col, rawVal);
+            const colWidth    = isLongText ? 'col-12' : 'col-md-6';
+            const badge       = col.isPrimaryKey ? ' <span class="badge bg-primary" style="font-size:.6rem;">PK</span>' : '';
+            const fieldId     = `create_field_${col.name}`;
+            const inputClass  = `form-control form-control-sm${isStringPk ? ' border-primary' : ''}`;
+            const placeholder = col.notNull && !col.isPrimaryKey ? 'required' : 'null';
+
+            const isBool = col.clrTypeName === 'Boolean';
+
+            if (isAutoIntPk) {
+                html += `
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold mb-1">
+                        ${escapeHtml(col.name)}${badge}
+                        <span class="badge bg-secondary ms-1" style="font-size:.6rem;">auto-assigned</span>
+                    </label>
+                    <input type="text" class="form-control form-control-sm bg-light text-muted"
+                           value="" placeholder="auto" disabled>
+                </div>`;
+            } else {
+                let fieldHtml;
+                if (isBool) {
+                    const isChecked = rawVal === '1' || rawVal.toLowerCase() === 'true';
+                    fieldHtml = `<div class="form-check form-switch mt-1">
+                               <input type="checkbox" class="form-check-input" role="switch"
+                                      id="${fieldId}"
+                                      data-col="${escapeHtml(col.name)}"
+                                      ${isChecked ? 'checked' : ''}>
+                               </div>`;
+                } else if (col.clrTypeName === 'DateTime') {
+                    const dtVal = rawVal.length >= 16 ? rawVal.substring(0, 16) : rawVal;
+                    fieldHtml = `<input type="datetime-local"
+                               class="${inputClass}"
+                               id="${fieldId}"
+                               data-col="${escapeHtml(col.name)}"
+                               value="${escapeHtml(dtVal)}"
+                               placeholder="${placeholder}">`;
+                } else if (isLongText) {
+                    fieldHtml = `<textarea
+                               class="${inputClass} font-monospace"
+                               id="${fieldId}"
+                               data-col="${escapeHtml(col.name)}"
+                               rows="4"
+                               placeholder="${placeholder}"
+                               style="resize:vertical;">${escapeHtml(rawVal)}</textarea>`;
+                } else {
+                    fieldHtml = `<input type="text"
+                               class="${inputClass}"
+                               id="${fieldId}"
+                               data-col="${escapeHtml(col.name)}"
+                               value="${escapeHtml(rawVal)}"
+                               placeholder="${placeholder}">`;
+                }
+                html += `
+                <div class="${colWidth}">
+                    <label class="form-label small fw-semibold mb-1">
+                        ${escapeHtml(col.name)}${badge}
+                        <span class="text-muted fw-normal">(${escapeHtml(col.type || 'text')})</span>
+                        ${col.notNull && !col.isPrimaryKey ? '<span class="text-danger ms-1">*</span>' : ''}
+                    </label>
+                    ${fieldHtml}
+                </div>`;
+            }
+        }
+        html += '</div>';
+        return html;
+    }
+
+    async function openCreateModal(table, mode, pkJson) {
+        createTitle.innerHTML = mode === 'clone'
+            ? `<i class="ri-file-copy-line me-2"></i>Clone Row — <strong>${escapeHtml(table)}</strong>`
+            : `<i class="ri-add-line me-2"></i>Add New Row — <strong>${escapeHtml(table)}</strong>`;
+        createBody.innerHTML = '<div class="text-center p-4"><div class="spinner-border text-primary"></div></div>';
+        createSaveBtn.removeAttribute('data-ready');
+        createModal.show();
+
+        try {
+            let columns, values = {};
+
+            if (mode === 'clone' && pkJson) {
+                const url = `/DbBrowser/GetRow?table=${encodeURIComponent(table)}&pkJson=${encodeURIComponent(pkJson)}`;
+                const res  = await fetch(url);
+                const data = await res.json();
+                if (!data.success) {
+                    createBody.innerHTML = `<div class="alert alert-danger">${escapeHtml(data.message)}</div>`;
+                    return;
+                }
+                columns = data.columns;
+                values  = data.values || {};
+            } else {
+                const url = `/DbBrowser/GetColumns?table=${encodeURIComponent(table)}`;
+                const res  = await fetch(url);
+                const data = await res.json();
+                if (!data.success) {
+                    createBody.innerHTML = `<div class="alert alert-danger">${escapeHtml(data.message)}</div>`;
+                    return;
+                }
+                columns = data.columns;
+            }
+
+            createBody.innerHTML = buildCreateForm(columns, values);
+
+            createSaveBtn.dataset.table   = table;
+            createSaveBtn.dataset.columns = JSON.stringify(columns);
+            createSaveBtn.dataset.ready   = '1';
+
+        } catch (err) {
+            createBody.innerHTML = '<div class="alert alert-danger">Failed to load column data.</div>';
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        const addBtn = e.target.closest('.btn-add-row');
+        if (addBtn) { openCreateModal(addBtn.dataset.table, 'new', null); return; }
+
+        const cloneBtn = e.target.closest('.btn-clone-row');
+        if (cloneBtn) { openCreateModal(cloneBtn.dataset.table, 'clone', cloneBtn.dataset.pkJson); }
+    });
+
+    createSaveBtn.addEventListener('click', async function () {
+        if (!this.dataset.ready) return;
+
+        const table   = this.dataset.table;
+        const columns = JSON.parse(this.dataset.columns);
+        const colType = (col) => (col.type || '').toUpperCase();
+        const isAutoIntPk = (col) => col.isPrimaryKey && (colType(col) === 'INTEGER' || colType(col) === 'INT');
+
+        const values = {};
+        for (const col of columns) {
+            if (isAutoIntPk(col)) continue;
+            const field = document.getElementById(`create_field_${col.name}`);
+            values[col.name] = readFieldValue(field);
+        }
+
+        setLoading(this, true);
+        try {
+            const data = await postForm('/DbBrowser/CreateRow', {
+                table,
+                valuesJson: JSON.stringify(values)
+            });
+
+            createModal.hide();
+            if (data.success) {
+                showMessageModal('Saved', data.message, {
+                    type   : 'success',
+                    onClose: () => location.reload()
+                });
+            } else {
+                showMessageModal('Error', data.message, { type: 'error' });
+            }
+        } catch (err) {
+            showMessageModal('Error', 'An unexpected error occurred.', { type: 'error' });
+        } finally {
+            setLoading(this, false);
+        }
+    });
+
+    // ── SQL Runner ───────────────────────────────────────────────────────────
+
+    const sqlInput   = document.getElementById('sqlInput');
+    const runSqlBtn  = document.getElementById('runSqlBtn');
+    const sqlResults = document.getElementById('sqlResults');
+
+    runSqlBtn.addEventListener('click', async function () {
+        const sql = sqlInput.value.trim();
+        if (!sql) {
+            sqlResults.innerHTML = '<div class="alert alert-warning">Please enter a SQL statement.</div>';
+            return;
+        }
+
+        sqlResults.innerHTML = '<div class="text-center p-3"><div class="spinner-border text-primary"></div></div>';
+        runSqlBtn.disabled = true;
+        runSqlBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Running...';
+
+        try {
+            const data = await postForm('/DbBrowser/RunSql', { sql });
+
+            if (!data.success) {
+                sqlResults.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="ri-error-warning-line me-1"></i>${escapeHtml(data.message)}
+                    </div>`;
+                return;
+            }
+
+            if (data.isSelect) {
+                if (data.rows.length === 0) {
+                    sqlResults.innerHTML = '<div class="alert alert-info m-0">Query returned 0 rows.</div>';
+                    return;
+                }
+
+                let html = `<div class="small text-muted mb-2"><i class="ri-check-line me-1 text-success"></i>${data.rowCount} row(s) returned</div>`;
+                html += '<div class="table-responsive" style="max-height:400px;"><table class="table table-sm table-striped table-bordered mb-0"><thead class="table-dark sticky-top"><tr>';
+                for (const col of data.columns)
+                    html += `<th class="text-nowrap">${escapeHtml(col)}</th>`;
+                html += '</tr></thead><tbody>';
+                for (const row of data.rows) {
+                    html += '<tr>';
+                    for (const val of row) {
+                        html += val == null
+                            ? '<td><span class="text-muted fst-italic">NULL</span></td>'
+                            : `<td class="text-nowrap small">${escapeHtml(val)}</td>`;
+                    }
+                    html += '</tr>';
+                }
+                html += '</tbody></table></div>';
+                sqlResults.innerHTML = html;
+            } else {
+                sqlResults.innerHTML = `
+                    <div class="alert alert-success m-0">
+                        <i class="ri-check-double-line me-1"></i>${escapeHtml(data.message)}
+                    </div>`;
+            }
+        } catch (err) {
+            sqlResults.innerHTML = '<div class="alert alert-danger">An unexpected error occurred.</div>';
+        } finally {
+            runSqlBtn.disabled = false;
+            runSqlBtn.innerHTML = '<i class="ri-play-line me-1"></i>Run SQL';
+        }
+    });
+
+    // Ctrl+Enter to run SQL
+    sqlInput.addEventListener('keydown', function (e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault();
+            runSqlBtn.click();
+        }
+    });
+
+    // ── Save / Load Queries ──────────────────────────────────────────────────
+
+    const saveQueryModal      = new bootstrap.Modal(document.getElementById('saveQueryModal'));
+    const loadQueryModal      = new bootstrap.Modal(document.getElementById('loadQueryModal'));
+    const saveQueryName       = document.getElementById('saveQueryName');
+    const saveQueryConfirmBtn = document.getElementById('saveQueryConfirmBtn');
+    const loadQueryModalBody  = document.getElementById('loadQueryModalBody');
+
+    document.getElementById('saveQueryBtn').addEventListener('click', function () {
+        const sql = sqlInput.value.trim();
+        if (!sql) {
+            showMessageModal('Save Query', 'Write a SQL query first.', { type: 'warning' });
+            return;
+        }
+        saveQueryName.value = '';
+        saveQueryModal.show();
+        setTimeout(() => saveQueryName.focus(), 300);
+    });
+
+    saveQueryConfirmBtn.addEventListener('click', async function () {
+        const descr = saveQueryName.value.trim();
+        const sql   = sqlInput.value.trim();
+        if (!descr) { saveQueryName.focus(); return; }
+
+        this.disabled = true;
+        this.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Saving...';
+        try {
+            const data = await postForm('/DbBrowser/SaveQuery', { descr, sql });
+            saveQueryModal.hide();
+            showMessageModal('Saved', data.message, { type: data.success ? 'success' : 'error' });
+        } catch {
+            showMessageModal('Error', 'An unexpected error occurred.', { type: 'error' });
+        } finally {
+            this.disabled = false;
+            this.innerHTML = '<i class="ri-save-line me-1"></i>Save';
+        }
+    });
+
+    saveQueryName.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); saveQueryConfirmBtn.click(); }
+    });
+
+    document.getElementById('loadQueryBtn').addEventListener('click', async function () {
+        loadQueryModalBody.innerHTML = '<div class="text-center p-4"><div class="spinner-border text-primary"></div></div>';
+        loadQueryModal.show();
+        try {
+            const res  = await fetch('/DbBrowser/GetSavedQueries');
+            const data = await res.json();
+
+            if (!data.success || data.queries.length === 0) {
+                loadQueryModalBody.innerHTML = '<div class="p-4 text-center text-muted"><i class="ri-bookmark-line me-1"></i>No saved queries yet.</div>';
+                return;
+            }
+
+            let html = '<table class="table table-striped table-bordered table-sm mb-0 align-middle">';
+            html += '<thead class="table-dark sticky-top"><tr><th></th><th>Name</th><th>Modified</th><th>By</th></tr></thead><tbody>';
+            for (const q of data.queries) {
+                html += `<tr>
+                    <td class="text-nowrap">
+                        <button type="button" class="btn btn-warning btn-sm btn-load-query"
+                                data-sql="${escapeHtml(q.sqlQueryText)}" title="Load into editor">
+                            <i class="ri-download-line"></i>
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm ms-1 btn-delete-query"
+                                data-id="${q.sqlQueryID}" data-descr="${escapeHtml(q.sqlQueryDescr)}" title="Delete">
+                            <i class="ri-delete-bin-line"></i>
+                        </button>
+                    </td>
+                    <td class="fw-semibold">${escapeHtml(q.sqlQueryDescr)}</td>
+                    <td class="text-nowrap small text-muted">${escapeHtml(q.modified)}</td>
+                    <td class="small text-muted">${escapeHtml(q.insertedBy)}</td>
+                </tr>`;
+            }
+            html += '</tbody></table>';
+            loadQueryModalBody.innerHTML = html;
+
+        } catch {
+            loadQueryModalBody.innerHTML = '<div class="alert alert-danger m-3">Failed to load saved queries.</div>';
+        }
+    });
+
+    loadQueryModalBody.addEventListener('click', async function (e) {
+        const loadBtn = e.target.closest('.btn-load-query');
+        if (loadBtn) {
+            sqlInput.value = loadBtn.dataset.sql;
+            loadQueryModal.hide();
+            sqlInput.focus();
+            return;
+        }
+
+        const delBtn = e.target.closest('.btn-delete-query');
+        if (!delBtn) return;
+        const id    = delBtn.dataset.id;
+        const descr = delBtn.dataset.descr;
+
+        showConfirmModal(
+            'Delete Query',
+            `Delete saved query <strong>${escapeHtml(descr)}</strong>?`,
+            async function () {
+                try {
+                    const data = await postForm('/DbBrowser/DeleteSavedQuery', { id });
+                    if (data.success) {
+                        const row = delBtn.closest('tr');
+                        row.remove();
+                        const tbody = loadQueryModalBody.querySelector('tbody');
+                        if (tbody && tbody.children.length === 0)
+                            loadQueryModalBody.innerHTML = '<div class="p-4 text-center text-muted"><i class="ri-bookmark-line me-1"></i>No saved queries yet.</div>';
+                    } else {
+                        showMessageModal('Error', data.message, { type: 'error' });
+                    }
+                } catch {
+                    showMessageModal('Error', 'An unexpected error occurred.', { type: 'error' });
+                }
+            }
+        );
+    });
+
+})();
+</script>
+}

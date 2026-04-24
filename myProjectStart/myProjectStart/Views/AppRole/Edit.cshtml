@@ -1,0 +1,58 @@
+@model myProjectStart.Models.AppRole
+@using (Html.BeginForm("Edit"))
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">@("#EDIT".Translate())</h6>
+                </div>
+                <div class="card-body">
+
+                    @Html.AntiForgeryToken()
+                    <div class="row">
+                        @Html.HiddenFor(c => c.RoleID)
+                        <div class="col-2">
+                            @Html.LabelFor(x => x.RoleID, new { @class = "control-label" })
+                            <div class="controls"> 
+                                <div class="form-control bg-gray-300">@(Model.RoleID)</div>                                
+                            </div>
+                        </div>
+                        <div class="col-8">
+                            @Html.LabelFor(x => x.RoleDescr, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.RoleDescr, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.RoleDescr, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            @Html.LabelFor(x => x.isEnabled, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.CheckBoxFor(x => Model.isEnabled, new { id = "isEnabled_" + Model.isEnabled, data_toggle = "toggle", data_onstyle = "primary" })
+                                @Html.ValidationMessageFor(x => x.isEnabled, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <hr />
+                    <div class="navbar navbar-expand-md  navbar-light">
+                        <table class="autec-full-width-table">
+                            <tr>
+                                <td>
+                                    <a href="/AppRole" class="btn btn-info"><i class="ri-arrow-left-line"></i>&nbsp;@("#BACK".Translate())</a>
+                                </td>
+                                <td class="text-right">
+                                    <button type="submit" class="btn btn-primary">@("#SAVE".Translate())</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}

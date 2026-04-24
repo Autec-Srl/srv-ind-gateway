@@ -1,0 +1,22 @@
+@model DateTime?
+
+
+@{
+    var MyValue = "";
+    if (Model != null)
+    {
+        MyValue = Model.Value.ToString("yyyy-MM-dd");
+    }
+    // get the name of the ID - this is to support multiple fields
+    var htmlField = ViewData.TemplateInfo.HtmlFieldPrefix;
+}
+
+ 
+<div class="input-group">
+    <div class="input-group-prepend">
+        <span class="input-group-text" id="basic-addon1">
+            <i class="ri-calendar-line bigger-110"></i>
+        </span>
+    </div>
+    <input class="form-control" name="@htmlField" type="date" data-date-format="@mySession.Current.DateFormat" value="@MyValue" />
+</div>

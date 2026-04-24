@@ -1,0 +1,67 @@
+@model myProjectStartCore.ViewModels.AppMenuEditViewModel
+
+@using (Html.BeginForm("SaveMenu", "AppMenu", FormMethod.Post, new { id = "menuForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.AppMenu.MenuID)
+
+    <div class="modal-header">
+        <h5 class="modal-title fw-bold text-primary">@("#MENU".Translate())</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="row mb-3">
+            <div class="col-md-12">
+                @Html.LabelFor(x => x.AppMenu.MenuDescr, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.AppMenu.MenuDescr, new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(x => x.AppMenu.MenuDescr, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-12">
+                @Html.LabelFor(x => x.AppMenu.MenuPage, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.AppMenu.MenuPage, new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(x => x.AppMenu.MenuPage, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.AppMenu.MenuClass, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.AppMenu.MenuClass, new { @class = "form-control", required = "required", placeholder = "ri-home-line" })
+                @Html.ValidationMessageFor(x => x.AppMenu.MenuClass, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.AppMenu.MenuOrder, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.AppMenu.MenuOrder, new { @class = "form-control", type = "number", required = "required" })
+                @Html.ValidationMessageFor(x => x.AppMenu.MenuOrder, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.AppMenu.RoleID, new { @class = "form-label" })
+                @Html.DropDownListFor(x => x.AppMenu.RoleID, Model.AppRoleSelectList, new { @class = "form-select", required = "required" })
+                @Html.ValidationMessageFor(x => x.AppMenu.RoleID, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.AppMenu.isLink, new { @class = "form-label" })
+                <div class="form-check form-switch mt-2">
+                    @Html.CheckBoxFor(x => x.AppMenu.isLink, new { @class = "form-check-input" })
+                </div>
+                @Html.ValidationMessageFor(x => x.AppMenu.isLink, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="ri-close-line"></i> @("#CANCEL".Translate())
+        </button>
+        <button type="button" class="btn btn-success" onclick="saveMenu()">
+            <i class="ri-save-line"></i> @("#SAVE".Translate())
+        </button>
+    </div>
+}

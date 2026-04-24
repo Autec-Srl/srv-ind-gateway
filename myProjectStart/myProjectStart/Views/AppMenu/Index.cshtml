@@ -1,0 +1,477 @@
+@model myProjectStart.ViewModels.AppMenuIndexViewModel
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">@("#MENU-MANAGEMENT".Translate())</h6>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openMenuModal()">
+                    <i class="ri-add-line"></i> @("#NEW".Translate())
+                </button>
+            </div>
+            <div class="card-body">
+                <div id="menuList" class="list-group">
+                    @foreach (var menu in Model.AppMenuList.OrderBy(x => x.MenuOrder))
+                    {
+                        var hasSubMenus = menu.AppMenuDetail.Any();
+                        <div class="list-group-item menu-item autec-menu-drag-item" data-menu-id="@menu.MenuID">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center flex-grow-1">
+                                    <i class="ri-drag-move-line text-muted mr-3 autec-cursor-move"></i>
+                                    @if (hasSubMenus)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-link p-0 mr-2" onclick="toggleSubMenus(@menu.MenuID)" title="@("#EXPAND-COLLAPSE".Translate())">
+                                            <i class="ri-arrow-down-s-line collapse-icon" id="collapse-icon-@menu.MenuID"></i>
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="mr-2 autec-spacer-20"></span>
+                                    }
+                                    <i class="@menu.MenuClass mr-2"></i>
+                                    <div class="flex-grow-1">
+                                        <strong>@Html.DisplayFor(m => menu.MenuDescr)</strong>
+                                        <small class="text-muted d-block">@menu.MenuPage</small>
+                                        <small class="text-muted">
+                                            @("#ROLE".Translate()): @menu.AppRole.RoleDescr.Translate()
+                                            @if (menu.isLink)
+                                            {
+                                                <span class="badge badge-info ml-2">@("#ISLINK".Translate())</span>
+                                            }
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-sm btn-warning" onclick="openMenuModal(@menu.MenuID)" title="@("#EDIT".Translate())">
+                                        <i class="ri-edit-line"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-success" onclick="openSubMenuModal(null, @menu.MenuID)" title="@("#ADD-SUBMENU".Translate())">
+                                        <i class="ri-add-line"></i>
+                                    </button>
+                                    @if (!hasSubMenus)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-info" onclick="openMoveToSubmenuModal(@menu.MenuID)" title="@("#MOVE-TO-SUBMENU".Translate())">
+                                            <i class="ri-arrow-down-line"></i>
+                                        </button>
+                                    }
+                                    <button type="button" class="btn btn-sm btn-danger" onclick="deleteMenu(@menu.MenuID)" title="@("#DELETE".Translate())">
+                                        <i class="ri-delete-bin-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            @if (hasSubMenus)
+                            {
+                                <div class="mt-3 ml-5 collapse show" id="submenu-collapse-@menu.MenuID">
+                                    <ul class="list-group submenu-list" data-menu-id="@menu.MenuID">
+                                        @foreach (var subMenu in menu.AppMenuDetail.OrderBy(x => x.SubMenuOrder))
+                                        {
+                                            <li class="list-group-item submenu-item autec-submenu-drag-item" data-submenu-id="@subMenu.SubMenuID">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div class="d-flex align-items-center flex-grow-1">
+                                                        <i class="ri-drag-move-line text-muted mr-3 autec-cursor-move"></i>
+                                                        <i class="fa @subMenu.SubMenuClass mr-2"></i>
+                                                        <div class="flex-grow-1">
+                                                            <strong>@Html.DisplayFor(m => subMenu.SubMenuDescr)</strong>
+                                                            <small class="text-muted d-block">@subMenu.SubMenuPage</small>
+                                                            <small class="text-muted">
+                                                                @("#ROLE".Translate()): @subMenu.AppRole.RoleDescr.Translate()
+                                                                @if (subMenu.ShowMenuLine)
+                                                                {
+                                                                    <span class="badge badge-secondary ml-2">@("#SHOWMENULINE".Translate())</span>
+                                                                }
+                                                                @if (subMenu.isLink)
+                                                                {
+                                                                    <span class="badge badge-info ml-2">@("#ISLINK".Translate())</span>
+                                                                }
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="btn-group" role="group">
+                                                        <button type="button" class="btn btn-sm btn-warning" onclick="openSubMenuModal(@subMenu.SubMenuID, @menu.MenuID)" title="@("#EDIT".Translate())">
+                                                            <i class="ri-edit-line"></i>
+                                                        </button>
+                                                        <button type="button" class="btn btn-sm btn-info" onclick="promoteToMenu(@subMenu.SubMenuID)" title="@("#PROMOTE-TO-MENU".Translate())">
+                                                            <i class="ri-arrow-up-line"></i>
+                                                        </button>
+                                                        <button type="button" class="btn btn-sm btn-danger" onclick="deleteSubMenu(@subMenu.SubMenuID)" title="@("#DELETE".Translate())">
+                                                            <i class="ri-delete-bin-line"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Menu Modal -->
+<div class="modal fade" id="menuModal" tabindex="-1" role="dialog" aria-labelledby="menuModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title m-0 font-weight-bold text-primary" id="menuModalLabel">@("#MENU".Translate())</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div id="menuModalBody">
+                <div class="autec-text-center">
+                    <img src="~/Assets/img/loading.gif" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SubMenu Modal -->
+<div class="modal fade" id="subMenuModal" tabindex="-1" role="dialog" aria-labelledby="subMenuModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title m-0 font-weight-bold text-primary" id="subMenuModalLabel">@("#SUBMENU".Translate())</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div id="subMenuModalBody">
+                <div class="autec-text-center">
+                    <img src="~/Assets/img/loading.gif" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Move to Submenu Modal -->
+<div class="modal fade" id="moveToSubmenuModal" tabindex="-1" role="dialog" aria-labelledby="moveToSubmenuModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title m-0 font-weight-bold text-primary" id="moveToSubmenuModalLabel">@("#MOVE-TO-SUBMENU".Translate())</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>@("#SELECT-PARENT-MENU".Translate())</p>
+                <div class="form-group">
+                    <label>@("#PARENT-MENU".Translate()):</label>
+                    <select id="parentMenuSelect" class="form-control">
+                        <option value="">@("#SELECT-MENU".Translate())</option>
+                        @foreach (var menu in Model.AppMenuList.OrderBy(x => x.MenuOrder))
+                        {
+                            <option value="@menu.MenuID">@Html.DisplayFor(m => menu.MenuDescr)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                    <i class="ri-close-line"></i> @("#CANCEL".Translate())
+                </button>
+                <button type="button" class="btn btn-primary" onclick="moveToSubmenu()">
+                    <i class="ri-check-line"></i> @("#MOVE".Translate())
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Helper function to safely show toastr messages
+        function showToast(type, message) {
+            if (typeof toastr !== 'undefined') {
+                toastr[type](message);
+            } else {
+                console.log(type.toUpperCase() + ': ' + message);
+                // Fallback to alert if toastr not available
+                if (type === 'error') {
+                    alert(message);
+                }
+            }
+        }
+
+        $(document).ready(function () {
+            // Initialize sortable for menus
+            $("#menuList").sortable({
+                handle: ".fa-grip-vertical, .menu-item",
+                axis: "y",
+                update: function (event, ui) {
+                    var menuIds = [];
+                    $("#menuList .menu-item").each(function () {
+                        menuIds.push($(this).data("menu-id"));
+                    });
+                    updateMenuOrder(menuIds);
+                }
+            });
+
+            // Initialize sortable for submenus
+            $(".submenu-list").sortable({
+                handle: ".fa-grip-vertical, .submenu-item",
+                axis: "y",
+                connectWith: ".submenu-list",
+                update: function (event, ui) {
+                    var menuId = $(this).data("menu-id");
+                    var subMenuIds = [];
+                    $(this).find(".submenu-item").each(function () {
+                        subMenuIds.push($(this).data("submenu-id"));
+                    });
+                    updateSubMenuOrder(menuId, subMenuIds);
+                }
+            });
+        });
+
+        function openMenuModal(menuId) {
+            var url = menuId ? '/AppMenu/GetMenuModal?id=' + menuId : '/AppMenu/GetMenuModal';
+            $('#menuModalBody').html('<div class="autec-text-center"><img src="/Assets/img/loading.gif" /></div>');
+            $('#menuModal').modal('show');
+            $.get(url)
+                .done(function (data) {
+                    $('#menuModalBody').html(data);
+                })
+                .fail(function () {
+                    showToast('error', '@("#ERROR-LOADING".Translate())');
+                    $('#menuModal').modal('hide');
+                });
+        }
+
+        function openSubMenuModal(subMenuId, menuId) {
+            var url = subMenuId ? '/AppMenu/GetSubMenuModal?id=' + subMenuId : '/AppMenu/GetSubMenuModal?menuId=' + menuId;
+            $('#subMenuModalBody').html('<div class="autec-text-center"><img src="/Assets/img/loading.gif" /></div>');
+            $('#subMenuModal').modal('show');
+            $.get(url)
+                .done(function (data) {
+                    $('#subMenuModalBody').html(data);
+                })
+                .fail(function () {
+                    showToast('error', '@("#ERROR-LOADING".Translate())');
+                    $('#subMenuModal').modal('hide');
+                });
+        }
+
+        function saveMenu() {
+            var form = $('#menuForm');
+            if (!form[0].checkValidity()) {
+                form[0].reportValidity();
+                return;
+            }
+
+            var formData = form.serialize();
+            $.ajax({
+                url: '/AppMenu/SaveMenu',
+                type: 'POST',
+                data: formData,
+                success: function (response) {
+                    if (response.success) {
+                        showToast('success', response.message);
+                        $('#menuModal').modal('hide');
+                        setTimeout(function () { location.reload(); }, 500);
+                    } else {
+                        showToast('error', response.message);
+                    }
+                },
+                error: function () {
+                    showToast('error', '@("#ERROR".Translate())');
+                }
+            });
+        }
+
+        function saveSubMenu() {
+            var form = $('#subMenuForm');
+            if (!form[0].checkValidity()) {
+                form[0].reportValidity();
+                return;
+            }
+
+            var formData = form.serialize();
+            $.ajax({
+                url: '/AppMenu/SaveSubMenu',
+                type: 'POST',
+                data: formData,
+                success: function (response) {
+                    if (response.success) {
+                        showToast('success', response.message);
+                        $('#subMenuModal').modal('hide');
+                        setTimeout(function () { location.reload(); }, 500);
+                    } else {
+                        showToast('error', response.message);
+                    }
+                },
+                error: function () {
+                    showToast('error', '@("#ERROR".Translate())');
+                }
+            });
+        }
+
+        function updateMenuOrder(menuIds) {
+            $.ajax({
+                url: '/AppMenu/UpdateMenuOrder',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(menuIds),
+                success: function (response) {
+                    if (response.success) {
+                        showToast('success', '@("#ORDER-UPDATED".Translate())');
+                    } else {
+                        showToast('error', response.message);
+                    }
+                },
+                error: function () {
+                    showToast('error', '@("#ERROR".Translate())');
+                }
+            });
+        }
+
+        function updateSubMenuOrder(menuId, subMenuIds) {
+            $.ajax({
+                url: '/AppMenu/UpdateSubMenuOrder',
+                type: 'POST',
+                data: { menuId: menuId, subMenuIds: subMenuIds },
+                traditional: true,
+                success: function (response) {
+                    if (response.success) {
+                        showToast('success', '@("#ORDER-UPDATED".Translate())');
+                    } else {
+                        showToast('error', response.message);
+                    }
+                },
+                error: function () {
+                    showToast('error', '@("#ERROR".Translate())');
+                }
+            });
+        }
+
+        function deleteMenu(menuId) {
+            if (!confirm('@("#CONFIRM-DELETE".Translate())')) {
+                return;
+            }
+
+            $.ajax({
+                url: '/AppMenu/DeleteMenuAjax',
+                type: 'POST',
+                data: { id: menuId },
+                success: function (response) {
+                    if (response.success) {
+                        showToast('success', response.message);
+                        setTimeout(function () { location.reload(); }, 500);
+                    } else {
+                        showToast('error', response.message);
+                    }
+                },
+                error: function () {
+                    showToast('error', '@("#ERROR".Translate())');
+                }
+            });
+        }
+
+        function deleteSubMenu(subMenuId) {
+            if (!confirm('@("#CONFIRM-DELETE".Translate())')) {
+                return;
+            }
+
+            $.ajax({
+                url: '/AppMenu/DeleteSubMenuAjax',
+                type: 'POST',
+                data: { id: subMenuId },
+                success: function (response) {
+                    if (response.success) {
+                        showToast('success', response.message);
+                        setTimeout(function () { location.reload(); }, 500);
+                    } else {
+                        showToast('error', response.message);
+                    }
+                },
+                error: function () {
+                    showToast('error', '@("#ERROR".Translate())');
+                }
+            });
+        }
+
+        function toggleSubMenus(menuId) {
+            var collapseElement = $('#submenu-collapse-' + menuId);
+            var iconElement = $('#collapse-icon-' + menuId);
+            
+            collapseElement.collapse('toggle');
+            
+            // Rotate icon
+            setTimeout(function() {
+                if (collapseElement.hasClass('show')) {
+                    iconElement.removeClass('rotated');
+                } else {
+                    iconElement.addClass('rotated');
+                }
+            }, 100);
+        }
+
+        var currentMenuIdToMove = null;
+
+        function openMoveToSubmenuModal(menuId) {
+            currentMenuIdToMove = menuId;
+            $('#parentMenuSelect').val('');
+            $('#moveToSubmenuModal').modal('show');
+        }
+
+        function moveToSubmenu() {
+            var parentMenuId = $('#parentMenuSelect').val();
+            if (!parentMenuId) {
+                showToast('warning', '@("#PLEASE-SELECT-PARENT-MENU".Translate())');
+                return;
+            }
+
+            if (currentMenuIdToMove == parentMenuId) {
+                showToast('error', '@("#CANNOT-MOVE-TO-SAME-MENU".Translate())');
+                return;
+            }
+
+            $.ajax({
+                url: '/AppMenu/MoveMenuToSubmenu',
+                type: 'POST',
+                data: { menuId: currentMenuIdToMove, parentMenuId: parentMenuId },
+                success: function (response) {
+                    if (response.success) {
+                        showToast('success', response.message);
+                        $('#moveToSubmenuModal').modal('hide');
+                        setTimeout(function () { location.reload(); }, 500);
+                    } else {
+                        showToast('error', response.message);
+                    }
+                },
+                error: function () {
+                    showToast('error', '@("#ERROR".Translate())');
+                }
+            });
+        }
+
+        function promoteToMenu(subMenuId) {
+            if (!confirm('@("#CONFIRM-PROMOTE-TO-MENU".Translate())')) {
+                return;
+            }
+
+            $.ajax({
+                url: '/AppMenu/PromoteSubmenuToMenu',
+                type: 'POST',
+                data: { subMenuId: subMenuId },
+                success: function (response) {
+                    if (response.success) {
+                        showToast('success', response.message);
+                        setTimeout(function () { location.reload(); }, 500);
+                    } else {
+                        showToast('error', response.message);
+                    }
+                },
+                error: function () {
+                    showToast('error', '@("#ERROR".Translate())');
+                }
+            });
+        }
+    </script>
+}

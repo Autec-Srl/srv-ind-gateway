@@ -1,0 +1,58 @@
+@model myProjectStart.Models.AppSettings
+@using (Html.BeginForm("Edit"))
+{
+    <div class="row">
+        <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">@("#EDIT".Translate())</h6>
+                </div>
+                <div class="card-body">
+
+                    @Html.AntiForgeryToken()
+                    <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                        @Html.HiddenFor(c => c.SettingsID)
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            @Html.LabelFor(x => x.SettingsID, new { @class = "control-label" })
+                            <div class="controls form-control autec-readonly-field">
+                                @Model.SettingsID
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            @Html.LabelFor(x => x.SettingsDescr, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.SettingsDescr, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.SettingsDescr, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            @Html.LabelFor(x => x.SettingsValue, new { @class = "control-label" })
+                            <div class="controls">
+                                @Html.TextBoxFor(x => x.SettingsValue, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.SettingsValue, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+                    <hr />
+
+
+                    <div class="navbar navbar-expand-md navbar-light">
+                        <table class="autec-full-width-table">
+                            <tr>
+                                <td>
+                                    <a href="/AppSettings" class="btn btn-info"><i class="ri-arrow-left-line"></i>&nbsp;@("#BACK".Translate())</a>
+                                </td>
+                                <td class="text-right">
+                                    <button type="submit" class="btn btn-primary">@("#SAVE".Translate())</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}

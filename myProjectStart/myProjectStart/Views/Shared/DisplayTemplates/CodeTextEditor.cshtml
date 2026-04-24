@@ -1,0 +1,14 @@
+﻿@model string
+
+
+@{
+    var MyValue = (Model ?? "").ToString();
+
+    // get the name of the ID - this is to support multiple fields
+    var htmlField = ViewData.TemplateInfo.HtmlFieldPrefix;
+}
+
+
+<div>
+    @Html.Raw(MyValue)
+</div>

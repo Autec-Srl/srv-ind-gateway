@@ -1,0 +1,62 @@
+[
+  {
+    "EmailTemplateFieldID": 1,
+    "FieldTable": "AppUser",
+    "FieldName": "CompleteName",
+    "FieldDescr": "Full Name",
+    "RowOrder": 10,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "EmailTemplateFieldID": 2,
+    "FieldTable": "AppUser",
+    "FieldName": "Firstname",
+    "FieldDescr": "First Name",
+    "RowOrder": 20,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "EmailTemplateFieldID": 3,
+    "FieldTable": "AppUser",
+    "FieldName": "Email",
+    "FieldDescr": "Email Address",
+    "RowOrder": 30,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "EmailTemplateFieldID": 4,
+    "FieldTable": "App",
+    "FieldName": "AppName",
+    "FieldDescr": "Application Name",
+    "RowOrder": 10,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "EmailTemplateFieldID": 5,
+    "FieldTable": "App",
+    "FieldName": "EmailFrom",
+    "FieldDescr": "Sender Email",
+    "RowOrder": 20,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  }
+]

@@ -1,0 +1,67 @@
+@model myProjectStartCore.ViewModels.CreateExternalUserViewModel
+
+@using (Html.BeginForm("CreateExternalUser", "AppUser", FormMethod.Post, new { id = "createExternalUserForm" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="modal-header">
+        <h5 class="modal-title fw-bold text-primary">@("#NEW-EXTERNAL-USER".Translate())</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <p class="text-muted small">@("#EXTERNAL-USER-HINT".Translate())</p>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Firstname, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Firstname, new { @class = "form-control", required = "required", autocomplete = "given-name" })
+                @Html.ValidationMessageFor(m => m.Firstname, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Surname, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Surname, new { @class = "form-control", required = "required", autocomplete = "family-name" })
+                @Html.ValidationMessageFor(m => m.Surname, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-12">
+                @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", autocomplete = "email" })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", required = "required", minlength = "6", autocomplete = "new-password" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.ConfirmPassword, new { @class = "form-label" })
+                @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", required = "required", minlength = "6", autocomplete = "new-password" })
+                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Language, new { @class = "form-label" })
+                @Html.DropDownListFor(m => m.Language, Model.AppLanguageSelectList, new { @class = "form-select", required = "required" })
+                @Html.ValidationMessageFor(m => m.Language, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.CompanyID, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.CompanyID, new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(m => m.CompanyID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="ri-close-line"></i> @("#CANCEL".Translate())
+        </button>
+        <button type="button" class="btn btn-success" onclick="submitCreateExternalUser()">
+            <i class="ri-save-line"></i> @("#CREATE".Translate())
+        </button>
+    </div>
+}

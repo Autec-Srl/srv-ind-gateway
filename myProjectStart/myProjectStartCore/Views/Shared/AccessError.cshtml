@@ -1,0 +1,38 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@("#ACCESSERROR".Translate())</title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/lib/remixicon/remixicon.css" rel="stylesheet">
+    <link href="~/lib/nunito-font/nunito.css" rel="stylesheet">
+    <link href="~/css/autec.css" rel="stylesheet" />
+    <script>
+        (function () {
+            var theme = localStorage.getItem('autec-theme') || 'dark';
+            if (theme === 'dark') {
+                document.documentElement.style.background = '#121212';
+            }
+        })();
+    </script>
+</head>
+<body class="autec-error-body">
+    <div class="container mt-5 text-center">
+        <h1 class="text-danger"><i class="ri-lock-line"></i> @("#NOT-AUTHORIZED".Translate())</h1>
+        <hr />
+        <p>@("#APP".Translate()): <b>@CodeUtil.GetAPP()</b></p>
+        <p>@("#USER".Translate()): <b>@MySession.Current?.Username - @MySession.Current?.CompleteName</b></p>
+        <a href="/Auth/Logout" class="btn btn-primary mt-3"><i class="ri-arrow-left-line me-1"></i>@("#BACK".Translate())</a>
+    </div>
+    <script>
+        (function () {
+            var theme = localStorage.getItem('autec-theme') || 'dark';
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+            }
+            document.documentElement.style.background = '';
+        })();
+    </script>
+</body>
+</html>

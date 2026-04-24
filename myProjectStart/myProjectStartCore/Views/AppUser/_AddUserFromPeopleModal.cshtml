@@ -1,0 +1,31 @@
+@Html.AntiForgeryToken()
+
+<div class="modal-header">
+    <h5 class="modal-title fw-bold text-primary"><i class="ri-user-add-line"></i> @("#ADD-USER".Translate())</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<div class="modal-body">
+    <div class="row mb-3">
+        <div class="col-md-9">
+            <label class="form-label">@("#SEARCHNAME".Translate())</label>
+            <input type="text" id="peopleSearchInput" class="form-control"
+                   placeholder="@("#SEARCHNAME".Translate())"
+                   onkeydown="if(event.key==='Enter'){searchPeopleUsers();}" />
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="button" class="btn btn-primary w-100" id="btnPeopleSearch" onclick="searchPeopleUsers()">
+                <i class="ri-search-line"></i> @("#SEARCH".Translate())
+            </button>
+        </div>
+    </div>
+    <div id="peopleSearchResults">
+        <p class="text-muted text-center small"><i class="ri-information-line"></i> @("#TYPE-TO-SEARCH".Translate())</p>
+    </div>
+</div>
+
+<div class="modal-footer justify-content-between">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        <i class="ri-close-line"></i> @("#CANCEL".Translate())
+    </button>
+</div>

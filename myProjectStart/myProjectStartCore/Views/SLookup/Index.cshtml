@@ -1,0 +1,41 @@
+@model myProjectStartCore.ViewModels.SLookupIndexViewModel
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-database-2-line"></i> @("#SLOOKUP".Translate())</h6>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-4"><i class="ri-information-line"></i> @("#SLOOKUPINFO".Translate())</p>
+                <div class="row g-3">
+                    @foreach (var item in Model.ListOfTable)
+                    {
+                        <div class="col-md-4 col-sm-6">
+                            <div class="card border shadow-sm h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="@item.Icon fs-4 text-primary me-3"></i>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">@item.DescriptionKey.Translate()</h6>
+                                            <small class="text-muted font-monospace">@item.TableName</small>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3 mb-3">
+                                        <span class="badge bg-secondary">@item.TotalCount @("#TOTAL".Translate())</span>
+                                        <span class="badge bg-success">@item.EnabledCount @("#ENABLED".Translate())</span>
+                                    </div>
+                                    <div class="mt-auto">
+                                        <a asp-action="@item.IndexAction" asp-controller="SLookup" class="btn btn-primary btn-sm w-100">
+                                            <i class="ri-arrow-right-line"></i> @("#MANAGE".Translate())
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

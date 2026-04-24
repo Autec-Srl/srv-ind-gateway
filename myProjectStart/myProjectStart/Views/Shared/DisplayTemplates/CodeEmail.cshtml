@@ -1,0 +1,13 @@
+@model string
+
+
+@{
+    var MyValue =( Model??"").ToString();
+
+    // get the name of the ID - this is to support multiple fields
+    var htmlField = ViewData.TemplateInfo.HtmlFieldPrefix;
+}
+
+<ul class="fa-ul">
+    <li><i class="fa-li ri-mail-line"></i><a href="mailto:@MyValue">@MyValue</a></li>
+</ul>

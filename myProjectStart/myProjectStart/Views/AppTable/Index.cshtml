@@ -1,0 +1,49 @@
+@model IEnumerable<myProjectStart.Models.AppTable>
+
+
+<div class="navbar navbar-expand-md navbar-light">
+    <table class="autec-full-width-table">
+        <tr>
+            <td>
+            </td>
+            <td class="text-right">
+                <a class='btn btn-primary' href='@Url.Action("Create")'>
+                    <i class='ri-file-line'></i>&nbsp;@("#NEW-TABLE".Translate())
+                </a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+
+<div class="table-responsive">
+    <table class="table tablem-sm table-striped table-bordered bootstrap-datatable datatable dataTable shadow autec-table-small">
+        <thead class="thead-dark">
+            <tr>
+                <th class="autec-col-120"></th>
+                <th class="autec-col-120"></th>
+                <th>@Html.DisplayNameFor(model => model.TableDescr)</th>
+                <th class="autec-col-120">@Html.DisplayNameFor(model => model.TableCode)</th>
+                <th class="autec-col-120">@Html.DisplayNameFor(model => model.isEnabled)</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.ActionLink("#EDIT".Translate(), "Edit", new { id = item.TableID }, new { @class = "btn btn-warning btn-xs" })
+                    </td>
+                    <td>
+                        @Html.ActionLink("#EDIT-VALUES".Translate(), "Index", "AppTableRow", new { id = item.TableID }, new { @class = "btn btn-success btn-xs" })
+                    </td>
+                    <td>@Html.DisplayFor(i => item.TableDescr)</td>
+                    <td>@Html.DisplayFor(i => item.TableCode)</td>
+                    <td>@Html.DisplayFor(i => item.isEnabled)</td>
+                </tr>
+
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,19 @@
+[
+  {
+    "DocumentID": 1,
+    "FileName": "demo-invoice.pdf",
+    "StoredFileName": "demo1234567890abcdef.pdf",
+    "SubFolder": "",
+    "DocumentLabel": "Demo Invoice",
+    "DocumentStatusID": 2,
+    "FileSize": 1024,
+    "MimeType": "application/pdf",
+    "EntityTypeID": 3,
+    "EntityID": "1",
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  }
+]

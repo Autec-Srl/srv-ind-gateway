@@ -1,0 +1,138 @@
+
+How to develop in AUTEC  - 01-05-2025 
+ - Technology asp.net 4.8 with C# MVC , c# 7.3
+ - Entity framework (database first) with SQL server
+ - Html5 , bootstrap 4, javascript , query, css3
+ - Windows Authentication or forms authentication with users with multiple roles
+ - Each method / controller can have only one role, user have multiple roles 
+ - App is with Session on the server, we can add more variables if necessary to improve the session and performance of app
+ - Important : We dont' delete data from the database whe use the isEnabled field to disable the data. In case somebody delete data we set the field isEnabled=false;
+ - All the tables have 4 fields: Inserted,InsertedBy,Modified,ModifiedBy.
+    We set the user from the session and the datetime when we create and modify the rows.
+    When you add a new row the Modified and ModifiedBy have the same value of Inserted and InsertedBy
+    When you modify a row we update only the Modified and ModifiedBy fields
+ - Little tables, for tables with few record that normally have and ID and descr we user tables s_Xxxxx
+    (s_ is for small), we don't normally write enum manually we add small tables and link them to the main table (it is easy to maintain)
+    The small tables normally have ID, descr, rowOrder (int with sort value),isEnabled ,Inserted,InsertedBy,Modified,ModifiedBy.
+ - App : contains the name of the app and other settings 
+ - AppSettings : Here there are the app settings
+ - AppSettingsUser : Here there is the list of settings that can be apply to the users
+ - AppUser : Containt the users data
+ - AppUserSetting : containt the AppSettingsUser link and the value. This is good to save the users filters and options in the views. 
+ - AppUserRole : Contain the roles of the user
+ - AppMenu / AppMenuDetail : To create the menus , the menu have the role and are generated accordingly to user roles.
+
+Code is always in English in CamelCase , we avoid using _ (sometimes there is because there are legacy settings, but to create new fields avoid using it)
+We don't use plurals, in case of a list use ListOfXxxx or XxxxList
+Only for Tranlations we use "#TEXT".Translate() or [CodeLabel("#TEXT")]  in this case the text is always uppercase , we try to keep less than 30 chars without _ or -
+Avoid to repeat the code , in case add new Services files, Appcore file,attributes,etc.
+
+Query on other databases:
+ - Sometimes we use SQLconnection to connect to external databases, 
+   this is something we should avoid to use but sometimes there is not alternative.
+   Devin don't use sqlconnection.
+
+How the project is structured folders:
+AppCode :
+ - AutecLogHelper => To manage the logs with nlog
+ - Code_AD_user_management => For Active Directory purposes
+ - Code_Extension => To use for globalization, to use on the views (translate,tostringapp,etc.)  
+ - Code_UserSettings  - Manage the settings of the Code_UserSettings
+ - Code_Util - Manage the settings of the App
+ - ComeEmailService - Use to send emails 
+ - MySession - Singleton that contains the fields used in the Session
+AppCode/Attributes : Attributes to use in controllers, data models, roles
+Assets :UI libraries should be here, it also contains some example pages in html to use as graphic example
+ - folder css  : Css libraries, additiona style should be added to Autec.css
+ - folder Img : images for the interface
+ - folder js : Javascript libraries
+ - folder vendor : Another libraries
+ Controller : Contains the controller of the application
+  - In our application users can have many roles, a controller or method can be authorized only to one role.
+  - Roles are in a enum under AppCode/Attributes
+  - Controller normally contains import to AppsCore, model and modelview.
+  - The ideas is to avoid using ViewBag and dynamic fields, methods should refer to Models or ViewModels
+Models :
+ - We use database first and we udate manually the dbModel.edmx and the automatic fields, you NEVER touch these on the project.
+ - To add attributes and methods we have an additional class xxxx_Partical.cs for each table
+   This additional class refer to the main one, but here we add our attributes for translation (CodeLabel) and validation.
+   In case we have to add some validation we do in the attributes, in case add new validation attribues under AppsCore/attributes
+   Also the attributes can help to draw our components in the same way using the UHits files under Shared\DisplayTemplates and Shared\EditorTemplates
+Services : 
+ - Additional helpers or classes for the application.
+SQL : Important files to setup the database project
+  - We put the sqlscript.sql under this folder, 
+    in case of changfes to the tables or new tables you need to update the file.
+    If there file is not there read the models create the sql structure with comments
+    Maintain always this file updated.
+  - Data Demo scripts : demodata.sql
+    When create new tables and to have a start for the project it is important
+    to have a demodata.sql with data for each table keeping in mind the relation
+    between tables. 
+
+ViewModels :
+ - We use the ViewModels to use with the methos in the controllers
+  - Normally are used to avoid the viewbag and dynamic fields
+  - Remember to add the attributes like the controllers
+  - Better to have class per file , hte file with the same name of the class
+
+Views :
+    Shared : 
+     _Layout.chtml:Here there is the that has the common code for all the views
+                   The menu is generated with a funciton in code_util, for new views 
+                   add always the insert script for the menu in th demodata.sql
+
+    Shared/DisplayTemplates and EditorTemplates : we use these to keep the same graphics across the application
+                Add new DisplayTemplates or EditorTemplates if you find that some code can be managed with UHint attributes
+
+Global.asax contain the global error management, but the idea to check error in each interface.
+web.config has the app configuration, we have different configuration for different environment and type of authentication.
+nlog.config are the configuration for logging
+
+Graphics : 
+ We should keep the same consistency graphics in the application
+ Application should always be responsive for computer / tablet / mobile.
+ On tables keep the consistency graphics, buttons always on the left.
+ Save and create buttons are always to the right
+ Back or delete(disable) buttons are always at the left
+ Avoid to use style in the pages and write the new style to Autec.css
+ When you update Autec.css you should refer in the _layout with ?date=yyyyMMdd to refresh the cache or the users
+ Bootstrap colors of buttons  : Save (success) , Delete/disable (danger), Back(info) ,  new (primary),edit(warning)
+ Love to have awesome font icons on the buttons
+ Love to use Modal for Edit/Create if there are not so many fields, for modals it is better tu user partial views.
+
+Security :
+ App should be super secure, we have always to keep security in mind.
+ Add roles to controllers or methods in case you see missing
+
+---JOB PROJECTS---
+Job : Often our solution has an additional job project that we schedule on the servers or we run for doging long activities
+  Model : 
+   On the job there is there reference to the database but we don't use the attributes
+   Some jobs have more database connection.
+  The program.cs has the Main method
+   - If you dont pass arguments it runs one part of code
+   - If you pass argoment can run single parts of code (this is good for debugging)
+   - We use Nlog every method need to log when starts and ends.
+   - Every method needs also to use try catch and use logger.fatal
+    - logger.fatal send and email, in case of loop avoid sending many email, collect the errors and send one.
+
+
+Notifications (Toastr):
+ - NEVER use JavaScript alert() - always use Toastr for user notifications
+ - Toastr is included globally in _Layout.cshtml, so it's available in all views
+ - Toastr files are located in Assets/css/toastr.min.css and Assets/js/toastr.min.js
+ - DO NOT include toastr CSS/JS in individual views - it's already loaded in _Layout.cshtml
+ - Use the appropriate toastr method based on the message type:
+   * toastr.success('message') - For success messages (green)
+   * toastr.error('message') - For error messages (red)
+   * toastr.warning('message') - For warning messages (yellow)
+   * toastr.info('message') - For informational messages (blue)
+ - In standalone JS files (like webauthn.js), check if toastr is available:
+   if (typeof toastr !== 'undefined') { toastr.error('message'); }
+ - For AJAX error handling, always use toastr.error() to show the error message
+ - Examples:
+   * Success: toastr.success('@("#SAVED-SUCCESSFULLY".Translate())');
+   * Error: toastr.error('@("#ERROR".Translate())');
+   * Warning: toastr.warning('@("#PLEASE-FILL-REQUIRED-FIELDS".Translate())');
+ - Translations: Remember to use .Translate() for all user-facing messages

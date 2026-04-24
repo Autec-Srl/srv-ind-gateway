@@ -1,0 +1,194 @@
+@model myProjectStartCore.ViewModels.AppTextViewModel
+
+<div class="row">
+    <div class="col-12">
+       
+
+        <div class="card shadow mb-3">
+            <div class="card-body">
+                @using (Html.BeginForm("Index", "AppText", FormMethod.Get))
+                {
+                    <div class="row">
+                        <div class="col-md-4">
+                            @Html.LabelFor(m => m.Search, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.Search, new { @class = "form-control", placeholder = "#SEARCH".Translate() })
+                        </div>
+                        <div class="col-md-2">
+                            @Html.LabelFor(m => m.OnlyErrors, new { @class = "form-label" })
+                            <div class="form-check form-switch mt-2">
+                                <input type="hidden" name="OnlyErrors" value="false" />
+                                @Html.CheckBoxFor(m => m.OnlyErrors, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+                        <div class="col-md-2 pt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="ri-search-line"></i> @("#SEARCH".Translate())
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+ <div class="card shadow mb-3">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-translate-2"></i> @("#TRANSLATEWITHOLLAMA".Translate())</h6>
+            </div>
+            <div class="card-body">
+                <div id="ollamaTranslateProgress" class="mb-3" style="display: none;">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="spinner-border spinner-border-sm text-success" role="status" aria-hidden="true"></div>
+                        <span id="ollamaTranslateStatus">@("#TRANSLATING".Translate())...</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div id="ollamaProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="row align-items-end justify-content-end">
+                    <div class="col-md-4">
+                        <label class="form-label">@("#OLLAMAMODEL".Translate())</label>
+                        <select id="ollamaModel" class="form-select">
+                            @foreach (var m in Model.ListOllamaModels)
+                            {
+                                if (m == Model.SelectedOllamaModel)
+                                {
+                                    <option value="@m" selected>@m</option>
+                                }
+                                else
+                                {
+                                    <option value="@m">@m</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" id="btnTranslateOllama" class="btn btn-success">
+                            <i class="ri-translate-2"></i> @("#TRANSLATE".Translate())
+                        </button>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-10">
+                        <label class="form-label d-flex align-items-center gap-2">
+                            @("#OLLAMAPROMPT".Translate())
+                            <span id="ollamaPromptSaving" class="text-muted small" style="display:none;"><i class="ri-refresh-line"></i></span>
+                            <span id="ollamaPromptSaved" class="text-success small" style="display:none;"><i class="ri-check-line"></i></span>
+                        </label>
+                        <textarea id="ollamaPrompt" class="form-control" rows="2">@Model.OllamaPrompt</textarea>
+                        <div class="form-text text-muted">@("#OLLAMAPROMPT".Translate()): <code>{language}</code>, <code>{text}</code></div>
+                    </div>
+                </div>
+                <form id="formTranslateOllama" style="display:none">@Html.AntiForgeryToken()</form>
+            </div>
+        </div>
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary">@("#TEXTS".Translate())</h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-bordered shadow datatable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th></th>
+                            <th>@("#TEXTID".Translate())</th>
+                            <th>@("#LANGUAGEID".Translate())</th>
+                            <th>@("#TEXTDESCR".Translate())</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ListText)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    <a asp-action="Edit" asp-controller="AppText" asp-route-TextID="@item.TextID" class="btn btn-warning btn-sm">
+                                        <i class="ri-pencil-line"></i> @("#EDIT".Translate())
+                                    </a>
+                                </td>
+                                <td>@Html.DisplayFor(modelItem => item.TextID)</td>
+                                <td>@Html.DisplayFor(modelItem => item.LanguageID)</td>
+                                <td>@Html.DisplayFor(modelItem => item.TextDescr)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    $(function () {
+        var urlSavePrompt = '@Url.Action("SaveOllamaPrompt", "AppText")';
+
+        $('#ollamaPrompt').on('blur', function () {
+            var val = $(this).val();
+            var token = $('#formTranslateOllama input[name="__RequestVerificationToken"]').val();
+            $('#ollamaPromptSaving').show();
+            $('#ollamaPromptSaved').hide();
+            $.post(urlSavePrompt, { __RequestVerificationToken: token, prompt: val })
+                .then(function (res) {
+                    $('#ollamaPromptSaving').hide();
+                    if (res.success) $('#ollamaPromptSaved').show().delay(2000).fadeOut();
+                })
+                .fail(function () { $('#ollamaPromptSaving').hide(); });
+        });
+
+        $('#btnTranslateOllama').on('click', function () {
+            var $btn = $(this);
+            var modelName = $('#ollamaModel').val();
+            if (!modelName) {
+                showMessageModal('@("#OLLAMAMODEL".Translate())', '@("#REQUIRED".Translate())', { type: 'warning' });
+                return;
+            }
+            var token = $('#formTranslateOllama input[name="__RequestVerificationToken"]').val();
+            var urlList = '@Url.Action("GetTranslateList", "AppText")';
+            var urlOne = '@Url.Action("TranslateOne", "AppText")';
+            $btn.prop('disabled', true);
+            $('#ollamaTranslateProgress').show();
+            $('#ollamaProgressBar').css('width', '0%').attr('aria-valuenow', 0);
+
+            $.get(urlList).then(function (listRes) {
+                if (!listRes.success || !listRes.items || listRes.items.length === 0) {
+                    $('#ollamaTranslateProgress').hide();
+                    $btn.prop('disabled', false);
+                    showMessageModal('@("#TRANSLATE".Translate())', '@("#NOTHINGTOTRANSLATE".Translate())', { type: 'info' });
+                    return;
+                }
+                var items = listRes.items;
+                var total = items.length;
+                var translated = 0;
+                var idx = 0;
+                function doNext() {
+                    if (idx >= total) {
+                        $('#ollamaTranslateStatus').text('@("#DONE".Translate())');
+                        $('#ollamaProgressBar').css('width', '100%').attr('aria-valuenow', 100).removeClass('progress-bar-animated');
+                        var msg = translated + ' @("#TEXTS".Translate()) @("#TRANSLATED".Translate()).';
+                        showMessageModal('@("#DONE".Translate())', msg, { type: 'success', onClose: function () { window.location.reload(); } });
+                        return;
+                    }
+                    var item = items[idx];
+                    var current = idx + 1;
+                    $('#ollamaTranslateStatus').text('@("#TRANSLATING".Translate()) ' + current + ' @("#OF".Translate()) ' + total + ': ' + item.textId + ' (' + item.languageDescr + ')');
+                    $('#ollamaProgressBar').css('width', (current / total * 100) + '%').attr('aria-valuenow', Math.round(current / total * 100));
+                    $.post(urlOne, { __RequestVerificationToken: token, modelName: modelName, textId: item.textId, languageId: item.languageId })
+                        .then(function (res) {
+                            if (res.success && res.translated) translated++;
+                            idx++;
+                            doNext();
+                        })
+                        .fail(function () {
+                            $('#ollamaTranslateProgress').hide();
+                            $btn.prop('disabled', false);
+                            showMessageModal('@("#ERROR".Translate())', '@("#ERROR".Translate())', { type: 'error' });
+                        });
+                }
+                doNext();
+            }).fail(function () {
+                $('#ollamaTranslateProgress').hide();
+                $btn.prop('disabled', false);
+                showMessageModal('@("#ERROR".Translate())', '@("#ERROR".Translate())', { type: 'error' });
+            });
+        });
+    });
+</script>
+}

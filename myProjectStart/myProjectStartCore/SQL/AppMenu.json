@@ -1,0 +1,54 @@
+[
+  {
+    "MenuID": 100,
+    "MenuDescr": "#HOME",
+    "MenuPage": "/",
+    "MenuClass": "ri-home-line",
+    "MenuOrder": 10,
+    "isLink": 0,
+    "RoleID": "USER",
+    "Inserted": "2021-03-01T00:00:00.000",
+    "InsertedBy": ".",
+    "Modified": "2024-02-29T12:38:59.860",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "MenuID": 200,
+    "MenuDescr": "#ADMINMENU",
+    "MenuPage": "/",
+    "MenuClass": "ri-menu-line",
+    "MenuOrder": 30,
+    "isLink": 0,
+    "RoleID": "ADMIN",
+    "Inserted": "2021-03-01T00:00:00.000",
+    "InsertedBy": ".",
+    "Modified": "2024-02-29T12:39:13.363",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "MenuID": 202,
+    "MenuDescr": "#MENU-DATA",
+    "MenuPage": "/",
+    "MenuClass": "ri-database-2-line",
+    "MenuOrder": 20,
+    "isLink": 0,
+    "RoleID": "SUPERVISOR",
+    "Inserted": "2021-03-01T00:00:00.000",
+    "InsertedBy": ".",
+    "Modified": "2024-02-29T12:39:06.600",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "MenuID": 210,
+    "MenuDescr": "REST Server",
+    "MenuPage": "/FlaskManager",
+    "MenuClass": "ri-server-line",
+    "MenuOrder": 25,
+    "isLink": 1,
+    "RoleID": "USER",
+    "Inserted": "2026-04-09T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-04-09T00:00:00.000",
+    "ModifiedBy": "system"
+  }
+]

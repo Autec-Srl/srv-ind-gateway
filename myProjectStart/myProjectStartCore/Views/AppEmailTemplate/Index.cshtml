@@ -1,0 +1,108 @@
+@model myProjectStartCore.ViewModels.AppEmailTemplateIndexViewModel
+
+<div class="row">
+    <div class="col-12">
+
+        <div class="card shadow mb-3">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-filter-line"></i> @("#FILTER".Translate())</h6>
+            </div>
+            <div class="card-body">
+                <form method="get" asp-action="Index" asp-controller="AppEmailTemplate">
+                    <div class="row align-items-end g-3">
+                        <div class="col-md-4">
+                            @Html.LabelFor(m => m.FilterTypeID, new { @class = "form-label" })
+                            @Html.DropDownListFor(m => m.FilterTypeID, Model.ListOfType, "— " + "#ALL".Translate() + " —", new { @class = "form-select" })
+                        </div>
+                        <div class="col-md-3">
+                            @Html.LabelFor(m => m.FilterLanguageID, new { @class = "form-label" })
+                            @Html.DropDownListFor(m => m.FilterLanguageID, Model.ListOfLanguage, "— " + "#ALL".Translate() + " —", new { @class = "form-select" })
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="ri-search-line"></i> @("#SEARCH".Translate())
+                            </button>
+                            <a asp-action="Index" asp-controller="AppEmailTemplate" class="btn btn-secondary ms-1">
+                                <i class="ri-refresh-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-mail-settings-line"></i> @("#EMAILTEMPLATES".Translate())</h6>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a asp-action="EmailTemplateFieldIndex" asp-controller="SLookup" class="btn btn-outline-secondary btn-sm">
+                        <i class="ri-braces-line"></i> @("#MANAGEFIELDS".Translate())
+                    </a>
+                    <a asp-action="EmailTemplateTypeIndex" asp-controller="SLookup" class="btn btn-outline-secondary btn-sm">
+                        <i class="ri-list-check"></i> @("#MANAGETYPES".Translate())
+                    </a>
+                    <a asp-action="Create" asp-controller="AppEmailTemplate" class="btn btn-primary btn-sm">
+                        <i class="ri-add-line"></i> @("#NEW".Translate())
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-bordered shadow datatable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th></th>
+                            <th>@("#EMAILTEMPLATETYPE".Translate())</th>
+                            <th>@("#LANGUAGE".Translate())</th>
+                            <th>@("#EMAILTEMPLATESUBJECT".Translate())</th>
+                            <th>@("#ISENABLED".Translate())</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ListOfTemplate)
+                        {
+                            <tr>
+                                <td class="text-center text-nowrap">
+                                    <a asp-action="Edit" asp-controller="AppEmailTemplate" asp-route-id="@item.EmailTemplateID" class="btn btn-warning btn-sm">
+                                        <i class="ri-pencil-line"></i> @("#EDIT".Translate())
+                                    </a>
+                                    @if (item.isEnabled)
+                                    {
+                                        <form asp-action="Disable" asp-controller="AppEmailTemplate" method="post" class="d-inline ms-1" onsubmit="return confirmDisable(this)">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.EmailTemplateID" />
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="ri-eye-off-line"></i> @("#DISABLE".Translate())
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                                <td>@item.EmailTemplateTypeDescr</td>
+                                <td><span class="badge bg-info text-dark">@item.LanguageID</span> @item.LanguageDescr</td>
+                                <td>@item.EmailTemplateSubject</td>
+                                <td>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" disabled @(item.isEnabled ? "checked" : "")>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function confirmDisable(form) {
+        showConfirmModal(
+            '@("#DISABLE".Translate())',
+            '@("#CONFIRMDISABLE".Translate())',
+            function () { form.submit(); }
+        );
+        return false;
+    }
+</script>
+}

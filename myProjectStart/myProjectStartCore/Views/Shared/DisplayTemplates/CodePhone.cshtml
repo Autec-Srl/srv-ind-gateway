@@ -1,0 +1,5 @@
+@model string
+@if (!string.IsNullOrEmpty(Model))
+{
+    <a href="tel:@Model"><i class="ri-phone-line"></i> @Model</a>
+}

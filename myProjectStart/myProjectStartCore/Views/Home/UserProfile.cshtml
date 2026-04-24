@@ -1,0 +1,50 @@
+@model myProjectStartCore.ViewModels.UserProfileViewModel
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary">@("#PROFILE".Translate())</h6>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("UserProfile", "Home", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.AppUser.UserID)
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">@("#USERID".Translate())</label>
+                            <div class="form-control-plaintext">@Model.AppUser.UserID</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@("#COMPLETENAME".Translate())</label>
+                            <div class="form-control-plaintext">@Model.AppUser.CompleteName</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.AppUser.Language, new { @class = "form-label" })
+                            @Html.DropDownListFor(m => m.AppUser.Language, Model.AppLanguageSelectList, new { @class = "form-select" })
+                            @Html.ValidationMessageFor(m => m.AppUser.Language, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <a asp-action="Index" asp-controller="Home" class="btn btn-info">
+                                <i class="ri-arrow-left-line"></i> @("#BACK".Translate())
+                            </a>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="ri-save-line"></i> @("#SAVE".Translate())
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

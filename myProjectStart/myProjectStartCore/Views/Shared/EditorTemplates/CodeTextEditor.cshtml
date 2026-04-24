@@ -1,0 +1,17 @@
+@model string
+@{
+    var htmlField = ViewData.TemplateInfo.HtmlFieldPrefix;
+    var editorId = htmlField.Replace(".", "_").Replace("[", "_").Replace("]", "_");
+}
+<div id="editor_@editorId" class="autec-quill-editor">@Html.Raw(Model ?? "")</div>
+<input type="hidden" id="@htmlField" name="@htmlField" value="@Model" />
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof Quill !== 'undefined') {
+            var quill_@(editorId) = new Quill('#editor_@editorId', { theme: 'snow' });
+            quill_@(editorId).on('text-change', function() {
+                document.getElementById('@htmlField').value = quill_@(editorId).root.innerHTML;
+            });
+        }
+    });
+</script>

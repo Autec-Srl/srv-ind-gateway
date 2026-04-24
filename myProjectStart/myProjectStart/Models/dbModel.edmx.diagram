@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="70c7da343d574bfea559e87463f7489f" Name="Diagram1" ZoomLevel="28">
+        <EntityTypeShape EntityType="LocalDBModel.App" Width="1.5" PointX="13.75" PointY="1.5" />
+        <EntityTypeShape EntityType="LocalDBModel.AppEmail" Width="1.5" PointX="8.75" PointY="9.75" />
+        <EntityTypeShape EntityType="LocalDBModel.AppEmailAttachment" Width="1.5" PointX="11" PointY="10.375" />
+        <EntityTypeShape EntityType="LocalDBModel.AppLanguage" Width="1.5" PointX="5.75" PointY="1.75" />
+        <EntityTypeShape EntityType="LocalDBModel.AppRole" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="LocalDBModel.AppSettings" Width="1.5" PointX="10.75" PointY="1.5" />
+        <EntityTypeShape EntityType="LocalDBModel.AppSettingsUser" Width="1.5" PointX="3.75" PointY="9.875" />
+        <EntityTypeShape EntityType="LocalDBModel.AppTable" Width="1.5" PointX="8.75" PointY="5.75" />
+        <EntityTypeShape EntityType="LocalDBModel.AppTableRow" Width="1.5" PointX="11" PointY="5.75" />
+        <EntityTypeShape EntityType="LocalDBModel.AppText" Width="1.5" PointX="8" PointY="1.625" />
+        <EntityTypeShape EntityType="LocalDBModel.AppUser" Width="1.5" PointX="0.75" PointY="4.75" />
+        <EntityTypeShape EntityType="LocalDBModel.AppUserRole" Width="1.5" PointX="3" PointY="5.75" />
+        <EntityTypeShape EntityType="LocalDBModel.AppUserSettings" Width="1.5" PointX="6" PointY="5.75" />
+        <AssociationConnector Association="LocalDBModel.FK_AppEmailAttachment_AppEmail" />
+        <AssociationConnector Association="LocalDBModel.FK_T_Messages_T_Messages_Language" />
+        <AssociationConnector Association="LocalDBModel.FK_AppUserRole_AppRole" />
+        <AssociationConnector Association="LocalDBModel.FK_SYSUSERSETTINGS_VALUE_SYSUSERSETTINGS" />
+        <AssociationConnector Association="LocalDBModel.FK_AppTableRow_AppTable" />
+        <AssociationConnector Association="LocalDBModel.FK_AppUserRole_AppUser" />
+        <AssociationConnector Association="LocalDBModel.FK_AppUserSettings_AppUser" />
+        <EntityTypeShape EntityType="LocalDBModel.AppDashboardLog" Width="1.5" PointX="3" PointY="19.25" />
+        <EntityTypeShape EntityType="LocalDBModel.AppDashboard" Width="1.5" PointX="0.75" PointY="10.625" />
+        <EntityTypeShape EntityType="LocalDBModel.AppDashboardUser" Width="1.5" PointX="3" PointY="1.75" />
+        <AssociationConnector Association="LocalDBModel.FK_AppDashboardLog_AppDashboard" />
+        <AssociationConnector Association="LocalDBModel.FK_AppDashboardUser_AppDashboard" />
+        <AssociationConnector Association="LocalDBModel.FK_AppDashboardUser_AppUser" />
+        <EntityTypeShape EntityType="LocalDBModel.AppMenu" Width="1.5" PointX="3" PointY="13.875" />
+        <AssociationConnector Association="LocalDBModel.FK_AppMenu_AppRole" />
+        <EntityTypeShape EntityType="LocalDBModel.AppMenuDetail" Width="1.5" PointX="6.25" PointY="10.125" />
+        <AssociationConnector Association="LocalDBModel.FK_SYSMENU_DETAIL_SYSMENU" />
+        <AssociationConnector Association="LocalDBModel.FK_AppMenuDetail_AppRole" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,85 @@
+@model myProjectStartCore.ViewModels.AppMenuDetailEditViewModel
+
+@using (Html.BeginForm("SaveSubMenu", "AppMenu", FormMethod.Post, new { id = "subMenuForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.AppMenuDetail.SubMenuID)
+    @Html.HiddenFor(m => m.AppMenuDetail.MenuID)
+
+    <div class="modal-header">
+        <h5 class="modal-title fw-bold text-primary">@("#SUBMENU".Translate())</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="row mb-3">
+            <div class="col-md-12">
+                @Html.LabelFor(x => x.AppMenuDetail.SubMenuDescr, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuDescr, new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuDescr, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-12">
+                @Html.LabelFor(x => x.AppMenuDetail.SubMenuPage, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuPage, new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuPage, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.AppMenuDetail.SubMenuClass, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuClass, new { @class = "form-control", required = "required", placeholder = "ri-file-line" })
+                @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuClass, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.AppMenuDetail.SubMenuOrder, new { @class = "form-label" })
+                @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuOrder, new { @class = "form-control", type = "number", required = "required" })
+                @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuOrder, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.AppMenuDetail.RoleID, new { @class = "form-label" })
+                @Html.DropDownListFor(x => x.AppMenuDetail.RoleID, Model.AppRoleSelectList, new { @class = "form-select", required = "required" })
+                @Html.ValidationMessageFor(x => x.AppMenuDetail.RoleID, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.AppMenuDetail.ShowMenuLine, new { @class = "form-label" })
+                <div class="form-check form-switch mt-2">
+                    @Html.CheckBoxFor(x => x.AppMenuDetail.ShowMenuLine, new { @class = "form-check-input" })
+                </div>
+                @Html.ValidationMessageFor(x => x.AppMenuDetail.ShowMenuLine, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.AppMenuDetail.isLink, new { @class = "form-label" })
+                <div class="form-check form-switch mt-2">
+                    @Html.CheckBoxFor(x => x.AppMenuDetail.isLink, new { @class = "form-check-input" })
+                </div>
+                @Html.ValidationMessageFor(x => x.AppMenuDetail.isLink, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(x => x.AppMenuDetail.ShowOnHome, new { @class = "form-label" })
+                <div class="form-check form-switch mt-2">
+                    @Html.CheckBoxFor(x => x.AppMenuDetail.ShowOnHome, new { @class = "form-check-input" })
+                </div>
+                @Html.ValidationMessageFor(x => x.AppMenuDetail.ShowOnHome, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="ri-close-line"></i> @("#CANCEL".Translate())
+        </button>
+        <button type="button" class="btn btn-success" onclick="saveSubMenu()">
+            <i class="ri-save-line"></i> @("#SAVE".Translate())
+        </button>
+    </div>
+}

@@ -1,0 +1,97 @@
+@model myProjectStartCore.Models.SEmailTemplateField
+@{
+    var isEdit = Model.EmailTemplateFieldID > 0;
+    var formAction = isEdit ? "EmailTemplateFieldEdit" : "EmailTemplateFieldCreate";
+}
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary">
+                    <i class="ri-braces-line"></i>
+                    @(isEdit ? "#EDIT".Translate() : "#NEW".Translate()) @("#EMAILTEMPLATEFIELD".Translate())
+                </h6>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm(formAction, "SLookup", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.EmailTemplateFieldID)
+
+                    <div class="row mb-3 g-3">
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.FieldTable, new { @class = "form-label fw-semibold" })
+                            @Html.TextBoxFor(m => m.FieldTable, new { @class = "form-control", placeholder = "AppUser" })
+                            @Html.ValidationMessageFor(m => m.FieldTable, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.FieldName, new { @class = "form-label fw-semibold" })
+                            @Html.TextBoxFor(m => m.FieldName, new { @class = "form-control", placeholder = "CompleteName" })
+                            @Html.ValidationMessageFor(m => m.FieldName, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.FieldDescr, new { @class = "form-label fw-semibold" })
+                        @Html.TextBoxFor(m => m.FieldDescr, new { @class = "form-control", placeholder = "#FIELDDESCRPLACEHOLDER".Translate() })
+                        @Html.ValidationMessageFor(m => m.FieldDescr, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="row mb-3 g-3">
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.RowOrder, new { @class = "form-label fw-semibold" })
+                            @Html.TextBoxFor(m => m.RowOrder, new { @class = "form-control", type = "number" })
+                            @Html.ValidationMessageFor(m => m.RowOrder, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-6">
+                            @Html.LabelFor(m => m.isEnabled, new { @class = "form-label fw-semibold d-block" })
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.isEnabled, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.FieldTable) && !string.IsNullOrEmpty(Model.FieldName))
+                    {
+                        <div class="alert alert-info py-2 mb-3">
+                            <small><i class="ri-information-line"></i> @("#PLACEHOLDER".Translate()): <code>{{@(Model.FieldTable).@(Model.FieldName)}}</code></small>
+                        </div>
+                    }
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <div>
+                            <a asp-action="EmailTemplateFieldIndex" asp-controller="SLookup" class="btn btn-info">
+                                <i class="ri-arrow-left-line"></i> @("#BACK".Translate())
+                            </a>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="ri-save-line"></i> @("#SAVE".Translate())
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-information-line"></i> @("#FIELDHELPINFO".Translate())</h6>
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">@("#FIELDHELPTEXT".Translate())</p>
+                <ul class="small">
+                    <li><strong>@("#FIELDTABLE".Translate())</strong>: @("#FIELDTABLEEXAMPLE".Translate())</li>
+                    <li><strong>@("#FIELDNAME".Translate())</strong>: @("#FIELDNAMEEXAMPLE".Translate())</li>
+                    <li><strong>@("#FIELDDESCR".Translate())</strong>: @("#FIELDDESCREXAMPLE".Translate())</li>
+                </ul>
+                <div class="alert alert-secondary py-2 mt-2">
+                    <small><i class="ri-braces-line"></i> @("#FIELDFORMATEXAMPLE".Translate()): <code>{{AppUser.CompleteName}}</code></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

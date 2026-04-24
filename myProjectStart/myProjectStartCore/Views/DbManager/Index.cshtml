@@ -1,0 +1,266 @@
+@model myProjectStartCore.ViewModels.DbManagerViewModel
+@{
+    ViewData["Title"] = "DB Manager";
+}
+
+@Html.AntiForgeryToken()
+
+<div class="row g-3">
+
+    <!-- Left: Table list -->
+    <div class="col-md-3 col-lg-2">
+        <div class="card shadow h-100">
+            <div class="card-header py-2">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-database-2-line me-1"></i>Tables</h6>
+            </div>
+            <div class="card-body p-0">
+                <input type="text" id="tableSearch" class="form-control form-control-sm border-0 border-bottom rounded-0" placeholder="Search tables...">
+                <div class="overflow-auto" style="max-height: calc(100vh - 260px);">
+                    <ul id="tableList" class="list-group list-group-flush">
+                        @if (!string.IsNullOrEmpty(Model.Error))
+                        {
+                            <li class="list-group-item text-danger small">@Model.Error</li>
+                        }
+                        @foreach (var t in Model.Tables)
+                        {
+                            <li class="list-group-item list-group-item-action p-0 table-item">
+                                <a href="#" data-table="@t"
+                                   class="d-block px-3 py-2 text-decoration-none small table-link">
+                                    <i class="ri-table-line me-1"></i>@t
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Query builder & results -->
+    <div class="col-md-9 col-lg-10">
+        <div class="card shadow mb-3">
+            <div class="card-header py-2">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-filter-line me-1"></i>Query Builder</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-3">
+                        <label class="form-label small">Selected Table</label>
+                        <input type="text" id="selectedTable" class="form-control form-control-sm" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small">Records</label>
+                        <select id="recordCount" class="form-select form-select-sm">
+                            <option value="10">10</option>
+                            <option value="50">50</option>
+                            <option value="100" selected>100</option>
+                            <option value="500">500</option>
+                            <option value="1000">1000</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small">Filter Field</label>
+                        <select id="filterField" class="form-select form-select-sm">
+                            <option value="">-- No filter --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small">Filter Value</label>
+                        <input type="text" id="filterValue" class="form-control form-control-sm" placeholder="(optional)">
+                    </div>
+                    <div class="col-md-2">
+                        <button id="btnQuery" class="btn btn-primary btn-sm w-100" disabled>
+                            <i class="ri-play-line me-1"></i>Execute
+                        </button>
+                    </div>
+                </div>
+                <div id="encryptedUrlBox" class="mt-2 d-none">
+                    <label class="form-label small">Encrypted API URL</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" id="encryptedUrl" class="form-control form-control-sm font-monospace" readonly>
+                        <button class="btn btn-outline-secondary" id="btnCopyUrl" title="Copy URL">
+                            <i class="ri-file-copy-line"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="card shadow">
+            <div class="card-header py-2 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-table-2 me-1"></i>Results</h6>
+                <span id="resultCount" class="badge bg-secondary">0 rows</span>
+            </div>
+            <div class="card-body p-0">
+                <div id="loadingSpinner" class="text-center py-4 d-none">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="mt-2 text-muted small">Loading data...</p>
+                </div>
+                <div id="resultError" class="alert alert-danger m-3 d-none"></div>
+                <div id="resultTableWrapper" class="table-responsive" style="max-height: calc(100vh - 420px); overflow: auto;">
+                    <table id="resultTable" class="table table-sm table-striped table-hover mb-0" style="font-size: 0.8rem;">
+                        <thead id="resultHead" class="table-light sticky-top"></thead>
+                        <tbody id="resultBody"></tbody>
+                    </table>
+                </div>
+                <div id="noResults" class="text-center py-4 text-muted">
+                    <i class="ri-information-line fs-3"></i>
+                    <p class="mt-1 small">Select a table and click Execute to view data</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function() {
+    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+    const headers = { 'RequestVerificationToken': token };
+    let currentTable = '';
+
+    // Table search filter
+    document.getElementById('tableSearch').addEventListener('input', function() {
+        const q = this.value.toLowerCase();
+        document.querySelectorAll('.table-item').forEach(function(li) {
+            li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+    });
+
+    // Table selection
+    document.querySelectorAll('.table-link').forEach(function(a) {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('.table-item').forEach(function(li) { li.classList.remove('active'); });
+            this.parentElement.classList.add('active');
+            currentTable = this.dataset.table;
+            document.getElementById('selectedTable').value = currentTable;
+            document.getElementById('btnQuery').disabled = false;
+            loadFields(currentTable);
+        });
+    });
+
+    // Load fields for selected table
+    function loadFields(table) {
+        var fd = new FormData();
+        fd.append('table', table);
+        fetch('@Url.Action("GetFields")', {
+            method: 'POST',
+            headers: { 'RequestVerificationToken': token },
+            body: fd
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            var sel = document.getElementById('filterField');
+            sel.innerHTML = '<option value="">-- No filter --</option>';
+            (data.fields || []).forEach(function(f) {
+                sel.innerHTML += '<option value="' + f + '">' + f + '</option>';
+            });
+        });
+    }
+
+    // Execute query
+    document.getElementById('btnQuery').addEventListener('click', function() {
+        if (!currentTable) return;
+
+        var table = currentTable;
+        var record = document.getElementById('recordCount').value;
+        var field = document.getElementById('filterField').value;
+        var value = document.getElementById('filterValue').value;
+
+        document.getElementById('loadingSpinner').classList.remove('d-none');
+        document.getElementById('noResults').classList.add('d-none');
+        document.getElementById('resultError').classList.add('d-none');
+        document.getElementById('resultHead').innerHTML = '';
+        document.getElementById('resultBody').innerHTML = '';
+
+        // Step 1: Build encrypted URL
+        var fd = new FormData();
+        fd.append('table', table);
+        fd.append('record', record);
+        fd.append('field', field);
+        fd.append('value', value);
+
+        fetch('@Url.Action("BuildUrl")', {
+            method: 'POST',
+            headers: { 'RequestVerificationToken': token },
+            body: fd
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data.error) {
+                showError(data.error);
+                return;
+            }
+            // Flask returns '/api/query?q=TOKEN' — extract just the token
+            var fullPath = data.encrypted_url;
+            var encToken = fullPath.includes('?q=') ? fullPath.split('?q=')[1] : fullPath;
+            document.getElementById('encryptedUrl').value = encToken;
+            document.getElementById('encryptedUrlBox').classList.remove('d-none');
+
+            // Step 2: Query with encrypted token
+            var fd2 = new FormData();
+            fd2.append('encryptedUrl', encToken);
+            return fetch('@Url.Action("Query")', {
+                method: 'POST',
+                headers: { 'RequestVerificationToken': token },
+                body: fd2
+            });
+        })
+        .then(function(r) { if (r) return r.json(); })
+        .then(function(data) {
+            document.getElementById('loadingSpinner').classList.add('d-none');
+            if (!data) return;
+            if (data.error) { showError(data.error); return; }
+            renderResults(data);
+        })
+        .catch(function(err) {
+            document.getElementById('loadingSpinner').classList.add('d-none');
+            showError(err.message);
+        });
+    });
+
+    function showError(msg) {
+        document.getElementById('loadingSpinner').classList.add('d-none');
+        var el = document.getElementById('resultError');
+        el.textContent = msg;
+        el.classList.remove('d-none');
+    }
+
+    function renderResults(data) {
+        var records = data.records || [];
+        document.getElementById('resultCount').textContent = records.length + ' rows';
+
+        if (records.length === 0) {
+            document.getElementById('noResults').classList.remove('d-none');
+            document.getElementById('noResults').querySelector('p').textContent = 'No records found';
+            return;
+        }
+
+        var cols = Object.keys(records[0]);
+        var thead = '<tr>' + cols.map(function(c) { return '<th class="px-2">' + c + '</th>'; }).join('') + '</tr>';
+        document.getElementById('resultHead').innerHTML = thead;
+
+        var tbody = '';
+        records.forEach(function(row) {
+            tbody += '<tr>';
+            cols.forEach(function(c) {
+                var val = row[c];
+                if (val === null || val === undefined) val = '<span class="text-muted">NULL</span>';
+                else if (typeof val === 'string' && val.length > 80) val = '<span title="' + val.replace(/"/g, '&quot;') + '">' + val.substring(0, 80) + '&hellip;</span>';
+                tbody += '<td class="px-2">' + val + '</td>';
+            });
+            tbody += '</tr>';
+        });
+        document.getElementById('resultBody').innerHTML = tbody;
+    }
+
+    // Copy URL
+    document.getElementById('btnCopyUrl').addEventListener('click', function() {
+        var url = document.getElementById('encryptedUrl').value;
+        navigator.clipboard.writeText(url);
+    });
+})();
+</script>
+}

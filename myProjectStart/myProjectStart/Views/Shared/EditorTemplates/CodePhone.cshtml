@@ -1,0 +1,16 @@
+@model string
+
+
+@{
+    var MyValue = (Model??"").ToString();
+
+    // get the name of the ID - this is to support multiple fields
+    var htmlField = ViewData.TemplateInfo.HtmlFieldPrefix;
+}
+<div class="input-group">
+    <span class="input-group-addon">
+        <i class="ri-phone-line bigger-110"></i>
+    </span>
+    <input class="form-control " name="@htmlField" type="text" value="@MyValue" />
+
+</div>

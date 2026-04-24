@@ -1,0 +1,12 @@
+[
+  {
+    "TableID": 1,
+    "TableDescr": "Table TEST",
+    "TableCode": "TEST",
+    "isEnabled": 1,
+    "Inserted": "2022-05-05T12:46:06.723",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2022-05-05T12:46:06.723",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  }
+]

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@MySession.Current?.AppTitle</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="~/apple-touch-icon.png">
+    <!-- Bootstrap 5 -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="~/lib/remixicon/remixicon.css" rel="stylesheet">
+    <!-- Nunito Font -->
+    <link href="~/lib/nunito-font/nunito.css" rel="stylesheet">
+    <!-- DataTables -->
+    <link href="~/lib/datatables/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <!-- Quill -->
+    <link href="~/lib/quill/quill.snow.css" rel="stylesheet">
+    <!-- Custom -->
+    <link href="~/css/autec.css" rel="stylesheet" />
+    @RenderSection("Styles", required: false)
+    <script>
+        (function () {
+            var theme = localStorage.getItem('autec-theme') || 'dark';
+            if (theme === 'dark') {
+                document.documentElement.style.background = '#121212';
+                document.write('<style>body{background:#121212;color:#d6d6d6;}</style>');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top autec-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"><img src="~/img/logo_bianco.svg" class="autec-navbar-brand-img" onerror="this.src='/img/logo.png'; this.onerror=null;" /></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#myNavMenu" aria-controls="myNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="ri-menu-line autec-menu-icon"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="myNavMenu">
+                <ul class="navbar-nav me-auto">
+                    @(Html.Raw(CodeUtil.GetMenu()))
+                </ul>
+
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item me-2">
+                        <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle theme">
+                            <i class="ri-sun-line"></i>
+                            <i class="ri-moon-line"></i>
+                        </button>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span>@(MySession.Current?.CompleteName)</span>
+                            <img class="img-profile rounded-circle autec-user-image" src="/Home/GetUserImage?UserID=@MySession.Current?.Username" onerror="this.style.display='none'">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                            <a class="dropdown-item" href="/Home/UserProfile">
+                                <i class="ri-user-line me-2"></i>@("#PROFILE".Translate())
+                            </a>
+                            <a class="dropdown-item" href="/Auth/Logout">
+                                <i class="ri-logout-box-line me-2"></i>@("#LOGOUT".Translate())
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="autec-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">
+                @CodeUtil.GetAPPDescr()
+                &nbsp;&nbsp;
+                @(("#" + ViewContext.RouteData.Values["controller"]?.ToString()?.ToUpper()).Translate())
+                @if (ViewContext.RouteData.Values["action"]?.ToString()?.ToUpper() != "INDEX")
+                {
+                    <span>&nbsp;/&nbsp;</span>
+                    @(("#" + ViewContext.RouteData.Values["action"]?.ToString()?.ToUpper()).Translate())
+                }
+            </li>
+        </ol>
+    </nav>
+
+    <main role="main" class="autec-main-content">
+        @await Html.PartialAsync("_NotificationPartial")
+        @RenderBody()
+        <div class="autec-footer-spacer"></div>
+    </main>
+
+    <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" id="messageModalHeader">
+                    <h5 class="modal-title" id="messageModalLabel"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="messageModalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="messageModalOk" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-warning">
+                    <h5 class="modal-title" id="confirmModalLabel"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="confirmModalBody"></div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-secondary" id="confirmModalCancel" data-bs-dismiss="modal"></button>
+                    <button type="button" class="btn btn-primary" id="confirmModalOk"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="image-container" style="display:none;">
+        <p class="image-holder"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></p>
+    </div>
+
+    <!-- jQuery -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <!-- Bootstrap 5 -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- DataTables -->
+    <script src="~/lib/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/lib/datatables/dataTables.bootstrap5.min.js"></script>
+    <!-- Quill -->
+    <script src="~/lib/quill/quill.js"></script>
+
+    <script>
+        /* ===== Theme Management ===== */
+        (function () {
+            var savedTheme = localStorage.getItem('autec-theme') || 'dark';
+            applyTheme(savedTheme);
+
+            var toggleBtn = document.getElementById('themeToggle');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function () {
+                    var current = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
+                    var next = current === 'dark' ? 'light' : 'dark';
+                    applyTheme(next);
+                    localStorage.setItem('autec-theme', next);
+                });
+            }
+
+            function applyTheme(theme) {
+                if (theme === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    document.body.classList.remove('light-theme');
+                } else {
+                    document.body.classList.remove('dark-theme');
+                    document.body.classList.add('light-theme');
+                }
+                document.documentElement.style.background = '';
+            }
+        })();
+
+        /* ===== DataTables Init ===== */
+        $(document).ready(function () {
+            if ($.fn.DataTable) {
+                $('.datatable').DataTable({
+                    "pageLength": 25,
+                    "responsive": true,
+                    "order": []
+                });
+            }
+            $('div.image-container').hide();
+        });
+
+        /* ===== Loading Overlay ===== */
+        function showLoading() { $('div.image-container').delay(50).fadeIn(); }
+        function hideLoading() { $('div.image-container').hide(); }
+        $("form").submit(function () { showLoading(); });
+
+        /* ===== Modal Functions ===== */
+        function openModal(url) {
+            $.get(url, function (data) {
+                $('#modalContent').html(data);
+                var modalEl = document.getElementById('editModal');
+                var existing = bootstrap.Modal.getInstance(modalEl);
+                var modal = existing || new bootstrap.Modal(modalEl);
+                modal.show();
+            });
+        }
+
+        function closeModal() {
+            var modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+            if (modal) modal.hide();
+        }
+
+        /* ===== Email template Quill (Template Email modal) ===== */
+        window._emailTemplateQuill = null;
+        function initEmailTemplateQuill() {
+            if (window._emailTemplateQuill) {
+                try { window._emailTemplateQuill = null; } catch (e) { }
+            }
+            var container = document.getElementById('emailTemplateEditor');
+            if (!container || typeof Quill === 'undefined') return;
+            var toolbarOptions = [
+                [{ 'header': [1, 2, 3, false] }],
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ 'align': '' }, { 'align': 'center' }, { 'align': 'right' }, { 'align': 'justify' }],
+                ['link', 'image'],
+                [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                ['blockquote', 'code-block'],
+                ['clean']
+            ];
+            window._emailTemplateQuill = new Quill(container, {
+                theme: 'snow',
+                modules: { toolbar: toolbarOptions }
+            });
+            var hiddenInput = document.querySelector('#appTemplateForm input[name="App.EmailTemplate"]');
+            if (hiddenInput) {
+                window._emailTemplateQuill.on('text-change', function () {
+                    hiddenInput.value = window._emailTemplateQuill.root.innerHTML;
+                });
+            }
+        }
+        function destroyEmailTemplateQuill() {
+            if (window._emailTemplateQuill) {
+                window._emailTemplateQuill = null;
+            }
+        }
+        $('#editModal').on('shown.bs.modal', function () { initEmailTemplateQuill(); });
+        $('#editModal').on('hidden.bs.modal', function () { destroyEmailTemplateQuill(); });
+
+        /* ===== Message modal: use instead of alert() to show messages ===== */
+        function showMessageModal(title, body, options) {
+            options = options || {};
+            var type = options.type || 'info';
+            var onClose = options.onClose || function () { };
+            var $header = $('#messageModalHeader').removeClass('border-success border-danger border-warning border-info');
+            if (type === 'success') $header.addClass('border-success');
+            else if (type === 'error' || type === 'danger') $header.addClass('border-danger');
+            else if (type === 'warning') $header.addClass('border-warning');
+            else $header.addClass('border-info');
+            $('#messageModalLabel').text(title);
+            $('#messageModalBody').html(body);
+            var modalEl = document.getElementById('messageModal');
+            var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+            $(modalEl).off('hidden.bs.modal.msgModal').on('hidden.bs.modal.msgModal', function () {
+                onClose();
+                $(modalEl).off('hidden.bs.modal.msgModal');
+            });
+            modal.show();
+        }
+
+        /* ===== Confirm modal: use instead of confirm() for user confirmation ===== */
+        function showConfirmModal(title, body, onConfirm, options) {
+            options = options || {};
+            var cancelText = options.cancelText || 'Cancel';
+            var okText = options.okText || 'OK';
+            $('#confirmModalLabel').text(title);
+            $('#confirmModalBody').html(body);
+            $('#confirmModalCancel').text(cancelText);
+            $('#confirmModalOk').text(okText);
+            var modalEl = document.getElementById('confirmModal');
+            var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+            $('#confirmModalOk').off('click.confirmModal').on('click.confirmModal', function () {
+                modal.hide();
+                $(modalEl).off('hidden.bs.modal.confirmModal');
+                if (typeof onConfirm === 'function') onConfirm();
+            });
+            $(modalEl).off('hidden.bs.modal.confirmModal').on('hidden.bs.modal.confirmModal', function () {
+                $('#confirmModalOk').off('click.confirmModal');
+                $(modalEl).off('hidden.bs.modal.confirmModal');
+            });
+            modal.show();
+        }
+
+        /* ===== App modal forms: AJAX submit so modal closes properly on success ===== */
+        $(document).on('submit', '#appEditForm, #appTemplateForm', function (e) {
+            e.preventDefault();
+            var form = $(this);
+            var url = form.attr('action');
+            if (form.attr('id') === 'appTemplateForm' && window._emailTemplateQuill) {
+                var hiddenInput = form.find('input[name="App.EmailTemplate"]')[0];
+                if (hiddenInput) hiddenInput.value = window._emailTemplateQuill.root.innerHTML;
+            }
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: form.serialize(),
+                success: function (data) {
+                    var $data = $(data);
+                    if ($data.find('[data-reload="true"]').length) {
+                        closeModal();
+                        location.reload();
+                    } else {
+                        $('#modalContent').html(data);
+                        initEmailTemplateQuill();
+                    }
+                },
+                error: function () {
+                    $('#modalContent').html('<div class="modal-header"><h5 class="modal-title text-danger">@("#ERROR".Translate())</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">@("#ERROR-SAVING".Translate())</div>');
+                }
+            });
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

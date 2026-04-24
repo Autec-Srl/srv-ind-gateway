@@ -1,0 +1,41 @@
+@model IEnumerable<myProjectStartCore.Models.AppSettings>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="m-0 fw-bold text-primary">@("#SETTINGS".Translate())</h6>
+                <a asp-action="Create" asp-controller="AppSettings" class="btn btn-primary btn-sm">
+                    <i class="ri-add-line"></i> @("#NEW".Translate())
+                </a>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-bordered shadow datatable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th></th>
+                            <th>@Html.DisplayNameFor(model => model.First().SettingsID)</th>
+                            <th>@Html.DisplayNameFor(model => model.First().SettingsDescr)</th>
+                            <th>@Html.DisplayNameFor(model => model.First().SettingsValue)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    <a asp-action="Edit" asp-controller="AppSettings" asp-route-id="@item.SettingsID" class="btn btn-warning btn-sm">
+                                        <i class="ri-pencil-line"></i> @("#EDIT".Translate())
+                                    </a>
+                                </td>
+                                <td>@Html.DisplayFor(modelItem => item.SettingsID)</td>
+                                <td>@Html.DisplayFor(modelItem => item.SettingsDescr)</td>
+                                <td>@Html.DisplayFor(modelItem => item.SettingsValue)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

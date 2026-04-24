@@ -1,0 +1,79 @@
+@model myProjectStart.Models.AppEmail
+
+
+<div class="row">
+    <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">@("#DETAIL".Translate())</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+
+                    <div class="col-6">
+                        @Html.LabelFor(x => x.EmailFrom, new { @class = "control-label" })
+                        <div class="controls form-control">
+                            @Html.DisplayFor(x => x.EmailFrom, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        @Html.LabelFor(x => x.EmailFromName, new { @class = "control-label" })
+                        <div class="controls form-control">
+                            @Html.DisplayFor(x => x.EmailFromName, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        @Html.LabelFor(x => x.EmailFromTo, new { @class = "control-label" })
+                        <div class="controls form-control">
+                            @Html.DisplayFor(x => x.EmailFromTo, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        @Html.LabelFor(x => x.EmailFromCC, new { @class = "control-label" })
+                        <div class="controls form-control">
+                            @Html.DisplayFor(x => x.EmailFromCC, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        @Html.LabelFor(x => x.EmailFromCCN, new { @class = "control-label" })
+                        <div class="controls form-control">
+                            @Html.DisplayFor(x => x.EmailFromCCN, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        @Html.LabelFor(x => x.EmailSubject, new { @class = "control-label" })
+                        <div class="controls form-control">
+                            @Html.DisplayFor(x => x.EmailSubject, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        @Html.LabelFor(x => x.EmailBody, new { @class = "control-label" })
+                        <div class="controls form-control">
+                            @Html.DisplayFor(x => x.EmailBody, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        @Html.LabelFor(x => x.EmailSent, new { @class = "control-label" })
+                        <div class="controls form-control">
+                            @Html.DisplayFor(x => x.EmailSent, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        @Html.LabelFor(x => x.EmailSentTime, new { @class = "control-label" })
+                        <div class="controls form-control">
+                            @Html.DisplayFor(x => x.EmailSentTime, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        @Html.LabelFor(x => x.EmailErrors, new { @class = "control-label" })
+                        <div class="controls form-control">
+                            @Html.DisplayFor(x => x.EmailErrors, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,26 @@
+[
+  {
+    "EmailTemplateID": 1,
+    "EmailTemplateTypeID": 1,
+    "LanguageID": "EN",
+    "EmailTemplateSubject": "Welcome to {{App.AppName}}, {{AppUser.Firstname}}!",
+    "EmailTemplateBody": "<h2>Welcome!</h2><p>Dear <strong>{{AppUser.CompleteName}}</strong>,</p><p>Your account has been created successfully. You can now log in with your email address.</p><p>Best regards,<br/>The {{App.AppName}} Team</p>",
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "EmailTemplateID": 2,
+    "EmailTemplateTypeID": 2,
+    "LanguageID": "EN",
+    "EmailTemplateSubject": "Password reset request - {{App.AppName}}",
+    "EmailTemplateBody": "<h2>Password Reset</h2><p>Dear <strong>{{AppUser.CompleteName}}</strong>,</p><p>We received a request to reset your password. Click the link below to proceed.</p><p>If you did not request this, please ignore this email.</p><p>Best regards,<br/>The {{App.AppName}} Team</p>",
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  }
+]

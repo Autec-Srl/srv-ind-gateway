@@ -1,0 +1,51 @@
+@model myProjectStartCore.ViewModels.UserRolesViewModel
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary">@("#ROLES".Translate()) - @Model.myUser.CompleteName</h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>@("#USERID".Translate()):</strong> @Model.myUser.UserID<br />
+                    <strong>@("#COMPLETENAME".Translate()):</strong> @Model.myUser.CompleteName
+                </div>
+
+                @using (Html.BeginForm("UserRoles", "AppUser", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.UserID)
+
+                    <div class="row">
+                        @foreach (var role in Model.AppRole)
+                        {
+                            var isAssigned = Model.AssignedRoles.Any(ar => ar.RoleID == role.RoleID);
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="SelectedRoles" value="@role.RoleID" id="role_@role.RoleID" @(isAssigned ? "checked" : "")>
+                                    <label class="form-check-label" for="role_@role.RoleID">
+                                        @role.RoleDescr
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <a asp-action="Index" asp-controller="AppUser" class="btn btn-info">
+                                <i class="ri-arrow-left-line"></i> @("#BACK".Translate())
+                            </a>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="ri-save-line"></i> @("#SAVE".Translate())
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

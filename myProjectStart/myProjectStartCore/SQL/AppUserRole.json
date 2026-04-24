@@ -1,0 +1,92 @@
+[
+  {
+    "UserRoleAssignedID": 50,
+    "UserID": "dom1\\mauro.rilla",
+    "RoleID": "ADMIN",
+    "isEnabled": 1,
+    "Inserted": "2021-07-29T08:47:30.957",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-07-29T08:47:30.957",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "UserRoleAssignedID": 51,
+    "UserID": "dom1\\mauro.rilla",
+    "RoleID": "SUPERVISOR",
+    "isEnabled": 1,
+    "Inserted": "2021-07-29T08:47:30.957",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-07-29T08:47:30.957",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "UserRoleAssignedID": 52,
+    "UserID": "dom1\\mauro.rilla",
+    "RoleID": "USER",
+    "isEnabled": 1,
+    "Inserted": "2021-07-29T08:47:30.957",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-07-29T08:47:30.957",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "UserRoleAssignedID": 62,
+    "UserID": "dom1\\maurot",
+    "RoleID": "ADMIN",
+    "isEnabled": 1,
+    "Inserted": "2021-11-15T10:08:49.280",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-11-15T10:08:49.280",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "UserRoleAssignedID": 63,
+    "UserID": "dom1\\maurot",
+    "RoleID": "SUPERVISOR",
+    "isEnabled": 1,
+    "Inserted": "2021-11-15T10:08:49.280",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-11-15T10:08:49.280",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "UserRoleAssignedID": 64,
+    "UserID": "dom1\\maurot",
+    "RoleID": "USER",
+    "isEnabled": 1,
+    "Inserted": "2021-11-15T10:08:49.283",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2021-11-15T10:08:49.283",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "UserRoleAssignedID": 66,
+    "UserID": "dom1\\alessandra.oliviero",
+    "RoleID": "ADMIN",
+    "isEnabled": 1,
+    "Inserted": "2026-02-16T15:20:55.837",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:20:55.837",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "UserRoleAssignedID": 67,
+    "UserID": "dom1\\alessandra.oliviero",
+    "RoleID": "SUPERVISOR",
+    "isEnabled": 1,
+    "Inserted": "2026-02-16T15:20:55.837",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:20:55.837",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "UserRoleAssignedID": 68,
+    "UserID": "dom1\\alessandra.oliviero",
+    "RoleID": "USER",
+    "isEnabled": 1,
+    "Inserted": "2026-02-16T15:20:55.837",
+    "InsertedBy": "dom1\\mauro.rilla",
+    "Modified": "2026-02-16T15:20:55.837",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  }
+]

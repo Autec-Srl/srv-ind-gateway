@@ -1,0 +1,193 @@
+@model myProjectStartCore.ViewModels.AppTextEditViewModel
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-3">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-translate-2"></i> @("#TRANSLATEWITHOLLAMA".Translate())</h6>
+            </div>
+            <div class="card-body">
+                <div id="editTranslateProgress" class="mb-3" style="display: none;">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="spinner-border spinner-border-sm text-success" role="status" aria-hidden="true"></div>
+                        <span id="editTranslateStatus">@("#TRANSLATING".Translate())...</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div id="editProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="row align-items-end justify-content-end">
+                    <div class="col-md-4">
+                        <label class="form-label">@("#OLLAMAMODEL".Translate())</label>
+                        <select id="editOllamaModel" class="form-select">
+                            @foreach (var m in Model.ListOllamaModels)
+                            {
+                                if (m == Model.SelectedOllamaModel)
+                                {
+                                    <option value="@m" selected>@m</option>
+                                }
+                                else
+                                {
+                                    <option value="@m">@m</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" id="btnEditTranslateOllama" class="btn btn-success">
+                            <i class="ri-translate-2"></i> @("#TRANSLATE".Translate())
+                        </button>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-10">
+                        <label class="form-label d-flex align-items-center gap-2">
+                            @("#OLLAMAPROMPT".Translate())
+                            <span id="editOllamaPromptSaving" class="text-muted small" style="display:none;"><i class="ri-refresh-line"></i></span>
+                            <span id="editOllamaPromptSaved" class="text-success small" style="display:none;"><i class="ri-check-line"></i></span>
+                        </label>
+                        <textarea id="editOllamaPrompt" class="form-control" rows="2">@Model.OllamaPrompt</textarea>
+                        <div class="form-text text-muted">@("#OLLAMAPROMPT".Translate()): <code>{language}</code>, <code>{text}</code></div>
+                    </div>
+                </div>
+                <p class="small text-muted mt-2 mb-0">@("#TRANSLATEPREVIEWHINT".Translate())</p>
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary">@("#EDIT".Translate()) @("#TEXT".Translate()): @Model.TextID</h6>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("Edit", "AppText", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.TextID)
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label">@("#TEXTID".Translate())</label>
+                            <div class="form-control-plaintext">@Model.TextID</div>
+                        </div>
+                    </div>
+
+                    @for (int i = 0; i < Model.AppTextList.Count; i++)
+                    {
+                        <div class="card mb-3" data-lang-index="@i" data-language-id="@Model.AppTextList[i].LanguageID" data-language-descr="@Model.AppTextList[i].LanguageDescr">
+                            <div class="card-header">
+                                <h6 class="m-0">@Model.AppTextList[i].LanguageDescr (@Model.AppTextList[i].LanguageID)</h6>
+                            </div>
+                            <div class="card-body">
+                                @Html.HiddenFor(m => m.AppTextList[i].LanguageID)
+                                @Html.HiddenFor(m => m.AppTextList[i].TextID)
+                                @Html.HiddenFor(m => m.AppTextList[i].LanguageDescr)
+
+                                <div class="mb-3">
+                                    @Html.LabelFor(m => m.AppTextList[i].TextDescr, new { @class = "form-label" })
+                                    @Html.TextAreaFor(m => m.AppTextList[i].TextDescr, new { @class = "form-control", rows = "3", required = "required" })
+                                    @Html.ValidationMessageFor(m => m.AppTextList[i].TextDescr, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <a asp-action="Index" asp-controller="AppText" class="btn btn-info">
+                                <i class="ri-arrow-left-line"></i> @("#BACK".Translate())
+                            </a>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="ri-save-line"></i> @("#SAVE".Translate())
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<form id="formEditTranslateOllama" style="display:none">@Html.AntiForgeryToken()</form>
+
+@section Scripts {
+<script>
+    $(function () {
+        var urlSavePrompt = '@Url.Action("SaveOllamaPrompt", "AppText")';
+        var token = $('#formEditTranslateOllama input[name="__RequestVerificationToken"]').val();
+
+        $('#editOllamaPrompt').on('blur', function () {
+            var val = $(this).val();
+            $('#editOllamaPromptSaving').show();
+            $('#editOllamaPromptSaved').hide();
+            $.post(urlSavePrompt, { __RequestVerificationToken: token, prompt: val })
+                .then(function (res) {
+                    $('#editOllamaPromptSaving').hide();
+                    if (res.success) $('#editOllamaPromptSaved').show().delay(2000).fadeOut();
+                })
+                .fail(function () { $('#editOllamaPromptSaving').hide(); });
+        });
+
+        $('#btnEditTranslateOllama').on('click', function () {
+            var $btn = $(this);
+            var modelName = $('#editOllamaModel').val();
+            if (!modelName) {
+                showMessageModal('@("#OLLAMAMODEL".Translate())', '@("#REQUIRED".Translate())', { type: 'warning' });
+                return;
+            }
+            var textId = $('input[name="TextID"]').val();
+            if (!textId) return;
+            var token = $('#formEditTranslateOllama input[name="__RequestVerificationToken"]').val();
+            var urlPreview = '@Url.Action("TranslatePreview", "AppText")';
+            var $cards = $('.card.mb-3[data-lang-index]');
+            var total = $cards.length;
+            if (total === 0) {
+                showMessageModal('@("#TRANSLATE".Translate())', '@("#NOTHINGTOTRANSLATE".Translate())', { type: 'info' });
+                return;
+            }
+            $btn.prop('disabled', true);
+            $('#editTranslateProgress').show();
+            $('#editProgressBar').css('width', '0%').attr('aria-valuenow', 0);
+
+            var idx = 0;
+            function doNext() {
+                if (idx >= total) {
+                    $('#editTranslateStatus').text('@("#DONE".Translate())');
+                    $('#editProgressBar').css('width', '100%').attr('aria-valuenow', 100).removeClass('progress-bar-animated');
+                    $('#editTranslateProgress').hide();
+                    $btn.prop('disabled', false);
+                    showMessageModal('@("#DONE".Translate())', '@("#TRANSLATEPREVIEWDONE".Translate())', { type: 'success' });
+                    return;
+                }
+                var $card = $cards.eq(idx);
+                var languageId = $card.data('language-id');
+                var languageDescr = $card.data('language-descr');
+                var $textarea = $card.find('textarea');
+                var currentText = $textarea.val() || '';
+                $('#editTranslateStatus').text('@("#TRANSLATING".Translate()) ' + (idx + 1) + ' @("#OF".Translate()) ' + total + ': ' + languageDescr + ' (' + languageId + ')');
+                $('#editProgressBar').css('width', ((idx + 1) / total * 100) + '%').attr('aria-valuenow', Math.round((idx + 1) / total * 100));
+
+                $.post(urlPreview, {
+                    __RequestVerificationToken: token,
+                    modelName: modelName,
+                    textId: textId,
+                    languageId: languageId,
+                    currentText: currentText
+                }).then(function (res) {
+                    if (res.success && res.textDescr) {
+                        $textarea.val(res.textDescr);
+                    }
+                    idx++;
+                    doNext();
+                }).fail(function () {
+                    $('#editTranslateProgress').hide();
+                    $btn.prop('disabled', false);
+                    showMessageModal('@("#ERROR".Translate())', '@("#ERROR".Translate())', { type: 'error' });
+                });
+            }
+            doNext();
+        });
+    });
+</script>
+}

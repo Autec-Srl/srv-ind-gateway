@@ -1,0 +1,73 @@
+@model myProjectStartCore.Models.App
+
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between mb-3">
+            <div>
+                <button type="button" class="btn btn-warning" onclick="openModal('@Url.Action("PPEdit", "App", new { id = Model.AppID })')">
+                    <i class="ri-pencil-line"></i> @("#EDIT".Translate())
+                </button>
+            </div>
+            <div>
+                <button type="button" class="btn btn-success" onclick="openModal('@Url.Action("PPEditTemplate", "App", new { id = Model.AppID })')">
+                    <i class="ri-file-line"></i> @("#TEMPLATE-EMAIL".Translate())
+                </button>
+                <a href="/App/TestEmail" class="btn btn-dark">
+                    <i class="ri-mail-line"></i> @("#TEST-EMAIL".Translate())
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary">@("#APP".Translate())</h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-bordered">
+                    <tbody>
+                        <tr>
+                            <td class="autec-col-200">@Html.DisplayNameFor(model => model.AppName)</td>
+                            <td>@Model.AppName</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.AppDataPath)</td>
+                            <td>@Model.AppDataPath</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.AppEnvironment)</td>
+                            <td>@Model.AppEnvironment</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.UsernameJob)</td>
+                            <td>@Model.UsernameJob</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.EmailFrom)</td>
+                            <td>@Model.EmailFrom</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.EmailAlert)</td>
+                            <td>@Model.EmailAlert</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.SmtpServer)</td>
+                            <td>@Model.SmtpServer</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.SmtpPort)</td>
+                            <td>@Model.SmtpPort</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.SmtpUsername)</td>
+                            <td>@Model.SmtpUsername</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.SmtpPassword)</td>
+                            <td><b>***************</b></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

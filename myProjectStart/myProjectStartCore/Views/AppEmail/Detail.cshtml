@@ -1,0 +1,145 @@
+@model myProjectStartCore.Models.AppEmail
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="m-0 fw-bold text-primary">
+                    <i class="ri-mail-line"></i> @("#EMAILDETAIL".Translate()) #@Model.EmailID
+                </h6>
+                <div>
+                    @if (Model.EmailSent)
+                    {
+                        <span class="badge bg-success fs-6"><i class="ri-check-line"></i> @("#EMAILSENT".Translate())</span>
+                    }
+                    else if (!string.IsNullOrEmpty(Model.EmailErrors))
+                    {
+                        <span class="badge bg-danger fs-6"><i class="ri-error-warning-line"></i> @("#ERROR".Translate())</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark fs-6"><i class="ri-time-line"></i> @("#PENDING".Translate())</span>
+                    }
+                </div>
+            </div>
+            <div class="card-body">
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-muted small">@("#EMAILFROM".Translate())</label>
+                        <div class="form-control-plaintext border rounded px-3 py-2 bg-light">
+                            @Model.EmailFrom
+                            @if (!string.IsNullOrEmpty(Model.EmailFromName) && Model.EmailFromName != Model.EmailFrom)
+                            {
+                                <span class="text-muted ms-1">(@Model.EmailFromName)</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-muted small">@("#EMAILFROMTO".Translate())</label>
+                        <div class="form-control-plaintext border rounded px-3 py-2 bg-light">@Model.EmailFromTo</div>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.EmailFromCC) || !string.IsNullOrEmpty(Model.EmailFromCCN))
+                {
+                    <div class="row mb-3">
+                        @if (!string.IsNullOrEmpty(Model.EmailFromCC))
+                        {
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-muted small">@("#EMAILFROMCC".Translate())</label>
+                                <div class="form-control-plaintext border rounded px-3 py-2 bg-light">@Model.EmailFromCC</div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.EmailFromCCN))
+                        {
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-muted small">@("#EMAILFROMCCN".Translate())</label>
+                                <div class="form-control-plaintext border rounded px-3 py-2 bg-light">@Model.EmailFromCCN</div>
+                            </div>
+                        }
+                    </div>
+                }
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-muted small">@("#EMAILSUBJECT".Translate())</label>
+                    <div class="form-control-plaintext border rounded px-3 py-2 bg-light fw-semibold">@Model.EmailSubject</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-muted small">@("#EMAILBODY".Translate())</label>
+                    <div class="border rounded px-3 py-2 bg-white autec-email-body-preview">
+                        @Html.Raw(Model.EmailBody)
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.EmailErrors))
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-muted small">@("#EMAILERRORS".Translate())</label>
+                        <div class="alert alert-danger mb-0">
+                            <i class="ri-error-warning-line me-1"></i>@Model.EmailErrors
+                        </div>
+                    </div>
+                }
+
+                <hr />
+
+                <div class="row text-muted small">
+                    <div class="col-md-3">
+                        <i class="ri-calendar-line me-1"></i><strong>@("#INSERTED".Translate()):</strong>
+                        @Model.Inserted.ToStringDateTimeApp() (@Model.InsertedBy)
+                    </div>
+                    @if (Model.EmailSentTime.HasValue)
+                    {
+                        <div class="col-md-3">
+                            <i class="ri-send-plane-line me-1"></i><strong>@("#EMAILSENTTIME".Translate()):</strong>
+                            @Model.EmailSentTime.Value.ToStringDateTimeApp()
+                        </div>
+                    }
+                </div>
+
+                @if (Model.AppEmailAttachment.Any())
+                {
+                    <hr />
+                    <h6 class="fw-bold text-primary"><i class="ri-attachment-2"></i> @("#ATTACHMENTS".Translate())</h6>
+                    <ul class="list-group">
+                        @foreach (var att in Model.AppEmailAttachment)
+                        {
+                            <li class="list-group-item">
+                                <i class="ri-file-line me-1"></i>@att.AttachmentName
+                            </li>
+                        }
+                    </ul>
+                }
+
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+                <a asp-action="Index" asp-controller="AppEmail" class="btn btn-info">
+                    <i class="ri-arrow-left-line"></i> @("#BACK".Translate())
+                </a>
+                <form asp-action="Resend" asp-controller="AppEmail" method="post"
+                      class="d-inline" onsubmit="return confirmResend(this)">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.EmailID" />
+                    <button type="submit" class="btn btn-info text-white">
+                        <i class="ri-send-plane-line"></i> @("#RESEND".Translate())
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function confirmResend(form) {
+        showConfirmModal(
+            '@("#RESEND".Translate())',
+            '@("#CONFIRMRESEND".Translate())',
+            function () { form.submit(); }
+        );
+        return false;
+    }
+</script>
+}

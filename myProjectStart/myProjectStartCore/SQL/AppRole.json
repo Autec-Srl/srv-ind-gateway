@@ -1,0 +1,29 @@
+[
+  {
+    "RoleID": "ADMIN",
+    "RoleDescr": "Administrator",
+    "isEnabled": 1,
+    "Inserted": "2021-03-01T00:00:00.000",
+    "InsertedBy": ".",
+    "Modified": "2021-03-19T16:56:42.360",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  },
+  {
+    "RoleID": "SUPERVISOR",
+    "RoleDescr": "Supervisor",
+    "isEnabled": 1,
+    "Inserted": "2021-03-01T00:00:00.000",
+    "InsertedBy": ".",
+    "Modified": "2021-03-01T00:00:00.000",
+    "ModifiedBy": "."
+  },
+  {
+    "RoleID": "USER",
+    "RoleDescr": "User",
+    "isEnabled": 1,
+    "Inserted": "2021-03-01T00:00:00.000",
+    "InsertedBy": ".",
+    "Modified": "2021-03-14T20:42:14.997",
+    "ModifiedBy": "dom1\\mauro.rilla"
+  }
+]

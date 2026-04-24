@@ -1,0 +1,10 @@
+﻿
+
+<div class="card shadow">
+    <div class="card-header">
+        <h6 class="m-0 font-weight-bold text-primary">@("#ERROR".Translate())</h6>
+    </div>
+    <div class="card-body"  >
+        @Html.Raw(mySession.Current.Errors.Replace("\n","<br>"))
+    </div>
+</div>  

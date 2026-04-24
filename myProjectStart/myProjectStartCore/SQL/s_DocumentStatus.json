@@ -1,0 +1,52 @@
+[
+  {
+    "ID": 1,
+    "Descr": "Active",
+    "RowOrder": 10,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "ID": 2,
+    "Descr": "Accepted",
+    "RowOrder": 20,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "ID": 3,
+    "Descr": "Rejected",
+    "RowOrder": 30,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "ID": 4,
+    "Descr": "Obsolete",
+    "RowOrder": 40,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "ID": 5,
+    "Descr": "Disabled",
+    "RowOrder": 50,
+    "isEnabled": 1,
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  }
+]

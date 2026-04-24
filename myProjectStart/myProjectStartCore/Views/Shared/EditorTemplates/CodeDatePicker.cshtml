@@ -1,0 +1,9 @@
+@model DateTime?
+@{
+    var htmlField = ViewData.TemplateInfo.HtmlFieldPrefix;
+    var val = Model.HasValue ? Model.Value.ToStringApp() : "";
+}
+<div class="input-group">
+    <span class="input-group-text"><i class="ri-calendar-line"></i></span>
+    <input type="date" class="form-control" id="@htmlField" name="@htmlField" value="@(Model.HasValue ? Model.Value.ToString("yyyy-MM-dd") : "")" />
+</div>

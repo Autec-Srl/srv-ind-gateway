@@ -1,0 +1,36 @@
+@model myProjectStartCore.ViewModels.AppEditViewModel
+
+@using (Html.BeginForm("PPEditTemplate", "App", FormMethod.Post, new { id = "appTemplateForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.App.AppID)
+    @if (Model?.Reload == true)
+    {
+        <input type="hidden" id="appTemplateReloadFlag" value="true" data-reload="true" />
+    }
+
+    <div class="modal-header">
+        <h5 class="modal-title fw-bold text-primary">@("#TEMPLATE-EMAIL".Translate())</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="row mb-3">
+            <div class="col-md-12">
+                @Html.LabelFor(m => m.App.EmailTemplate, new { @class = "form-label" })
+                <div id="emailTemplateEditor" class="autec-quill-editor autec-quill-editor-template">@Html.Raw(Model?.App?.EmailTemplate ?? "")</div>
+                @Html.HiddenFor(m => m.App.EmailTemplate)
+                @Html.ValidationMessageFor(m => m.App.EmailTemplate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="ri-close-line"></i> @("#CANCEL".Translate())
+        </button>
+        <button type="submit" class="btn btn-success">
+            <i class="ri-save-line"></i> @("#SAVE".Translate())
+        </button>
+    </div>
+}

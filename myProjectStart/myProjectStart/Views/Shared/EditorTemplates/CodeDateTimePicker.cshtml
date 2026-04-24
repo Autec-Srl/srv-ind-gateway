@@ -1,0 +1,24 @@
+@model DateTime?
+
+
+@{
+    // make use of MVC4 nullable class attribute values
+    var MyValue = Model.ToTimeStringCode();
+
+    if (MyValue.Trim().Equals(""))
+    {
+        MyValue = "";
+    }
+
+    // get the name of the ID - this is to support multiple fields
+    var htmlField = ViewData.TemplateInfo.HtmlFieldPrefix;
+}
+
+
+<div class="input-group">
+    <span class="input-group-addon">
+        <i class="ri-calendar-line bigger-110"></i>
+    </span>
+    <input class="form-control datetimepicker" autocomplete="off" name="@htmlField" type="text" value="@MyValue" />
+
+</div>

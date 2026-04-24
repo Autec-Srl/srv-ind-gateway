@@ -1,0 +1,13 @@
+@model bool
+
+ 
+<div class="controls">
+    <div class="toggle btn btn-primary @(Model ? "":"off") autec-toggle-display" data-toggle="toggle" role="button">
+        <input checked="Checked" data-onstyle="primary" data-toggle="toggle" type="checkbox" value="@(Model)">
+        <div class="toggle-group">
+            <label class="btn btn-success toggle-on">On</label>
+            <label class="btn btn-light toggle-off">Off</label>
+            <span class="toggle-handle btn btn-light"></span>
+        </div>
+    </div>
+</div>

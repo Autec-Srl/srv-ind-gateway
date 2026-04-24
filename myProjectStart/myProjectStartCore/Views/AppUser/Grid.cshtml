@@ -1,0 +1,189 @@
+@model myProjectStartCore.ViewModels.AppUserGridViewModel
+
+<div class="row">
+    <div class="col-12">
+
+        <div class="card shadow mb-3">
+            <div class="card-header">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-search-line"></i> @("#SEARCH".Translate())</h6>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("GridSearch", "AppUser", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="row align-items-end g-3">
+                        <div class="col-md-5">
+                            <label class="form-label">@("#USERS".Translate())</label>
+                            <div class="mb-1">
+                                <input type="text" id="userSearchInput" class="form-control form-control-sm"
+                                       placeholder="@("#SEARCH".Translate())..." autocomplete="off" />
+                            </div>
+                            <div class="filter-checkbox-scroll border rounded p-2">
+                                @foreach (var user in Model.AllUserList)
+                                {
+                                    bool userSel = Model.SelectedUserIdList.Contains(user.UserID);
+                                    <div class="form-check user-check-item">
+                                        <input class="form-check-input" type="checkbox" name="SelectedUserIdList"
+                                               value="@user.UserID" id="guser_@user.UserID"
+                                               @(userSel ? "checked" : "") />
+                                        <label class="form-check-label" for="guser_@user.UserID">
+                                            @user.CompleteName <span class="text-muted small">(@user.UserID)</span>
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label">@("#ROLES".Translate())</label>
+                            <div class="d-flex flex-wrap gap-3 border rounded p-2">
+                                @foreach (var role in Model.AllRoleList)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="SelectedRoleIdList"
+                                               value="@role.RoleID" id="grole_@role.RoleID"
+                                               @(Model.SelectedRoleIdList.Contains(role.RoleID) ? "checked" : "") />
+                                        <label class="form-check-label" for="grole_@role.RoleID">@role.RoleDescr</label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="d-flex flex-column gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="ri-search-line"></i> @("#SEARCH".Translate())
+                                </button>
+                                <button type="submit" formaction="@Url.Action("GridClearSearch", "AppUser")" class="btn btn-secondary">
+                                    <i class="ri-close-line"></i> @("#CLEAR".Translate())
+                                </button>
+                                <a asp-action="Index" asp-controller="AppUser" class="btn btn-info">
+                                    <i class="ri-arrow-left-line"></i> @("#BACK".Translate())
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="m-0 fw-bold text-primary">
+                    <i class="ri-grid-line"></i> @("#APPUSER-GRID".Translate()) &nbsp;
+                    <span class="badge bg-secondary">@Model.FilteredUsers.Count @("#USERS".Translate())</span>
+                </h6>
+                <span id="gridSaveStatus" class="text-muted small" style="display:none">
+                    <i class="ri-loader-4-line"></i>
+                </span>
+            </div>
+            <div class="card-body p-0">
+                @if (Model.AllRoleList.Count == 0)
+                {
+                    <div class="p-3 text-muted">@("#NO-ROLES".Translate())</div>
+                }
+                else if (Model.FilteredUsers.Count == 0)
+                {
+                    <div class="p-3 text-muted">@("#NO-RESULTS".Translate())</div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover mb-0 user-role-grid">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th class="user-role-grid-user-col">@("#COMPLETENAME".Translate())</th>
+                                    <th class="user-role-grid-user-col text-muted small">@("#USERID".Translate())</th>
+                                    <th class="user-role-grid-user-col text-muted small">@("#COMPANYID".Translate())</th>
+                                    @foreach (var role in Model.AllRoleList)
+                                    {
+                                        <th class="text-center user-role-grid-role-col" title="@role.RoleDescr">
+                                            <div class="role-header-badge">@role.RoleDescr</div>
+                                        </th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var user in Model.FilteredUsers)
+                                {
+                                    var userRoles = Model.UserRoleMap.ContainsKey(user.UserID)
+                                        ? Model.UserRoleMap[user.UserID]
+                                        : new HashSet<string>();
+                                    <tr>
+                                        <td class="fw-semibold">@user.CompleteName</td>
+                                        <td class="text-muted small">@user.UserID</td>
+                                        <td class="text-muted small">@user.CompanyID</td>
+                                        @foreach (var role in Model.AllRoleList)
+                                        {
+                                            var hasRole = userRoles.Contains(role.RoleID);
+                                            <td class="text-center user-role-grid-cell">
+                                                <div class="form-check form-switch d-flex justify-content-center mb-0">
+                                                    <input class="form-check-input role-toggle"
+                                                           type="checkbox"
+                                                           data-userid="@user.UserID"
+                                                           data-roleid="@role.RoleID"
+                                                           @(hasRole ? "checked" : "")
+                                                           title="@user.CompleteName - @role.RoleDescr" />
+                                                </div>
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    $('#userSearchInput').on('input', function () {
+        var q = $(this).val().toLowerCase().trim();
+        $('.user-check-item').each(function () {
+            var text = $(this).find('label').text().toLowerCase();
+            $(this).toggle(q === '' || text.indexOf(q) > -1);
+        });
+    });
+
+    var toggleUrl = '@Url.Action("GridToggleRole", "AppUser")';
+    var csrfToken = $('input[name="__RequestVerificationToken"]').first().val();
+
+    $(document).on('change', '.role-toggle', function () {
+        var $cb = $(this);
+        var userId = $cb.data('userid');
+        var roleId = $cb.data('roleid');
+        var enabled = $cb.prop('checked');
+
+        $cb.prop('disabled', true);
+        $('#gridSaveStatus').show();
+
+        $.ajax({
+            url: toggleUrl,
+            type: 'POST',
+            contentType: 'application/json',
+            headers: { 'RequestVerificationToken': csrfToken },
+            data: JSON.stringify({ userID: userId, roleID: roleId, enabled: enabled }),
+            success: function (res) {
+                if (!res.success) {
+                    $cb.prop('checked', !enabled);
+                    showMessageModal('@("#ERROR".Translate())', res.message || '', { type: 'error' });
+                } else {
+                    var $cell = $cb.closest('td');
+                    $cell.addClass('grid-cell-flash');
+                    setTimeout(function () { $cell.removeClass('grid-cell-flash'); }, 600);
+                }
+            },
+            error: function () {
+                $cb.prop('checked', !enabled);
+                showMessageModal('@("#ERROR".Translate())', '', { type: 'error' });
+            },
+            complete: function () {
+                $cb.prop('disabled', false);
+                $('#gridSaveStatus').hide();
+            }
+        });
+    });
+</script>
+}

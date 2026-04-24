@@ -1,0 +1,1341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="LocalDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="App">
+          <Key>
+            <PropertyRef Name="AppID" />
+          </Key>
+          <Property Name="AppID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AppName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="AppDataPath" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="AppEnvironment" Type="nvarchar" MaxLength="5" Nullable="false" />
+          <Property Name="UsernameJob" Type="nvarchar" MaxLength="50" />
+          <Property Name="EmailFrom" Type="nvarchar" MaxLength="200" />
+          <Property Name="EmailAlert" Type="nvarchar" MaxLength="200" />
+          <Property Name="SmtpServer" Type="nvarchar" MaxLength="50" />
+          <Property Name="SmtpPort" Type="int" />
+          <Property Name="SmtpUsername" Type="nvarchar" MaxLength="50" />
+          <Property Name="SmtpPassword" Type="nvarchar" MaxLength="50" />
+          <Property Name="EmailTemplate" Type="nvarchar(max)" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppDashboard">
+          <Key>
+            <PropertyRef Name="DashboardID" />
+          </Key>
+          <Property Name="DashboardID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DashboardName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DashboardType" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DashboardXml" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="GlobalDashboard" Type="bit" Nullable="false" />
+          <Property Name="OwnerDashboard" Type="nvarchar" MaxLength="50" />
+          <Property Name="rowOrder" Type="int" Nullable="false" />
+          <Property Name="isEnabled" Type="bit" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppDashboardLog">
+          <Key>
+            <PropertyRef Name="SaveLogID" />
+          </Key>
+          <Property Name="SaveLogID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DashboardID" Type="int" Nullable="false" />
+          <Property Name="DashboardXml" Type="nvarchar(max)" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppDashboardUser">
+          <Key>
+            <PropertyRef Name="UserDashboardID" />
+          </Key>
+          <Property Name="UserDashboardID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DashboardID" Type="int" Nullable="false" />
+          <Property Name="UserID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DashboardWrite" Type="bit" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppEmail">
+          <Key>
+            <PropertyRef Name="EmailID" />
+          </Key>
+          <Property Name="EmailID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmailFrom" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="EmailFromName" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="EmailFromTo" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="EmailFromCC" Type="nvarchar(max)" />
+          <Property Name="EmailFromCCN" Type="nvarchar(max)" />
+          <Property Name="EmailSubject" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="EmailBody" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="EmailSent" Type="bit" Nullable="false" />
+          <Property Name="EmailSentTime" Type="datetime" />
+          <Property Name="EmailErrors" Type="nvarchar(max)" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppEmailAttachment">
+          <Key>
+            <PropertyRef Name="AttachmentID" />
+          </Key>
+          <Property Name="AttachmentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmailID" Type="int" Nullable="false" />
+          <Property Name="AttachmentName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="AttachmentPath" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppLanguage">
+          <Key>
+            <PropertyRef Name="LanguageID" />
+          </Key>
+          <Property Name="LanguageID" Type="nchar" MaxLength="2" Nullable="false" />
+          <Property Name="LanguageDescr" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppMenu">
+          <Key>
+            <PropertyRef Name="MenuID" />
+          </Key>
+          <Property Name="MenuID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MenuDescr" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MenuPage" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="MenuClass" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MenuOrder" Type="int" Nullable="false" />
+          <Property Name="isLink" Type="bit" Nullable="false" />
+          <Property Name="RoleID" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppMenuDetail">
+          <Key>
+            <PropertyRef Name="SubMenuID" />
+          </Key>
+          <Property Name="SubMenuID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MenuID" Type="int" Nullable="false" />
+          <Property Name="SubMenuDescr" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SubMenuPage" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="SubMenuClass" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SubMenuOrder" Type="int" Nullable="false" />
+          <Property Name="ShowMenuLine" Type="bit" Nullable="false" />
+          <Property Name="RoleID" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="isLink" Type="bit" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppRole">
+          <Key>
+            <PropertyRef Name="RoleID" />
+          </Key>
+          <Property Name="RoleID" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="RoleDescr" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="isEnabled" Type="bit" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppSettings">
+          <Key>
+            <PropertyRef Name="SettingsID" />
+          </Key>
+          <Property Name="SettingsID" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="SettingsDescr" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="SettingsValue" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppSettingsUser">
+          <Key>
+            <PropertyRef Name="UserSettingID" />
+          </Key>
+          <Property Name="UserSettingID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UserSettingDescription" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="isEnabled" Type="bit" Nullable="false" />
+          <Property Name="rowOrder" Type="int" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppTable">
+          <Key>
+            <PropertyRef Name="TableID" />
+          </Key>
+          <Property Name="TableID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TableDescr" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="TableCode" Type="nvarchar" MaxLength="20" />
+          <Property Name="isEnabled" Type="bit" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppTableRow">
+          <Key>
+            <PropertyRef Name="TableRowID" />
+          </Key>
+          <Property Name="TableRowID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TableID" Type="int" Nullable="false" />
+          <Property Name="TableRowValue" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TableRowDescr" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="isEnabled" Type="bit" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppText">
+          <Key>
+            <PropertyRef Name="TextID" />
+            <PropertyRef Name="LanguageID" />
+          </Key>
+          <Property Name="TextID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LanguageID" Type="nchar" MaxLength="2" Nullable="false" />
+          <Property Name="TextDescr" Type="nvarchar" MaxLength="4000" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppUser">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Firstname" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Surname" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CompleteName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="300" />
+          <Property Name="CompanyID" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="Language" Type="nvarchar" MaxLength="5" Nullable="false" />
+          <Property Name="DateFormat" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="TimeAMPM" Type="bit" Nullable="false" />
+          <Property Name="NumberDecimalSeparator" Type="nvarchar" MaxLength="5" Nullable="false" />
+          <Property Name="NumberGroupSeparator" Type="nvarchar" MaxLength="5" Nullable="false" />
+          <Property Name="PasswordExternal" Type="nvarchar" MaxLength="100" />
+          <Property Name="LastAccess" Type="datetime" />
+          <Property Name="isEnabled" Type="bit" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppUserRole">
+          <Key>
+            <PropertyRef Name="UserRoleAssignedID" />
+          </Key>
+          <Property Name="UserRoleAssignedID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="RoleID" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="isEnabled" Type="bit" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppUserSettings">
+          <Key>
+            <PropertyRef Name="SettingsUserID" />
+          </Key>
+          <Property Name="SettingsUserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UserSettingID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UserSettingValue" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="Inserted" Type="datetime" Nullable="false" />
+          <Property Name="InsertedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Modified" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_AppDashboardLog_AppDashboard">
+          <End Role="AppDashboard" Type="Self.AppDashboard" Multiplicity="1" />
+          <End Role="AppDashboardLog" Type="Self.AppDashboardLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppDashboard">
+              <PropertyRef Name="DashboardID" />
+            </Principal>
+            <Dependent Role="AppDashboardLog">
+              <PropertyRef Name="DashboardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppDashboardUser_AppDashboard">
+          <End Role="AppDashboard" Type="Self.AppDashboard" Multiplicity="1" />
+          <End Role="AppDashboardUser" Type="Self.AppDashboardUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppDashboard">
+              <PropertyRef Name="DashboardID" />
+            </Principal>
+            <Dependent Role="AppDashboardUser">
+              <PropertyRef Name="DashboardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppDashboardUser_AppUser">
+          <End Role="AppUser" Type="Self.AppUser" Multiplicity="1" />
+          <End Role="AppDashboardUser" Type="Self.AppDashboardUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="AppDashboardUser">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppEmailAttachment_AppEmail">
+          <End Role="AppEmail" Type="Self.AppEmail" Multiplicity="1" />
+          <End Role="AppEmailAttachment" Type="Self.AppEmailAttachment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppEmail">
+              <PropertyRef Name="EmailID" />
+            </Principal>
+            <Dependent Role="AppEmailAttachment">
+              <PropertyRef Name="EmailID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppMenu_AppRole">
+          <End Role="AppRole" Type="Self.AppRole" Multiplicity="1" />
+          <End Role="AppMenu" Type="Self.AppMenu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppRole">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="AppMenu">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppMenuDetail_AppRole">
+          <End Role="AppRole" Type="Self.AppRole" Multiplicity="1" />
+          <End Role="AppMenuDetail" Type="Self.AppMenuDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppRole">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="AppMenuDetail">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppTableRow_AppTable">
+          <End Role="AppTable" Type="Self.AppTable" Multiplicity="1" />
+          <End Role="AppTableRow" Type="Self.AppTableRow" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppTable">
+              <PropertyRef Name="TableID" />
+            </Principal>
+            <Dependent Role="AppTableRow">
+              <PropertyRef Name="TableID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppUserRole_AppRole">
+          <End Role="AppRole" Type="Self.AppRole" Multiplicity="1" />
+          <End Role="AppUserRole" Type="Self.AppUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppRole">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="AppUserRole">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppUserRole_AppUser">
+          <End Role="AppUser" Type="Self.AppUser" Multiplicity="1" />
+          <End Role="AppUserRole" Type="Self.AppUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="AppUserRole">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppUserSettings_AppUser">
+          <End Role="AppUser" Type="Self.AppUser" Multiplicity="1" />
+          <End Role="AppUserSettings" Type="Self.AppUserSettings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="AppUserSettings">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SYSMENU_DETAIL_SYSMENU">
+          <End Role="AppMenu" Type="Self.AppMenu" Multiplicity="1" />
+          <End Role="AppMenuDetail" Type="Self.AppMenuDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppMenu">
+              <PropertyRef Name="MenuID" />
+            </Principal>
+            <Dependent Role="AppMenuDetail">
+              <PropertyRef Name="MenuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SYSUSERSETTINGS_VALUE_SYSUSERSETTINGS">
+          <End Role="AppSettingsUser" Type="Self.AppSettingsUser" Multiplicity="1" />
+          <End Role="AppUserSettings" Type="Self.AppUserSettings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppSettingsUser">
+              <PropertyRef Name="UserSettingID" />
+            </Principal>
+            <Dependent Role="AppUserSettings">
+              <PropertyRef Name="UserSettingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Messages_T_Messages_Language">
+          <End Role="AppLanguage" Type="Self.AppLanguage" Multiplicity="1" />
+          <End Role="AppText" Type="Self.AppText" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppLanguage">
+              <PropertyRef Name="LanguageID" />
+            </Principal>
+            <Dependent Role="AppText">
+              <PropertyRef Name="LanguageID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="LocalDBModelStoreContainer">
+          <EntitySet Name="App" EntityType="Self.App" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppDashboard" EntityType="Self.AppDashboard" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppDashboardLog" EntityType="Self.AppDashboardLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppDashboardUser" EntityType="Self.AppDashboardUser" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppEmail" EntityType="Self.AppEmail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppEmailAttachment" EntityType="Self.AppEmailAttachment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppLanguage" EntityType="Self.AppLanguage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppMenu" EntityType="Self.AppMenu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppMenuDetail" EntityType="Self.AppMenuDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppRole" EntityType="Self.AppRole" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppSettings" EntityType="Self.AppSettings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppSettingsUser" EntityType="Self.AppSettingsUser" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppTable" EntityType="Self.AppTable" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppTableRow" EntityType="Self.AppTableRow" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppText" EntityType="Self.AppText" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppUser" EntityType="Self.AppUser" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppUserRole" EntityType="Self.AppUserRole" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppUserSettings" EntityType="Self.AppUserSettings" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_AppDashboardLog_AppDashboard" Association="Self.FK_AppDashboardLog_AppDashboard">
+            <End Role="AppDashboard" EntitySet="AppDashboard" />
+            <End Role="AppDashboardLog" EntitySet="AppDashboardLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppDashboardUser_AppDashboard" Association="Self.FK_AppDashboardUser_AppDashboard">
+            <End Role="AppDashboard" EntitySet="AppDashboard" />
+            <End Role="AppDashboardUser" EntitySet="AppDashboardUser" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppDashboardUser_AppUser" Association="Self.FK_AppDashboardUser_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="AppDashboardUser" EntitySet="AppDashboardUser" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppEmailAttachment_AppEmail" Association="Self.FK_AppEmailAttachment_AppEmail">
+            <End Role="AppEmail" EntitySet="AppEmail" />
+            <End Role="AppEmailAttachment" EntitySet="AppEmailAttachment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppMenu_AppRole" Association="Self.FK_AppMenu_AppRole">
+            <End Role="AppRole" EntitySet="AppRole" />
+            <End Role="AppMenu" EntitySet="AppMenu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppMenuDetail_AppRole" Association="Self.FK_AppMenuDetail_AppRole">
+            <End Role="AppRole" EntitySet="AppRole" />
+            <End Role="AppMenuDetail" EntitySet="AppMenuDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppTableRow_AppTable" Association="Self.FK_AppTableRow_AppTable">
+            <End Role="AppTable" EntitySet="AppTable" />
+            <End Role="AppTableRow" EntitySet="AppTableRow" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppUserRole_AppRole" Association="Self.FK_AppUserRole_AppRole">
+            <End Role="AppRole" EntitySet="AppRole" />
+            <End Role="AppUserRole" EntitySet="AppUserRole" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppUserRole_AppUser" Association="Self.FK_AppUserRole_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="AppUserRole" EntitySet="AppUserRole" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppUserSettings_AppUser" Association="Self.FK_AppUserSettings_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="AppUserSettings" EntitySet="AppUserSettings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SYSMENU_DETAIL_SYSMENU" Association="Self.FK_SYSMENU_DETAIL_SYSMENU">
+            <End Role="AppMenu" EntitySet="AppMenu" />
+            <End Role="AppMenuDetail" EntitySet="AppMenuDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SYSUSERSETTINGS_VALUE_SYSUSERSETTINGS" Association="Self.FK_SYSUSERSETTINGS_VALUE_SYSUSERSETTINGS">
+            <End Role="AppSettingsUser" EntitySet="AppSettingsUser" />
+            <End Role="AppUserSettings" EntitySet="AppUserSettings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Messages_T_Messages_Language" Association="Self.FK_T_Messages_T_Messages_Language">
+            <End Role="AppLanguage" EntitySet="AppLanguage" />
+            <End Role="AppText" EntitySet="AppText" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="LocalDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="dbContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="App" EntityType="LocalDBModel.App" />
+          <EntitySet Name="AppEmail" EntityType="LocalDBModel.AppEmail" />
+          <EntitySet Name="AppEmailAttachment" EntityType="LocalDBModel.AppEmailAttachment" />
+          <EntitySet Name="AppLanguage" EntityType="LocalDBModel.AppLanguage" />
+          <EntitySet Name="AppRole" EntityType="LocalDBModel.AppRole" />
+          <EntitySet Name="AppSettings" EntityType="LocalDBModel.AppSettings" />
+          <EntitySet Name="AppSettingsUser" EntityType="LocalDBModel.AppSettingsUser" />
+          <EntitySet Name="AppTable" EntityType="LocalDBModel.AppTable" />
+          <EntitySet Name="AppTableRow" EntityType="LocalDBModel.AppTableRow" />
+          <EntitySet Name="AppText" EntityType="LocalDBModel.AppText" />
+          <EntitySet Name="AppUser" EntityType="LocalDBModel.AppUser" />
+          <EntitySet Name="AppUserRole" EntityType="LocalDBModel.AppUserRole" />
+          <EntitySet Name="AppUserSettings" EntityType="LocalDBModel.AppUserSettings" />
+          <AssociationSet Name="FK_AppEmailAttachment_AppEmail" Association="LocalDBModel.FK_AppEmailAttachment_AppEmail">
+            <End Role="AppEmail" EntitySet="AppEmail" />
+            <End Role="AppEmailAttachment" EntitySet="AppEmailAttachment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_T_Messages_T_Messages_Language" Association="LocalDBModel.FK_T_Messages_T_Messages_Language">
+            <End Role="AppLanguage" EntitySet="AppLanguage" />
+            <End Role="AppText" EntitySet="AppText" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppUserRole_AppRole" Association="LocalDBModel.FK_AppUserRole_AppRole">
+            <End Role="AppRole" EntitySet="AppRole" />
+            <End Role="AppUserRole" EntitySet="AppUserRole" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SYSUSERSETTINGS_VALUE_SYSUSERSETTINGS" Association="LocalDBModel.FK_SYSUSERSETTINGS_VALUE_SYSUSERSETTINGS">
+            <End Role="AppSettingsUser" EntitySet="AppSettingsUser" />
+            <End Role="AppUserSettings" EntitySet="AppUserSettings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppTableRow_AppTable" Association="LocalDBModel.FK_AppTableRow_AppTable">
+            <End Role="AppTable" EntitySet="AppTable" />
+            <End Role="AppTableRow" EntitySet="AppTableRow" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppUserRole_AppUser" Association="LocalDBModel.FK_AppUserRole_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="AppUserRole" EntitySet="AppUserRole" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppUserSettings_AppUser" Association="LocalDBModel.FK_AppUserSettings_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="AppUserSettings" EntitySet="AppUserSettings" />
+          </AssociationSet>
+          <EntitySet Name="AppDashboardLog" EntityType="LocalDBModel.AppDashboardLog" />
+          <EntitySet Name="AppDashboard" EntityType="LocalDBModel.AppDashboard" />
+          <EntitySet Name="AppDashboardUser" EntityType="LocalDBModel.AppDashboardUser" />
+          <AssociationSet Name="FK_AppDashboardLog_AppDashboard" Association="LocalDBModel.FK_AppDashboardLog_AppDashboard">
+            <End Role="AppDashboard" EntitySet="AppDashboard" />
+            <End Role="AppDashboardLog" EntitySet="AppDashboardLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppDashboardUser_AppDashboard" Association="LocalDBModel.FK_AppDashboardUser_AppDashboard">
+            <End Role="AppDashboard" EntitySet="AppDashboard" />
+            <End Role="AppDashboardUser" EntitySet="AppDashboardUser" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppDashboardUser_AppUser" Association="LocalDBModel.FK_AppDashboardUser_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="AppDashboardUser" EntitySet="AppDashboardUser" />
+          </AssociationSet>
+          <EntitySet Name="AppMenu" EntityType="LocalDBModel.AppMenu" />
+          <AssociationSet Name="FK_AppMenu_AppRole" Association="LocalDBModel.FK_AppMenu_AppRole">
+            <End Role="AppRole" EntitySet="AppRole" />
+            <End Role="AppMenu" EntitySet="AppMenu" />
+          </AssociationSet>
+          <EntitySet Name="AppMenuDetail" EntityType="LocalDBModel.AppMenuDetail" />
+          <AssociationSet Name="FK_SYSMENU_DETAIL_SYSMENU" Association="LocalDBModel.FK_SYSMENU_DETAIL_SYSMENU">
+            <End Role="AppMenu" EntitySet="AppMenu" />
+            <End Role="AppMenuDetail" EntitySet="AppMenuDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppMenuDetail_AppRole" Association="LocalDBModel.FK_AppMenuDetail_AppRole">
+            <End Role="AppRole" EntitySet="AppRole" />
+            <End Role="AppMenuDetail" EntitySet="AppMenuDetail" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="App">
+          <Key>
+            <PropertyRef Name="AppID" />
+          </Key>
+          <Property Name="AppID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AppName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AppDataPath" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="AppEnvironment" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="UsernameJob" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EmailFrom" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="EmailAlert" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="SmtpServer" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SmtpPort" Type="Int32" />
+          <Property Name="SmtpUsername" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SmtpPassword" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EmailTemplate" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="AppEmail">
+          <Key>
+            <PropertyRef Name="EmailID" />
+          </Key>
+          <Property Name="EmailID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmailFrom" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="EmailFromName" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="EmailFromTo" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="EmailFromCC" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="EmailFromCCN" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="EmailSubject" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="EmailBody" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="EmailSent" Type="Boolean" Nullable="false" />
+          <Property Name="EmailSentTime" Type="DateTime" Precision="3" />
+          <Property Name="EmailErrors" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppEmailAttachment" Relationship="LocalDBModel.FK_AppEmailAttachment_AppEmail" FromRole="AppEmail" ToRole="AppEmailAttachment" />
+        </EntityType>
+        <EntityType Name="AppEmailAttachment">
+          <Key>
+            <PropertyRef Name="AttachmentID" />
+          </Key>
+          <Property Name="AttachmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmailID" Type="Int32" Nullable="false" />
+          <Property Name="AttachmentName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AttachmentPath" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppEmail" Relationship="LocalDBModel.FK_AppEmailAttachment_AppEmail" FromRole="AppEmailAttachment" ToRole="AppEmail" />
+        </EntityType>
+        <EntityType Name="AppLanguage">
+          <Key>
+            <PropertyRef Name="LanguageID" />
+          </Key>
+          <Property Name="LanguageID" Type="String" Nullable="false" MaxLength="2" FixedLength="true" Unicode="true" />
+          <Property Name="LanguageDescr" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppText" Relationship="LocalDBModel.FK_T_Messages_T_Messages_Language" FromRole="AppLanguage" ToRole="AppText" />
+        </EntityType>
+        <EntityType Name="AppRole">
+          <Key>
+            <PropertyRef Name="RoleID" />
+          </Key>
+          <Property Name="RoleID" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="RoleDescr" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="isEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppUserRole" Relationship="LocalDBModel.FK_AppUserRole_AppRole" FromRole="AppRole" ToRole="AppUserRole" />
+          <NavigationProperty Name="AppMenu" Relationship="LocalDBModel.FK_AppMenu_AppRole" FromRole="AppRole" ToRole="AppMenu" />
+          <NavigationProperty Name="AppMenuDetail" Relationship="LocalDBModel.FK_AppMenuDetail_AppRole" FromRole="AppRole" ToRole="AppMenuDetail" />
+        </EntityType>
+        <EntityType Name="AppSettings">
+          <Key>
+            <PropertyRef Name="SettingsID" />
+          </Key>
+          <Property Name="SettingsID" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="SettingsDescr" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SettingsValue" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="AppSettingsUser">
+          <Key>
+            <PropertyRef Name="UserSettingID" />
+          </Key>
+          <Property Name="UserSettingID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserSettingDescription" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="isEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="rowOrder" Type="Int32" Nullable="false" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppUserSettings" Relationship="LocalDBModel.FK_SYSUSERSETTINGS_VALUE_SYSUSERSETTINGS" FromRole="AppSettingsUser" ToRole="AppUserSettings" />
+        </EntityType>
+        <EntityType Name="AppTable">
+          <Key>
+            <PropertyRef Name="TableID" />
+          </Key>
+          <Property Name="TableID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TableDescr" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="TableCode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="isEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppTableRow" Relationship="LocalDBModel.FK_AppTableRow_AppTable" FromRole="AppTable" ToRole="AppTableRow" />
+        </EntityType>
+        <EntityType Name="AppTableRow">
+          <Key>
+            <PropertyRef Name="TableRowID" />
+          </Key>
+          <Property Name="TableRowID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TableID" Type="Int32" Nullable="false" />
+          <Property Name="TableRowValue" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TableRowDescr" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="isEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppTable" Relationship="LocalDBModel.FK_AppTableRow_AppTable" FromRole="AppTableRow" ToRole="AppTable" />
+        </EntityType>
+        <EntityType Name="AppText">
+          <Key>
+            <PropertyRef Name="TextID" />
+            <PropertyRef Name="LanguageID" />
+          </Key>
+          <Property Name="TextID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LanguageID" Type="String" Nullable="false" MaxLength="2" FixedLength="true" Unicode="true" />
+          <Property Name="TextDescr" Type="String" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppLanguage" Relationship="LocalDBModel.FK_T_Messages_T_Messages_Language" FromRole="AppText" ToRole="AppLanguage" />
+        </EntityType>
+        <EntityType Name="AppUser">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Firstname" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Surname" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CompleteName" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="CompanyID" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Language" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="DateFormat" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TimeAMPM" Type="Boolean" Nullable="false" />
+          <Property Name="NumberDecimalSeparator" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="NumberGroupSeparator" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordExternal" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LastAccess" Type="DateTime" Precision="3" />
+          <Property Name="isEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppUserRole" Relationship="LocalDBModel.FK_AppUserRole_AppUser" FromRole="AppUser" ToRole="AppUserRole" />
+          <NavigationProperty Name="AppUserSettings" Relationship="LocalDBModel.FK_AppUserSettings_AppUser" FromRole="AppUser" ToRole="AppUserSettings" />
+          <NavigationProperty Name="AppDashboardUser" Relationship="LocalDBModel.FK_AppDashboardUser_AppUser" FromRole="AppUser" ToRole="AppDashboardUser" />
+        </EntityType>
+        <EntityType Name="AppUserRole">
+          <Key>
+            <PropertyRef Name="UserRoleAssignedID" />
+          </Key>
+          <Property Name="UserRoleAssignedID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RoleID" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="isEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppRole" Relationship="LocalDBModel.FK_AppUserRole_AppRole" FromRole="AppUserRole" ToRole="AppRole" />
+          <NavigationProperty Name="AppUser" Relationship="LocalDBModel.FK_AppUserRole_AppUser" FromRole="AppUserRole" ToRole="AppUser" />
+        </EntityType>
+        <EntityType Name="AppUserSettings">
+          <Key>
+            <PropertyRef Name="SettingsUserID" />
+          </Key>
+          <Property Name="SettingsUserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserSettingID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserSettingValue" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppSettingsUser" Relationship="LocalDBModel.FK_SYSUSERSETTINGS_VALUE_SYSUSERSETTINGS" FromRole="AppUserSettings" ToRole="AppSettingsUser" />
+          <NavigationProperty Name="AppUser" Relationship="LocalDBModel.FK_AppUserSettings_AppUser" FromRole="AppUserSettings" ToRole="AppUser" />
+        </EntityType>
+        <Association Name="FK_AppEmailAttachment_AppEmail">
+          <End Type="LocalDBModel.AppEmail" Role="AppEmail" Multiplicity="1" />
+          <End Type="LocalDBModel.AppEmailAttachment" Role="AppEmailAttachment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppEmail">
+              <PropertyRef Name="EmailID" />
+            </Principal>
+            <Dependent Role="AppEmailAttachment">
+              <PropertyRef Name="EmailID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_T_Messages_T_Messages_Language">
+          <End Type="LocalDBModel.AppLanguage" Role="AppLanguage" Multiplicity="1" />
+          <End Type="LocalDBModel.AppText" Role="AppText" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppLanguage">
+              <PropertyRef Name="LanguageID" />
+            </Principal>
+            <Dependent Role="AppText">
+              <PropertyRef Name="LanguageID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppUserRole_AppRole">
+          <End Type="LocalDBModel.AppRole" Role="AppRole" Multiplicity="1" />
+          <End Type="LocalDBModel.AppUserRole" Role="AppUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppRole">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="AppUserRole">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SYSUSERSETTINGS_VALUE_SYSUSERSETTINGS">
+          <End Type="LocalDBModel.AppSettingsUser" Role="AppSettingsUser" Multiplicity="1" />
+          <End Type="LocalDBModel.AppUserSettings" Role="AppUserSettings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppSettingsUser">
+              <PropertyRef Name="UserSettingID" />
+            </Principal>
+            <Dependent Role="AppUserSettings">
+              <PropertyRef Name="UserSettingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppTableRow_AppTable">
+          <End Type="LocalDBModel.AppTable" Role="AppTable" Multiplicity="1" />
+          <End Type="LocalDBModel.AppTableRow" Role="AppTableRow" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppTable">
+              <PropertyRef Name="TableID" />
+            </Principal>
+            <Dependent Role="AppTableRow">
+              <PropertyRef Name="TableID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppUserRole_AppUser">
+          <End Type="LocalDBModel.AppUser" Role="AppUser" Multiplicity="1" />
+          <End Type="LocalDBModel.AppUserRole" Role="AppUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="AppUserRole">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppUserSettings_AppUser">
+          <End Type="LocalDBModel.AppUser" Role="AppUser" Multiplicity="1" />
+          <End Type="LocalDBModel.AppUserSettings" Role="AppUserSettings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="AppUserSettings">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AppDashboardLog">
+          <Key>
+            <PropertyRef Name="SaveLogID" />
+          </Key>
+          <Property Name="SaveLogID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DashboardID" Type="Int32" Nullable="false" />
+          <Property Name="DashboardXml" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppDashboard" Relationship="LocalDBModel.FK_AppDashboardLog_AppDashboard" FromRole="AppDashboardLog" ToRole="AppDashboard" />
+        </EntityType>
+        <EntityType Name="AppDashboard">
+          <Key>
+            <PropertyRef Name="DashboardID" />
+          </Key>
+          <Property Name="DashboardID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DashboardName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DashboardType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DashboardXml" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GlobalDashboard" Type="Boolean" Nullable="false" />
+          <Property Name="OwnerDashboard" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="rowOrder" Type="Int32" Nullable="false" />
+          <Property Name="isEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppDashboardLog" Relationship="LocalDBModel.FK_AppDashboardLog_AppDashboard" FromRole="AppDashboard" ToRole="AppDashboardLog" />
+          <NavigationProperty Name="AppDashboardUser" Relationship="LocalDBModel.FK_AppDashboardUser_AppDashboard" FromRole="AppDashboard" ToRole="AppDashboardUser" />
+        </EntityType>
+        <EntityType Name="AppDashboardUser">
+          <Key>
+            <PropertyRef Name="UserDashboardID" />
+          </Key>
+          <Property Name="UserDashboardID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DashboardID" Type="Int32" Nullable="false" />
+          <Property Name="UserID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DashboardWrite" Type="Boolean" Nullable="false" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppDashboard" Relationship="LocalDBModel.FK_AppDashboardUser_AppDashboard" FromRole="AppDashboardUser" ToRole="AppDashboard" />
+          <NavigationProperty Name="AppUser" Relationship="LocalDBModel.FK_AppDashboardUser_AppUser" FromRole="AppDashboardUser" ToRole="AppUser" />
+        </EntityType>
+        <Association Name="FK_AppDashboardLog_AppDashboard">
+          <End Type="LocalDBModel.AppDashboard" Role="AppDashboard" Multiplicity="1" />
+          <End Type="LocalDBModel.AppDashboardLog" Role="AppDashboardLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppDashboard">
+              <PropertyRef Name="DashboardID" />
+            </Principal>
+            <Dependent Role="AppDashboardLog">
+              <PropertyRef Name="DashboardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppDashboardUser_AppDashboard">
+          <End Type="LocalDBModel.AppDashboard" Role="AppDashboard" Multiplicity="1" />
+          <End Type="LocalDBModel.AppDashboardUser" Role="AppDashboardUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppDashboard">
+              <PropertyRef Name="DashboardID" />
+            </Principal>
+            <Dependent Role="AppDashboardUser">
+              <PropertyRef Name="DashboardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppDashboardUser_AppUser">
+          <End Type="LocalDBModel.AppUser" Role="AppUser" Multiplicity="1" />
+          <End Type="LocalDBModel.AppDashboardUser" Role="AppDashboardUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="AppDashboardUser">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AppMenu">
+          <Key>
+            <PropertyRef Name="MenuID" />
+          </Key>
+          <Property Name="MenuID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MenuDescr" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MenuPage" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MenuClass" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MenuOrder" Type="Int32" Nullable="false" />
+          <Property Name="isLink" Type="Boolean" Nullable="false" />
+          <Property Name="RoleID" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppRole" Relationship="LocalDBModel.FK_AppMenu_AppRole" FromRole="AppMenu" ToRole="AppRole" />
+          <NavigationProperty Name="AppMenuDetail" Relationship="LocalDBModel.FK_SYSMENU_DETAIL_SYSMENU" FromRole="AppMenu" ToRole="AppMenuDetail" />
+        </EntityType>
+        <Association Name="FK_AppMenu_AppRole">
+          <End Type="LocalDBModel.AppRole" Role="AppRole" Multiplicity="1" />
+          <End Type="LocalDBModel.AppMenu" Role="AppMenu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppRole">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="AppMenu">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AppMenuDetail">
+          <Key>
+            <PropertyRef Name="SubMenuID" />
+          </Key>
+          <Property Name="SubMenuID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MenuID" Type="Int32" Nullable="false" />
+          <Property Name="SubMenuDescr" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SubMenuPage" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="SubMenuClass" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SubMenuOrder" Type="Int32" Nullable="false" />
+          <Property Name="ShowMenuLine" Type="Boolean" Nullable="false" />
+          <Property Name="RoleID" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="isLink" Type="Boolean" Nullable="false" />
+          <Property Name="Inserted" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="InsertedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modified" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppMenu" Relationship="LocalDBModel.FK_SYSMENU_DETAIL_SYSMENU" FromRole="AppMenuDetail" ToRole="AppMenu" />
+          <NavigationProperty Name="AppRole" Relationship="LocalDBModel.FK_AppMenuDetail_AppRole" FromRole="AppMenuDetail" ToRole="AppRole" />
+        </EntityType>
+        <Association Name="FK_SYSMENU_DETAIL_SYSMENU">
+          <End Type="LocalDBModel.AppMenu" Role="AppMenu" Multiplicity="1" />
+          <End Type="LocalDBModel.AppMenuDetail" Role="AppMenuDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppMenu">
+              <PropertyRef Name="MenuID" />
+            </Principal>
+            <Dependent Role="AppMenuDetail">
+              <PropertyRef Name="MenuID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppMenuDetail_AppRole">
+          <End Type="LocalDBModel.AppRole" Role="AppRole" Multiplicity="1" />
+          <End Type="LocalDBModel.AppMenuDetail" Role="AppMenuDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppRole">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="AppMenuDetail">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="LocalDBModelStoreContainer" CdmEntityContainer="dbContext">
+          <EntitySetMapping Name="App">
+            <EntityTypeMapping TypeName="LocalDBModel.App">
+              <MappingFragment StoreEntitySet="App">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="EmailTemplate" ColumnName="EmailTemplate" />
+                <ScalarProperty Name="SmtpPassword" ColumnName="SmtpPassword" />
+                <ScalarProperty Name="SmtpUsername" ColumnName="SmtpUsername" />
+                <ScalarProperty Name="SmtpPort" ColumnName="SmtpPort" />
+                <ScalarProperty Name="SmtpServer" ColumnName="SmtpServer" />
+                <ScalarProperty Name="EmailAlert" ColumnName="EmailAlert" />
+                <ScalarProperty Name="EmailFrom" ColumnName="EmailFrom" />
+                <ScalarProperty Name="UsernameJob" ColumnName="UsernameJob" />
+                <ScalarProperty Name="AppEnvironment" ColumnName="AppEnvironment" />
+                <ScalarProperty Name="AppDataPath" ColumnName="AppDataPath" />
+                <ScalarProperty Name="AppName" ColumnName="AppName" />
+                <ScalarProperty Name="AppID" ColumnName="AppID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppEmail">
+            <EntityTypeMapping TypeName="LocalDBModel.AppEmail">
+              <MappingFragment StoreEntitySet="AppEmail">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="EmailErrors" ColumnName="EmailErrors" />
+                <ScalarProperty Name="EmailSentTime" ColumnName="EmailSentTime" />
+                <ScalarProperty Name="EmailSent" ColumnName="EmailSent" />
+                <ScalarProperty Name="EmailBody" ColumnName="EmailBody" />
+                <ScalarProperty Name="EmailSubject" ColumnName="EmailSubject" />
+                <ScalarProperty Name="EmailFromCCN" ColumnName="EmailFromCCN" />
+                <ScalarProperty Name="EmailFromCC" ColumnName="EmailFromCC" />
+                <ScalarProperty Name="EmailFromTo" ColumnName="EmailFromTo" />
+                <ScalarProperty Name="EmailFromName" ColumnName="EmailFromName" />
+                <ScalarProperty Name="EmailFrom" ColumnName="EmailFrom" />
+                <ScalarProperty Name="EmailID" ColumnName="EmailID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppEmailAttachment">
+            <EntityTypeMapping TypeName="LocalDBModel.AppEmailAttachment">
+              <MappingFragment StoreEntitySet="AppEmailAttachment">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="AttachmentPath" ColumnName="AttachmentPath" />
+                <ScalarProperty Name="AttachmentName" ColumnName="AttachmentName" />
+                <ScalarProperty Name="EmailID" ColumnName="EmailID" />
+                <ScalarProperty Name="AttachmentID" ColumnName="AttachmentID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppLanguage">
+            <EntityTypeMapping TypeName="LocalDBModel.AppLanguage">
+              <MappingFragment StoreEntitySet="AppLanguage">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="LanguageDescr" ColumnName="LanguageDescr" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppRole">
+            <EntityTypeMapping TypeName="LocalDBModel.AppRole">
+              <MappingFragment StoreEntitySet="AppRole">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="isEnabled" ColumnName="isEnabled" />
+                <ScalarProperty Name="RoleDescr" ColumnName="RoleDescr" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppSettings">
+            <EntityTypeMapping TypeName="LocalDBModel.AppSettings">
+              <MappingFragment StoreEntitySet="AppSettings">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="SettingsValue" ColumnName="SettingsValue" />
+                <ScalarProperty Name="SettingsDescr" ColumnName="SettingsDescr" />
+                <ScalarProperty Name="SettingsID" ColumnName="SettingsID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppSettingsUser">
+            <EntityTypeMapping TypeName="LocalDBModel.AppSettingsUser">
+              <MappingFragment StoreEntitySet="AppSettingsUser">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="rowOrder" ColumnName="rowOrder" />
+                <ScalarProperty Name="isEnabled" ColumnName="isEnabled" />
+                <ScalarProperty Name="UserSettingDescription" ColumnName="UserSettingDescription" />
+                <ScalarProperty Name="UserSettingID" ColumnName="UserSettingID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppTable">
+            <EntityTypeMapping TypeName="LocalDBModel.AppTable">
+              <MappingFragment StoreEntitySet="AppTable">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="isEnabled" ColumnName="isEnabled" />
+                <ScalarProperty Name="TableCode" ColumnName="TableCode" />
+                <ScalarProperty Name="TableDescr" ColumnName="TableDescr" />
+                <ScalarProperty Name="TableID" ColumnName="TableID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppTableRow">
+            <EntityTypeMapping TypeName="LocalDBModel.AppTableRow">
+              <MappingFragment StoreEntitySet="AppTableRow">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="isEnabled" ColumnName="isEnabled" />
+                <ScalarProperty Name="TableRowDescr" ColumnName="TableRowDescr" />
+                <ScalarProperty Name="TableRowValue" ColumnName="TableRowValue" />
+                <ScalarProperty Name="TableID" ColumnName="TableID" />
+                <ScalarProperty Name="TableRowID" ColumnName="TableRowID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppText">
+            <EntityTypeMapping TypeName="LocalDBModel.AppText">
+              <MappingFragment StoreEntitySet="AppText">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="TextDescr" ColumnName="TextDescr" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="TextID" ColumnName="TextID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppUser">
+            <EntityTypeMapping TypeName="LocalDBModel.AppUser">
+              <MappingFragment StoreEntitySet="AppUser">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="isEnabled" ColumnName="isEnabled" />
+                <ScalarProperty Name="LastAccess" ColumnName="LastAccess" />
+                <ScalarProperty Name="PasswordExternal" ColumnName="PasswordExternal" />
+                <ScalarProperty Name="NumberGroupSeparator" ColumnName="NumberGroupSeparator" />
+                <ScalarProperty Name="NumberDecimalSeparator" ColumnName="NumberDecimalSeparator" />
+                <ScalarProperty Name="TimeAMPM" ColumnName="TimeAMPM" />
+                <ScalarProperty Name="DateFormat" ColumnName="DateFormat" />
+                <ScalarProperty Name="Language" ColumnName="Language" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="CompleteName" ColumnName="CompleteName" />
+                <ScalarProperty Name="Surname" ColumnName="Surname" />
+                <ScalarProperty Name="Firstname" ColumnName="Firstname" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppUserRole">
+            <EntityTypeMapping TypeName="LocalDBModel.AppUserRole">
+              <MappingFragment StoreEntitySet="AppUserRole">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="isEnabled" ColumnName="isEnabled" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="UserRoleAssignedID" ColumnName="UserRoleAssignedID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppUserSettings">
+            <EntityTypeMapping TypeName="LocalDBModel.AppUserSettings">
+              <MappingFragment StoreEntitySet="AppUserSettings">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="UserSettingValue" ColumnName="UserSettingValue" />
+                <ScalarProperty Name="UserSettingID" ColumnName="UserSettingID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="SettingsUserID" ColumnName="SettingsUserID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppDashboardLog">
+            <EntityTypeMapping TypeName="LocalDBModel.AppDashboardLog">
+              <MappingFragment StoreEntitySet="AppDashboardLog">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="DashboardXml" ColumnName="DashboardXml" />
+                <ScalarProperty Name="DashboardID" ColumnName="DashboardID" />
+                <ScalarProperty Name="SaveLogID" ColumnName="SaveLogID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppDashboard">
+            <EntityTypeMapping TypeName="LocalDBModel.AppDashboard">
+              <MappingFragment StoreEntitySet="AppDashboard">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="isEnabled" ColumnName="isEnabled" />
+                <ScalarProperty Name="rowOrder" ColumnName="rowOrder" />
+                <ScalarProperty Name="OwnerDashboard" ColumnName="OwnerDashboard" />
+                <ScalarProperty Name="GlobalDashboard" ColumnName="GlobalDashboard" />
+                <ScalarProperty Name="DashboardXml" ColumnName="DashboardXml" />
+                <ScalarProperty Name="DashboardType" ColumnName="DashboardType" />
+                <ScalarProperty Name="DashboardName" ColumnName="DashboardName" />
+                <ScalarProperty Name="DashboardID" ColumnName="DashboardID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppDashboardUser">
+            <EntityTypeMapping TypeName="LocalDBModel.AppDashboardUser">
+              <MappingFragment StoreEntitySet="AppDashboardUser">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="DashboardWrite" ColumnName="DashboardWrite" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="DashboardID" ColumnName="DashboardID" />
+                <ScalarProperty Name="UserDashboardID" ColumnName="UserDashboardID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppMenu">
+            <EntityTypeMapping TypeName="LocalDBModel.AppMenu">
+              <MappingFragment StoreEntitySet="AppMenu">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="isLink" ColumnName="isLink" />
+                <ScalarProperty Name="MenuOrder" ColumnName="MenuOrder" />
+                <ScalarProperty Name="MenuClass" ColumnName="MenuClass" />
+                <ScalarProperty Name="MenuPage" ColumnName="MenuPage" />
+                <ScalarProperty Name="MenuDescr" ColumnName="MenuDescr" />
+                <ScalarProperty Name="MenuID" ColumnName="MenuID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppMenuDetail">
+            <EntityTypeMapping TypeName="LocalDBModel.AppMenuDetail">
+              <MappingFragment StoreEntitySet="AppMenuDetail">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="Modified" ColumnName="Modified" />
+                <ScalarProperty Name="InsertedBy" ColumnName="InsertedBy" />
+                <ScalarProperty Name="Inserted" ColumnName="Inserted" />
+                <ScalarProperty Name="isLink" ColumnName="isLink" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="ShowMenuLine" ColumnName="ShowMenuLine" />
+                <ScalarProperty Name="SubMenuOrder" ColumnName="SubMenuOrder" />
+                <ScalarProperty Name="SubMenuClass" ColumnName="SubMenuClass" />
+                <ScalarProperty Name="SubMenuPage" ColumnName="SubMenuPage" />
+                <ScalarProperty Name="SubMenuDescr" ColumnName="SubMenuDescr" />
+                <ScalarProperty Name="MenuID" ColumnName="MenuID" />
+                <ScalarProperty Name="SubMenuID" ColumnName="SubMenuID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

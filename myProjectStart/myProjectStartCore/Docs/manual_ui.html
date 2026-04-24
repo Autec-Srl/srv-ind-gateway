@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI layer manual – AUTEC template</title>
+    <style>
+        :root { --bg: #1e1e2e; --fg: #cdd6f4; --muted: #a6adc8; --accent: #89b4fa; --green: #a6e3a1; --yellow: #f9e2af; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 2rem; background: var(--bg); color: var(--fg); line-height: 1.6; }
+        h1 { color: var(--accent); font-size: 1.5rem; border-bottom: 1px solid var(--muted); padding-bottom: 0.5rem; }
+        h2 { color: var(--accent); font-size: 1.2rem; margin-top: 2rem; }
+        h3 { color: var(--muted); font-size: 1rem; margin-top: 1.25rem; }
+        p { color: var(--muted); margin: 0.5rem 0; }
+        ul, ol { color: var(--muted); margin: 0.5rem 0; padding-left: 1.5rem; }
+        code { background: rgba(0,0,0,.3); padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.9em; color: var(--green); }
+        pre { background: rgba(0,0,0,.35); padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; color: var(--yellow); }
+        .note { background: rgba(137,180,250,.12); border-left: 3px solid var(--accent); padding: 0.75rem 1rem; margin: 1rem 0; border-radius: 0 6px 6px 0; color: var(--fg); }
+        table { width: 100%; border-collapse: collapse; color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0; }
+        th, td { padding: 0.35rem 0.5rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,.06); }
+        th { color: var(--accent); font-weight: 600; }
+    </style>
+</head>
+<body>
+    <h1>UI layer – Controllers, ViewModels, Views</h1>
+    <p>This manual explains how the UI is built in the AUTEC template: controllers, view models, views, layout, and shared components. For technology stack and coding conventions, see <code>AutecDeveloperGuide.txt</code>.</p>
+
+    <h2>1. Overview: the MVC flow</h2>
+    <p>Each screen is driven by a <strong>Controller</strong> action. The action loads data (from <code>AppDbContext</code> or services), puts it into a <strong>ViewModel</strong> (or an entity <strong>Model</strong>), and returns a <strong>View</strong>. The view is a Razor (.cshtml) file that receives that single model and renders HTML.</p>
+    <ul>
+        <li><strong>Controller</strong> → handles HTTP (GET/POST), authorization, validation, redirects.</li>
+        <li><strong>ViewModel / Model</strong> → the object passed to the view (no ViewBag).</li>
+        <li><strong>View</strong> → declares <code>@model Type</code>, uses <code>Html.LabelFor</code>, <code>Html.TextBoxFor</code>, etc., and optional partials for modals.</li>
+    </ul>
+    <div class="note">We never use ViewBag or dynamic fields. Every view gets a strongly-typed model (ViewModel or Entity).</div>
+
+    <h2>2. Controllers</h2>
+    <p>Location: <code>Controllers/</code>. One controller per area (e.g. <code>AppTableController</code>, <code>AppTextController</code>).</p>
+
+    <h3>Structure</h3>
+    <ul>
+        <li>Inherit from <code>Controller</code>.</li>
+        <li>Use <strong>constructor injection</strong> for <code>AppDbContext</code> and any services (e.g. <code>OllamaService</code>, <code>NotificationService</code>). Store them in <code>readonly</code> fields.</li>
+        <li>Authorization: put <code>[CodeAuthorize(Role.ADMIN)]</code> (or <code>Role.SUPERVISOR</code>, <code>Role.USER</code>) on the class or on specific actions. Use <code>[AllowAnonymous]</code> only when the action must be public (e.g. login).</li>
+    </ul>
+
+    <h3>Actions</h3>
+    <ul>
+        <li><strong>GET (list):</strong> Usually <code>Index</code>. Load data, optionally filter from query/model, fill a ViewModel or list of entities, <code>return View(model)</code>.</li>
+        <li><strong>GET (single):</strong> <code>Edit(id)</code>, <code>Create()</code>. Load entity or create new, <code>return View(model)</code>. Return <code>NotFound()</code> or <code>RedirectToAction("Index")</code> when id is missing or entity not found.</li>
+        <li><strong>POST (save):</strong> Same action name as the form (e.g. <code>Edit</code>, <code>Create</code>). Decorate with <code>[HttpPost]</code> and <code>[ValidateAntiForgeryToken]</code>. Parameter: the ViewModel or entity bound from the form. If <code>ModelState.IsValid</code>, update DB and <code>RedirectToAction("Index")</code>; else <code>return View(model)</code> to show validation errors.</li>
+    </ul>
+
+    <h3>AJAX / JSON</h3>
+    <ul>
+        <li>For endpoints that return JSON (e.g. for modals or partial updates): <code>return Json(new { success = true, message = "..." })</code> or <code>Json(new { success = false, message = "..." })</code>.</li>
+        <li>For POST with JSON body use <code>[FromBody]</code> on the parameter; for form POST use <code>[FromForm]</code> on each parameter if needed.</li>
+        <li>Still use <code>[ValidateAntiForgeryToken]</code> on POST and send the token from the client (e.g. in form data or header).</li>
+    </ul>
+
+    <h3>Example (simplified)</h3>
+    <pre>[CodeAuthorize(Role.SUPERVISOR)]
+public class AppTableController : Controller
+{
+    private readonly AppDbContext _db;
+    public AppTableController(AppDbContext db) { _db = db; }
+
+    public IActionResult Index()
+    {
+        var model = _db.AppTable.ToList();
+        return View(model);
+    }
+
+    public IActionResult Edit(int? id)
+    {
+        if (id == null) return NotFound();
+        var model = _db.AppTable.SingleOrDefault(c => c.TableID == id);
+        if (model == null) return NotFound();
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Edit(AppTable model)
+    {
+        if (!ModelState.IsValid) return View(model);
+        var entity = _db.AppTable.Single(c => c.TableID == model.TableID);
+        entity.TableDescr = model.TableDescr;
+        // ... then _db.SaveChanges(); return RedirectToAction("Index");
+    }
+}</pre>
+
+    <h2>3. ViewModels</h2>
+    <p>Location: <code>ViewModels/</code>. One class per file, file name = class name.</p>
+
+    <h3>When to use a ViewModel</h3>
+    <ul>
+        <li><strong>Index/list screens:</strong> When you need more than a flat list (e.g. search filters, dropdowns, extra lists). Example: <code>AppTextViewModel</code> has <code>Search</code>, <code>OnlyErrors</code>, <code>ListText</code>, <code>ListOllamaModels</code>, <code>SelectedOllamaModel</code>.</li>
+        <li><strong>Edit/Create screens:</strong> When the form shape differs from the entity (e.g. one form with translations per language). Example: <code>AppTextEditViewModel</code> with <code>AppTextList</code> of <code>AppTextAllLangViewModelItem</code>.</li>
+        <li><strong>Simple CRUD:</strong> You can pass the entity model directly (e.g. <code>AppTable</code>) if the form maps 1:1 to the entity.</li>
+    </ul>
+
+    <h3>Conventions</h3>
+    <ul>
+        <li>Add <code>[CodeRequired]</code>, <code>[CodeLabel("#KEY")]</code>, <code>[CodeMaxLength(n)]</code> on properties that are shown or validated in the view. Use <code>#KEY</code> translation keys (uppercase, &lt; 30 chars).</li>
+        <li>For dropdowns use <code>SelectList</code> from <code>Microsoft.AspNetCore.Mvc.Rendering</code> (e.g. <code>Model.AppRoleSelectList</code> in the view with <code>Html.DropDownListFor</code>). Build the SelectList in the controller and set it on the ViewModel.</li>
+        <li>Initialize collections in the constructor: <code>public List&lt;T&gt; Items { get; set; } = new List&lt;T&gt;();</code> so the view never receives null.</li>
+    </ul>
+
+    <h2>4. Views</h2>
+    <p>Location: <code>Views/</code>. Structure follows the controller: <code>Views/AppTable/Index.cshtml</code>, <code>Views/AppTable/Edit.cshtml</code>, etc. Shared pieces are in <code>Views/Shared/</code>.</p>
+
+    <h3>View setup</h3>
+    <ul>
+        <li>First line (or near top): <code>@model FullNamespace.ViewModels.SomeViewModel</code> or <code>@model myProjectStartCore.Models.AppTable</code>. Only one <code>@model</code> per view.</li>
+        <li>All views use the default layout (set in <code>_ViewStart.cshtml</code>: <code>Layout = "_Layout"</code>). The layout provides navbar, menu, breadcrumbs, footer, and a container where <code>@RenderBody()</code> runs.</li>
+        <li><code>_ViewImports.cshtml</code> adds global <code>@using</code> and tag helpers so you don’t repeat them in every view.</li>
+    </ul>
+
+    <h3>Forms</h3>
+    <ul>
+        <li>Wrap forms in <code>@using (Html.BeginForm("Action", "Controller", FormMethod.Post)) { ... }</code>. For GET (e.g. search) use <code>FormMethod.Get</code>.</li>
+        <li>Always include <code>@Html.AntiForgeryToken()</code> inside the form for POST.</li>
+        <li>Use <code>@Html.LabelFor(m => m.SomeProperty)</code>, <code>@Html.TextBoxFor(m => m.SomeProperty, new { @class = "form-control" })</code>, <code>@Html.ValidationMessageFor(m => m.SomeProperty, "", new { @class = "text-danger" })</code>. For checkboxes (e.g. Bootstrap form-switch) you may need a hidden input with value <code>false</code> so unchecked posts a value.</li>
+        <li>Dropdowns: <code>@Html.DropDownListFor(m => m.RoleID, Model.AppRoleSelectList, new { @class = "form-select" })</code>.</li>
+    </ul>
+
+    <h3>Buttons (layout)</h3>
+    <ul>
+        <li>Save / Create → right side, <code>btn-success</code> (green), icon <code>ri-save-line</code> or <code>ri-add-line</code>.</li>
+        <li>Back / Cancel / Delete(disable) → left side, <code>btn-info</code> (back), <code>btn-danger</code> (delete), icon <code>ri-arrow-left-line</code>, <code>ri-delete-bin-line</code>.</li>
+        <li>Use <code>d-flex justify-content-between</code> on the container: left div for back/cancel, right div for save.</li>
+    </ul>
+
+    <h3>Tables and DataTables</h3>
+    <ul>
+        <li>Give the <code>&lt;table&gt;</code> the CSS class <code>datatable</code>. The layout’s script initializes DataTables on it (sorting, paging, search).</li>
+        <li>Action column (Edit/Delete) is usually the first column, with icon buttons.</li>
+    </ul>
+
+    <h3>Translations</h3>
+    <ul>
+        <li>In the view use <code>"#KEY".Translate()</code> for labels and titles (e.g. <code>@("#EDIT".Translate())</code>). Keys are in <code>AppText</code> and resolved by the current language in session.</li>
+        <li>Labels on the model can use <code>[CodeLabel("#KEY")]</code> so <code>Html.LabelFor</code> shows the translated text automatically.</li>
+    </ul>
+
+    <h2>5. Layout and shared UI</h2>
+    <p><code>Views/Shared/_Layout.cshtml</code> provides:</p>
+    <ul>
+        <li>Navbar with logo, menu (from <code>CodeUtil.GetMenu()</code>), theme toggle, user dropdown (profile, logout).</li>
+        <li>Breadcrumb: app name + controller + action (controller/action names are translated via <code>#CONTROLLERNAME</code>, <code>#ACTIONNAME</code>).</li>
+        <li>Main content area: <code>@RenderBody()</code>.</li>
+        <li>Scripts: jQuery, Bootstrap, DataTables, Quill, and app scripts. Custom styles in <code>~/css/autec.css</code>. No CDN: all under <code>~/lib/</code>.</li>
+        <li>Message modal: <code>id="messageModal"</code>. Use from JavaScript: <code>showMessageModal(title, body, { type: 'success'|'error'|'warning'|'info', onClose: function() {} })</code>. Do not use <code>alert()</code> / <code>confirm()</code> / <code>prompt()</code>.</li>
+    </ul>
+    <p>New menu entries are added in <code>SQL/demodata.sql</code> (AppMenu / AppMenuDetail). The menu is built from DB by role; add the INSERT for the new page and assign the right <code>RoleID</code>.</p>
+
+    <h2>6. Modals and partial views</h2>
+    <p>For Edit/Create with few fields, use a Bootstrap 5 modal and load the form via AJAX from a partial view.</p>
+    <ul>
+        <li>Create a partial view (e.g. <code>_MenuModal.cshtml</code>) with <code>@model</code> and a form that POSTs to an action (e.g. <code>SaveMenu</code>). Include <code>@Html.AntiForgeryToken()</code> and modal header/body/footer. Footer: <code>modal-footer justify-content-between</code> — Cancel on the left, Submit on the right.</li>
+        <li>On the Index page, a button opens the modal; JavaScript loads the partial with <code>$.get('/AppMenu/GetMenuModal', { id: id }, function(html) { $('#modalContainer').html(html); ... })</code> and shows the modal. On submit, use AJAX POST or form submit; on success, close modal and refresh the list or update the table.</li>
+    </ul>
+
+    <h2>7. Display and Editor templates</h2>
+    <p>Location: <code>Views/Shared/DisplayTemplates/</code> and <code>Views/Shared/EditorTemplates/</code>. Used when you put <code>[UIHint("TemplateName")]</code> on a model property. The view then uses <code>Html.DisplayFor(m => m.MyProp)</code> or <code>Html.EditorFor(m => m.MyProp)</code> and the framework picks the template by name.</p>
+    <table>
+        <thead><tr><th>Template</th><th>Use</th></tr></thead>
+        <tbody>
+            <tr><td>Boolean</td><td>Bootstrap form-switch (display and edit)</td></tr>
+            <tr><td>CodeDatePicker</td><td>Date input with calendar icon</td></tr>
+            <tr><td>CodeDateTimePicker</td><td>DateTime-local input</td></tr>
+            <tr><td>CodeEmail</td><td>Email input / mailto link</td></tr>
+            <tr><td>CodePhone</td><td>Phone input / tel link</td></tr>
+            <tr><td>CodeTextEditor</td><td>Quill.js rich text, hidden input sync</td></tr>
+            <tr><td>CodeUser</td><td>Avatar + full name</td></tr>
+        </tbody>
+    </table>
+    <p>Example on model: <code>[UIHint("CodeTextEditor")]</code> then in view <code>@Html.EditorFor(m => m.TableDescr)</code>.</p>
+
+    <h2>8. Styling and scripts</h2>
+    <ul>
+        <li>All custom CSS goes in <code>wwwroot/css/autec.css</code>. No inline styles in views.</li>
+        <li>Bootstrap 5: use <code>data-bs-toggle</code>, <code>data-bs-target</code>, <code>data-bs-dismiss</code>, <code>ms-*</code>, <code>me-*</code> for spacing.</li>
+        <li>Icons: Remix Icons, class <code>ri-icon-name</code> (e.g. <code>ri-save-line</code>, <code>ri-pencil-line</code>). See developer guide for the icon list.</li>
+    </ul>
+
+    <h2>9. Checklist: adding a new screen</h2>
+    <ol>
+        <li>Create or reuse a ViewModel in <code>ViewModels/</code> (or use the entity as model).</li>
+        <li>Add controller actions: Index (GET), Create/Edit (GET), Create/Edit (POST with <code>[ValidateAntiForgeryToken]</code>). Use <code>[CodeAuthorize(Role.XXX)]</code>.</li>
+        <li>Add views under <code>Views/ControllerName/</code>: Index.cshtml, Create.cshtml, Edit.cshtml. Set <code>@model</code>, use layout, use <code>#KEY</code>.Translate() for titles and labels.</li>
+        <li>Add menu entries in <code>SQL/demodata.sql</code> (AppMenu and optionally AppMenuDetail) and run the script or add migration/seed if you manage menu in code.</li>
+        <li>If the screen has lists, add translation keys to AppText (or demodata.sql) for new labels.</li>
+    </ol>
+
+    <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--muted);">AUTEC template – UI manual. See <code>AutecDeveloperGuide.txt</code> for full technology stack and conventions.</p>
+</body>
+</html>

@@ -1,0 +1,88 @@
+@model myProjectStart.ViewModels.AppMenuDetailEditViewModel
+
+@using (Html.BeginForm("SaveSubMenu", "AppMenu", FormMethod.Post, new { id = "subMenuForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.AppMenuDetail.SubMenuID)
+    @Html.HiddenFor(m => m.AppMenuDetail.MenuID)
+
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    @Html.LabelFor(x => x.AppMenuDetail.SubMenuDescr, new { @class = "control-label" })
+                    @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuDescr, new { @class = "form-control", required = "required" })
+                    @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuDescr, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    @Html.LabelFor(x => x.AppMenuDetail.SubMenuPage, new { @class = "control-label" })
+                    @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuPage, new { @class = "form-control", required = "required" })
+                    @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuPage, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(x => x.AppMenuDetail.SubMenuClass, new { @class = "control-label" })
+                    @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuClass, new { @class = "form-control", required = "required", placeholder = "ri-file-line" })
+                    @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuClass, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(x => x.AppMenuDetail.SubMenuOrder, new { @class = "control-label" })
+                    @Html.TextBoxFor(x => x.AppMenuDetail.SubMenuOrder, new { @class = "form-control", type = "number", required = "required" })
+                    @Html.ValidationMessageFor(x => x.AppMenuDetail.SubMenuOrder, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(x => x.AppMenuDetail.RoleID, new { @class = "control-label" })
+                    @Html.DropDownListFor(x => x.AppMenuDetail.RoleID, Model.AppRoleSelectList, new { @class = "form-control", required = "required" })
+                    @Html.ValidationMessageFor(x => x.AppMenuDetail.RoleID, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(x => x.AppMenuDetail.ShowMenuLine, new { @class = "control-label" })
+                    <div class="mt-2">
+                        @Html.CheckBoxFor(x => x.AppMenuDetail.ShowMenuLine, new { data_toggle = "toggle", data_onstyle = "primary" })
+                    </div>
+                    @Html.ValidationMessageFor(x => x.AppMenuDetail.ShowMenuLine, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    @Html.LabelFor(x => x.AppMenuDetail.isLink, new { @class = "control-label" })
+                    <div class="mt-2">
+                        @Html.CheckBoxFor(x => x.AppMenuDetail.isLink, new { data_toggle = "toggle", data_onstyle = "primary" })
+                    </div>
+                    @Html.ValidationMessageFor(x => x.AppMenuDetail.isLink, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+            <i class="ri-close-line"></i> @("#CANCEL".Translate())
+        </button>
+        <button type="button" class="btn btn-primary" onclick="saveSubMenu()">
+            <i class="ri-save-line"></i> @("#SAVE".Translate())
+        </button>
+    </div>
+}
+

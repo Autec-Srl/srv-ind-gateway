@@ -1,0 +1,5 @@
+@model string
+@if (!string.IsNullOrEmpty(Model))
+{
+    <a href="mailto:@Model"><i class="ri-mail-line"></i> @Model</a>
+}

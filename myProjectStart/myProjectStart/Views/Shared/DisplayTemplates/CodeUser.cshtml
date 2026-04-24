@@ -1,0 +1,16 @@
+@model string
+
+
+@{
+    var MyValue = (Model ?? "").ToString();
+
+    // get the name of the ID - this is to support multiple fields
+    var htmlField = ViewData.TemplateInfo.HtmlFieldPrefix;
+}
+
+<div class="col-lg-2 col-sm-2 col-xs-2">
+    <img class="avatar autec-avatar-img" src="@Code_util.GetUserImage(MyValue)" />
+</div>
+<div class="col-lg-10 col-sm-10 col-xs-10">
+    <span>@Code_util.GetUserComplete(MyValue)</span>
+</div>

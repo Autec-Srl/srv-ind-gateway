@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login and session – AUTEC template</title>
+    <style>
+        :root { --bg: #1e1e2e; --fg: #cdd6f4; --muted: #a6adc8; --accent: #89b4fa; --green: #a6e3a1; --yellow: #f9e2af; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 2rem; background: var(--bg); color: var(--fg); line-height: 1.6; }
+        h1 { color: var(--accent); font-size: 1.5rem; border-bottom: 1px solid var(--muted); padding-bottom: 0.5rem; }
+        h2 { color: var(--accent); font-size: 1.2rem; margin-top: 2rem; }
+        h3 { color: var(--muted); font-size: 1rem; margin-top: 1.25rem; }
+        p { color: var(--muted); margin: 0.5rem 0; }
+        ul, ol { color: var(--muted); margin: 0.5rem 0; padding-left: 1.5rem; }
+        code { background: rgba(0,0,0,.3); padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.9em; color: var(--green); }
+        pre { background: rgba(0,0,0,.35); padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; color: var(--yellow); }
+        .note { background: rgba(137,180,250,.12); border-left: 3px solid var(--accent); padding: 0.75rem 1rem; margin: 1rem 0; border-radius: 0 6px 6px 0; color: var(--fg); }
+        table { width: 100%; border-collapse: collapse; color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0; }
+        th, td { padding: 0.35rem 0.5rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,.06); }
+        th { color: var(--accent); font-weight: 600; }
+    </style>
+</head>
+<body>
+    <h1>Login and session</h1>
+    <p>This manual explains how authentication and session work in the AUTEC template: login methods, JWT cookies, server-side session, and authorization. For the full technology stack, see <code>AutecDeveloperGuide.txt</code>.</p>
+
+    <h2>1. Overview</h2>
+    <p>Authentication uses two layers:</p>
+    <ul>
+        <li><strong>JWT in a cookie:</strong> The app issues a JWT after successful login and stores it in an HttpOnly cookie named <code>JwtToken</code>. ASP.NET Core’s JWT bearer middleware reads this cookie (via <code>OnMessageReceived</code>) so every request is authenticated without sending a header from the browser.</li>
+        <li><strong>Server-side session:</strong> After login, user data (username, roles, language, date/number format, app title) is stored in <code>ISession</code>. The layout and business logic use this session (via <code>MySession</code>) for display and for role checks. Roles are stored in session as a JSON array.</li>
+    </ul>
+    <p>Authorization is enforced by <code>[CodeAuthorize(Role.XXX)]</code>, which first checks that the user is authenticated (JWT), then that the required role is present in <strong>session</strong> (not only in JWT claims). Session is the source of truth for “what can this user do” in the UI.</p>
+
+    <h2>2. Login methods</h2>
+    <table>
+        <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>GET /Auth/Login</code></td><td>Shows the login page. If a valid <code>JwtToken</code> cookie is already present, redirects to Home.</td></tr>
+            <tr><td><code>POST /Auth/Login</code></td><td>Username/password login. Validates via Active Directory, then falls back to <code>PasswordExternal</code> in <code>AppUser</code>. On success: JWT cookie + session init, redirect to Home.</td></tr>
+            <tr><td><code>GET /Auth/WindowsLogin</code></td><td>Windows (Negotiate) login. Browser sends Windows credentials; server issues JWT and initializes session, then returns an HTML page that redirects to / via JavaScript.</td></tr>
+            <tr><td><code>GET /Auth/Logout</code></td><td>Deletes the JWT cookie and clears session, then redirects to Login.</td></tr>
+        </tbody>
+    </table>
+    <p><code>AuthController</code> is marked <code>[AllowAnonymous]</code> so login pages are accessible without authentication.</p>
+
+    <h2>3. Username/password login flow (POST /Auth/Login)</h2>
+    <ol>
+        <li>User submits username and password. Controller checks they are not empty.</li>
+        <li><strong>Validate credentials:</strong> <code>CodeUtil.LoginAD(username, password, _db, logger)</code> tries Active Directory first; if not configured or failing, it can fall back to comparing with <code>AppUser.PasswordExternal</code> (implementation in <code>CodeUtil</code> / <code>CodeAdUserManagement</code>).</li>
+        <li>If validation fails: set <code>model.Error</code> and return the Login view.</li>
+        <li>If it succeeds: normalize username (e.g. ensure <code>dom1\user</code> form), load <code>AppUser</code> with <code>AppUserRole</code>. If user not in DB or has no enabled roles, set error “NotAuthorized” and return view.</li>
+        <li><strong>JWT:</strong> <code>IJwtTokenService.GenerateToken(userId, completeName, roles)</code> builds a token with claims <code>NameIdentifier</code>, <code>Name</code>, and one <code>Role</code> per role. Token is written to cookie <code>JwtToken</code> with <code>HttpOnly</code>, <code>Secure</code> when HTTPS, <code>SameSite=Lax</code>, and an expiration (e.g. 480 minutes from appsettings).</li>
+        <li><strong>Session:</strong> <code>MySession.Current?.SetUser(user, false, _db)</code> loads from DB: app title, user’s language, date format, number format, email, and enabled roles, and stores them in <code>ISession</code>.</li>
+        <li>Redirect to <code>Home/Index</code>.</li>
+    </ol>
+
+    <h2>4. Windows login flow (GET /Auth/WindowsLogin)</h2>
+    <p>Uses the Negotiate scheme so the browser sends Windows credentials. The template avoids EF Core and the default connection pool on this path to prevent deadlocks after Negotiate.</p>
+    <ol>
+        <li><code>HttpContext.AuthenticateAsync("Negotiate")</code>. If it fails, return <code>Challenge("Negotiate")</code> so the browser resends with credentials.</li>
+        <li>Read <code>result.Principal.Identity.Name</code> (e.g. <code>DOM1\user</code>), normalize to lowercase.</li>
+        <li>Use <strong>raw ADO.NET</strong> (not EF) to query the DB: get user and enabled roles. If user not found or no roles, redirect to Login.</li>
+        <li>Generate JWT with <code>IJwtTokenService.GenerateToken(...)</code> and set the <code>JwtToken</code> cookie (same options as username/password).</li>
+        <li>Initialize session by setting <code>MySession.Current</code> properties directly (Username, CompleteName, Roles, Language, DateFormat, number format, AppTitle, etc.), again using raw ADO.NET for user/App data. Set <code>WindowsAuthentication = true</code>.</li>
+        <li><code>SqlConnection.ClearAllPools()</code> to avoid Negotiate-corrupted connections affecting later requests.</li>
+        <li>Return an HTML response that performs a <strong>JavaScript redirect</strong> to <code>/</code> (<code>window.location.replace('/')</code>). This forces a new request and avoids reusing the same connection that was used for Negotiate.</li>
+    </ol>
+
+    <h2>5. JWT token and cookie</h2>
+    <ul>
+        <li><strong>Cookie name:</strong> <code>JwtToken</code>.</li>
+        <li><strong>Contents:</strong> Signed JWT with claims: <code>NameIdentifier</code> (user id), <code>Name</code> (display name), and <code>Role</code> (one per role). Issuer, audience, and expiration come from <code>appsettings.json</code> (Jwt section).</li>
+        <li><strong>Reading:</strong> In <code>Program.cs</code>, <code>JwtBearerOptions.Events.OnMessageReceived</code> sets <code>context.Token = context.Request.Cookies["JwtToken"]</code>, so the middleware validates the cookie as the bearer token.</li>
+        <li>No manual <code>Authorization: Bearer ...</code> header is needed for normal page requests; the cookie is sent automatically.</li>
+    </ul>
+    <p>JWT config in <code>appsettings.json</code>: <code>Jwt:Key</code>, <code>Jwt:Issuer</code>, <code>Jwt:Audience</code>, <code>Jwt:ExpireMinutes</code> (e.g. 480).</p>
+
+    <h2>6. Session (MySession and ISession)</h2>
+    <p>Session is configured in <code>Program.cs</code>: distributed memory cache, cookie name <code>.myProjectStartCore.Session</code>, <code>IdleTimeout</code> (e.g. 480 minutes), HttpOnly, IsEssential. It runs after authentication and authorization (<code>UseSession()</code> in the pipeline).</p>
+
+    <h3>What is stored in session</h3>
+    <table>
+        <thead><tr><th>Key / property</th><th>Purpose</th></tr></thead>
+        <tbody>
+            <tr><td>Username</td><td>Current user id (e.g. dom1\user)</td></tr>
+            <tr><td>CompleteName</td><td>Display name</td></tr>
+            <tr><td>Roles</td><td>JSON array of role ids (e.g. ["ADMIN","USER"])</td></tr>
+            <tr><td>Language</td><td>Language code for translations</td></tr>
+            <tr><td>DateFormat, NumberDecimalSeparator, NumberGroupSeparator, TimeAMPM</td><td>User preferences for formatting</td></tr>
+            <tr><td>AppTitle</td><td>Application title (and environment suffix if not PROD)</td></tr>
+            <tr><td>Email, CompanyCode</td><td>User profile data</td></tr>
+            <tr><td>WindowsAuthentication</td><td>Whether login was via Windows</td></tr>
+            <tr><td>MenuUser</td><td>Cached menu HTML (null = rebuild from roles)</td></tr>
+            <tr><td>TextSearch, OnlyErrors</td><td>Example UI state (e.g. AppText search)</td></tr>
+        </tbody>
+    </table>
+
+    <h3>MySession class</h3>
+    <p>Location: <code>AppsCore/MySession.cs</code>. It wraps <code>ISession</code> with typed properties. Injected via <code>IHttpContextAccessor</code>; a static <code>Current</code> is set in <code>Program.cs</code> with <code>MySession.Configure(httpContextAccessor)</code> so existing code can use <code>MySession.Current</code>.</p>
+    <p><code>SetUser(strName, windowsAuth, db)</code> loads the user and roles from <code>AppDbContext</code> and writes all of the above into session. Used after username/password login. For Windows login, the controller sets the same keys manually (and uses raw SQL instead of EF).</p>
+
+    <h3>Session recovery</h3>
+    <p>If the app restarts or session expires, the cookie may still be valid. A middleware in <code>Program.cs</code> runs after <code>UseSession()</code>: when the user is authenticated (JWT) but <code>Session.GetString("Roles")</code> is empty, it repopulates session from JWT claims (Username, CompleteName, Roles, and default Language/DateFormat/number format). No DB call is made there, so preferences are defaults until the user logs in again.</p>
+
+    <h2>7. Authorization (CodeAuthorizeAttribute)</h2>
+    <p>Location: <code>AppsCore/Attributes/CodeAuthorizeAttribute.cs</code>. Use <code>[CodeAuthorize(Role.ADMIN)]</code> (or <code>Role.SUPERVISOR</code>, <code>Role.USER</code>) on controllers or actions. <code>Role</code> is a static class with string constants.</p>
+    <ol>
+        <li>If the action has <code>[AllowAnonymous]</code>, the filter does nothing.</li>
+        <li>If <code>User.Identity?.IsAuthenticated</code> is not true, redirect to <code>Auth/Login</code>.</li>
+        <li>Read <code>Roles</code> from session (JSON). If missing or empty, return <code>AccessError</code> view.</li>
+        <li>If the required role is not in the list, return <code>AccessError</code> view.</li>
+    </ol>
+    <p>So: JWT ensures “who”, session roles ensure “what they can do”. Controllers that need a specific role must have that role present in session after login.</p>
+
+    <h2>8. Logout</h2>
+    <p><code>GET /Auth/Logout</code>: <code>Response.Cookies.Delete("JwtToken")</code> and <code>HttpContext.Session.Clear()</code>, then redirect to <code>Auth/Login</code>.</p>
+
+    <h2>9. Configuration summary</h2>
+    <ul>
+        <li><strong>appsettings.json:</strong> <code>ConnectionStrings:DbContext</code>; <code>Jwt:Key</code>, <code>Jwt:Issuer</code>, <code>Jwt:Audience</code>, <code>Jwt:ExpireMinutes</code>. For AD fallback, AppSettings table or config for domain/OU/service account.</li>
+        <li><strong>Program.cs:</strong> AddAuthentication with JWT (cookie read in OnMessageReceived) and Negotiate; AddSession (timeout, cookie name); middleware order: Strip Negotiate header on non–WindowsLogin → UseAuthentication → UseAuthorization → UseSession → Session recovery → MapControllerRoute. MySession.Configure and CodeUtil.Configure for static accessors.</li>
+    </ul>
+
+    <h2>10. Quick reference</h2>
+    <table>
+        <tr><td style="padding:0.25rem 0.5rem 0.25rem 0;"><strong>Login page</strong></td><td><code>/Auth/Login</code></td></tr>
+        <tr><td><strong>Windows login</strong></td><td><code>/Auth/WindowsLogin</code></td></tr>
+        <tr><td><strong>Logout</strong></td><td><code>/Auth/Logout</code></td></tr>
+        <tr><td><strong>JWT cookie</strong></td><td><code>JwtToken</code> (HttpOnly, Secure when HTTPS)</td></tr>
+        <tr><td><strong>Session cookie</strong></td><td><code>.myProjectStartCore.Session</code></td></tr>
+        <tr><td><strong>Session access</strong></td><td><code>MySession.Current</code> (Username, Roles, Language, etc.)</td></tr>
+        <tr><td><strong>Role check</strong></td><td><code>[CodeAuthorize(Role.ADMIN)]</code> on controller or action</td></tr>
+        <tr><td><strong>Auth controller</strong></td><td><code>Controllers/AuthController.cs</code></td></tr>
+        <tr><td><strong>Session class</strong></td><td><code>AppsCore/MySession.cs</code></td></tr>
+    </table>
+
+    <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--muted);">AUTEC template – Login and session manual. See <code>AutecDeveloperGuide.txt</code> for full technology stack.</p>
+</body>
+</html>

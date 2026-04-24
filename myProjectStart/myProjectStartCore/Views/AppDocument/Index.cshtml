@@ -1,0 +1,184 @@
+@model myProjectStartCore.ViewModels.AppDocumentIndexViewModel
+@using myProjectStartCore.AppsCore
+@{
+    ViewBag.Title = "#DOCUMENTS".Translate();
+}
+
+<div class="row mb-3">
+    <div class="col-sm-6">
+        <h3 class="mb-0"><i class="ri-file-line text-primary"></i> @ViewBag.Title</h3>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-3 mb-3">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <h6 class="card-title text-white-50 text-uppercase mb-2">@("#TOTALDOCUMENTS".Translate())</h6>
+                <div class="d-flex align-items-center">
+                    <div class="fs-1 me-3"><i class="ri-file-copy-2-line"></i></div>
+                    <div class="fs-2 fw-bold">@Model.TotalDocuments.ToString("N0")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-3">
+        <div class="card bg-info text-white h-100">
+            <div class="card-body">
+                <h6 class="card-title text-white-50 text-uppercase mb-2">@("#TOTALSIZE".Translate())</h6>
+                <div class="d-flex align-items-center">
+                    <div class="fs-1 me-3"><i class="ri-hard-drive-2-line"></i></div>
+                    <div class="fs-2 fw-bold">@Model.TotalSizeFormatted</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0"><i class="ri-bar-chart-horizontal-line"></i> @("#SUMMARYBYTYPE".Translate())</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0 datatable">
+                <thead class="table-dark">
+                    <tr>
+                        <th>@("#ENTITYTYPE".Translate())</th>
+                        <th class="text-end">@("#TOTAL".Translate())</th>
+                        <th class="text-end">@("#ACTIVE".Translate())</th>
+                        <th class="text-end">@("#ACCEPTED".Translate())</th>
+                        <th class="text-end">@("#REJECTED".Translate())</th>
+                        <th class="text-end">@("#OBSOLETE".Translate())</th>
+                        <th class="text-end">@("#DISABLED".Translate())</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.ListOfStat)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.EntityTypeDescr</td>
+                            <td class="text-end">@item.TotalCount.ToString("N0")</td>
+                            <td class="text-end"><span class="badge bg-secondary">@item.ActiveCount.ToString("N0")</span></td>
+                            <td class="text-end"><span class="badge bg-success">@item.AcceptedCount.ToString("N0")</span></td>
+                            <td class="text-end"><span class="badge bg-danger">@item.RejectedCount.ToString("N0")</span></td>
+                            <td class="text-end"><span class="badge bg-warning text-dark">@item.ObsoleteCount.ToString("N0")</span></td>
+                            <td class="text-end"><span class="badge bg-dark">@item.DisabledCount.ToString("N0")</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="ri-search-line"></i> @("#SEARCHDOCUMENTS".Translate())</h5>
+    </div>
+    <div class="card-body">
+        <form id="searchForm" class="row g-3 mb-4">
+            <div class="col-md-3">
+                <label class="form-label">@("#ENTITYTYPE".Translate())</label>
+                <select id="filterEntityType" class="form-select" asp-items="Model.EntityTypeList">
+                    <option value="">-- @("#ALL".Translate()) --</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">@("#STATUS".Translate())</label>
+                <select id="filterStatus" class="form-select" asp-items="Model.StatusList">
+                    <option value="">-- @("#ALL".Translate()) --</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">@("#KEYWORD".Translate())</label>
+                <input type="text" id="filterKeyword" class="form-control" placeholder="@("#FILENAMEORLABEL".Translate())" />
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="button" id="btnSearch" class="btn btn-primary w-100"><i class="ri-search-line"></i> @("#SEARCH".Translate())</button>
+            </div>
+        </form>
+
+        <table id="resultsTable" class="table table-striped table-hover w-100">
+            <thead>
+                <tr>
+                    <th width="40"></th>
+                    <th>@("#FILENAME".Translate())</th>
+                    <th>@("#LABEL".Translate())</th>
+                    <th>@("#ENTITYTYPE".Translate())</th>
+                    <th>@("#ENTITYID".Translate())</th>
+                    <th>@("#STATUS".Translate())</th>
+                    <th>@("#SIZE".Translate())</th>
+                    <th>@("#INSERTEDBY".Translate())</th>
+                    <th>@("#INSERTED".Translate())</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var table = $('#resultsTable').DataTable({
+                ajax: {
+                    url: '@Url.Action("Search", "AppDocument")',
+                    type: 'GET',
+                    data: function (d) {
+                        d.entityTypeID = $('#filterEntityType').val();
+                        d.statusID = $('#filterStatus').val();
+                        d.keyword = $('#filterKeyword').val();
+                    }
+                },
+                columns: [
+                    {
+                        data: 'documentID',
+                        orderable: false,
+                        render: function (data) {
+                            return '<a href="/AppDocument/Download/' + data + '" class="btn btn-sm btn-info" title="@("#DOWNLOAD".Translate())" target="_blank"><i class="ri-download-2-line"></i></a>';
+                        }
+                    },
+                    { 
+                        data: 'fileName',
+                        render: function (data, type, row) {
+                            var icon = "ri-file-line";
+                            var ext = data.split('.').pop().toLowerCase();
+                            if (ext === 'pdf') icon = "ri-file-pdf-line text-danger";
+                            else if (['jpg', 'jpeg', 'png', 'gif'].includes(ext)) icon = "ri-image-line text-success";
+                            else if (['doc', 'docx'].includes(ext)) icon = "ri-file-word-line text-primary";
+                            else if (['xls', 'xlsx'].includes(ext)) icon = "ri-file-excel-line text-success";
+                            var strike = row.isEnabled ? "" : "text-decoration-line-through text-muted";
+                            return '<span class="' + strike + '"><i class="' + icon + ' me-1"></i> ' + data + '</span>';
+                        }
+                    },
+                    { data: 'label' },
+                    { data: 'entityType' },
+                    { data: 'entityID' },
+                    { 
+                        data: 'statusDescr',
+                        render: function (data, type, row) {
+                            return '<span class="' + row.badgeClass + '">' + data + '</span>';
+                        }
+                    },
+                    { data: 'size' },
+                    { data: 'insertedBy' },
+                    { data: 'inserted' }
+                ],
+                order: [[8, 'desc']]
+            });
+
+            $('#btnSearch').click(function () {
+                table.ajax.reload();
+            });
+
+            $('#filterKeyword').keypress(function (e) {
+                if (e.which == 13) {
+                    e.preventDefault();
+                    $('#btnSearch').click();
+                }
+            });
+
+            table.ajax.reload();
+        });
+    </script>
+}

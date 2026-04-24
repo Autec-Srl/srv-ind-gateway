@@ -1,0 +1,188 @@
+@{
+    ViewData["Title"] = "API Docs";
+}
+
+<div class="row g-3">
+    <div class="col-12">
+
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <h5 class="m-0 fw-bold"><i class="ri-braces-line me-1"></i>REST API &mdash; OpenAPI / Scalar</h5>
+            <span class="badge bg-warning text-dark ms-1">Development only</span>
+        </div>
+
+        <div class="card shadow mb-3">
+            <div class="card-header py-2">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-link me-1"></i>Endpoints</h6>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped table-bordered mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th style="width:220px">URL</th>
+                            <th>Description</th>
+                            <th style="width:120px">Environment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="/scalar/v1" target="_blank" class="font-monospace">/scalar/v1</a></td>
+                            <td>Interactive Scalar UI &mdash; explore and test every endpoint directly in the browser</td>
+                            <td><span class="badge bg-warning text-dark">Dev only</span></td>
+                        </tr>
+                        <tr>
+                            <td><a href="/openapi/v1.json" target="_blank" class="font-monospace">/openapi/v1.json</a></td>
+                            <td>Raw OpenAPI 3 JSON document &mdash; import into Postman, Insomnia, or any OpenAPI-compatible tool</td>
+                            <td><span class="badge bg-warning text-dark">Dev only</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card shadow mb-3">
+            <div class="card-header py-2">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-shield-keyhole-line me-1"></i>Authentication</h6>
+            </div>
+            <div class="card-body">
+                <p class="mb-2">All API controllers require a valid <strong>JWT Bearer token</strong>. Tokens are issued by <code>POST /api/auth/login</code>.</p>
+                <ol class="mb-3">
+                    <li>Open <a href="/scalar/v1" target="_blank">/scalar/v1</a></li>
+                    <li>In the left panel expand <strong>Authentication &rarr; Bearer</strong></li>
+                    <li>Paste your token and click <strong>Save</strong> &mdash; all subsequent test requests will include the <code>Authorization: Bearer &hellip;</code> header automatically</li>
+                </ol>
+                <div class="alert alert-secondary mb-0 py-2">
+                    <strong>Get a token via curl:</strong>
+                    <pre class="mb-0 mt-1 small">curl -X POST https://localhost:PORT/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"user","password":"pass"}'</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="card shadow h-100">
+                    <div class="card-header py-2">
+                        <h6 class="m-0 fw-bold text-primary"><i class="ri-code-s-slash-line me-1"></i>Current API Controllers</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-bordered mb-0 small">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Verb</th>
+                                    <th>Route</th>
+                                    <th>Auth</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge bg-success">GET</span></td>
+                                    <td class="font-monospace">/api/myapi</td>
+                                    <td>USER</td>
+                                    <td>Placeholder &mdash; returns a JSON message</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-success">GET</span></td>
+                                    <td class="font-monospace">/api/authapi?id=</td>
+                                    <td>USER</td>
+                                    <td>Returns active roles for a <code>UserID</code> (use <code>_</code> instead of <code>\</code>)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow h-100">
+                    <div class="card-header py-2">
+                        <h6 class="m-0 fw-bold text-primary"><i class="ri-box-3-line me-1"></i>NuGet Packages Added</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-bordered mb-0 small">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Package</th>
+                                    <th>Version</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-monospace">Microsoft.AspNetCore.OpenApi</td>
+                                    <td>10.0.3</td>
+                                    <td>Built-in .NET 10 document generator (<code>AddOpenApi()</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-monospace">Scalar.AspNetCore</td>
+                                    <td>2.12.46</td>
+                                    <td>Interactive UI replacing Swagger UI (<code>MapScalarApiReference()</code>)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow mt-3">
+            <div class="card-header py-2">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-add-circle-line me-1"></i>Adding New API Endpoints</h6>
+            </div>
+            <div class="card-body">
+                <ol class="mb-3">
+                    <li>Create a controller in <code>Controllers/Api/</code> inheriting from <code>ControllerBase</code> (not <code>Controller</code>)</li>
+                    <li>Decorate with <code>[ApiController]</code>, <code>[Route("api/[controller]")]</code> and <code>[CodeAuthorize(Role.USER)]</code> (or a more restrictive role)</li>
+                    <li>The endpoint appears automatically in <code>/scalar/v1</code> on the next request &mdash; no extra registration needed</li>
+                </ol>
+                <pre class="small mb-0 p-3 border rounded">namespace myProjectStartCore.Controllers.Api
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    [CodeAuthorize(Role.USER)]
+    public class MyNewController : ControllerBase
+    {
+        [HttpGet("{id}")]
+        [ProducesResponseType&lt;MyDto&gt;(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public IActionResult Get(int id) =&gt; Ok(new MyDto());
+    }
+}</pre>
+                <div class="alert alert-info mt-3 mb-0 py-2 small">
+                    <i class="ri-information-line me-1"></i>
+                    Use <code>[ProducesResponseType]</code> to document response schemas.
+                    XML doc comments (<code>/// &lt;summary&gt;</code>) are also picked up when <code>&lt;GenerateDocumentationFile&gt;true&lt;/GenerateDocumentationFile&gt;</code> is set in the <code>.csproj</code>.
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow mt-3">
+            <div class="card-header py-2">
+                <h6 class="m-0 fw-bold text-primary"><i class="ri-settings-2-line me-1"></i>Program.cs Configuration Summary</h6>
+            </div>
+            <div class="card-body">
+                <pre class="small mb-0 p-3 border rounded">// Service registration
+if (builder.Environment.IsDevelopment())
+    builder.Services.AddOpenApi();
+
+// Security headers middleware: /scalar/* relaxes script-src to allow
+// cdn.jsdelivr.net (Scalar loads its UI bundle from there).
+// All other paths keep strict 'self' CSP.
+
+// Endpoint mapping
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();                    // /openapi/v1.json
+    app.MapScalarApiReference(options =>
+    {
+        options
+            .WithTitle("myProjectStartCore API")
+            .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
+    });                                  // /scalar/v1
+}</pre>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,42 @@
+@model List<myProjectStartCore.Models.AppCompany>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="m-0 fw-bold text-primary">@("#APPCOMPANY".Translate())</h6>
+                <a asp-action="Create" asp-controller="AppCompany" class="btn btn-primary btn-sm">
+                    <i class="ri-add-line"></i> @("#NEW".Translate())
+                </a>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-hover datatable">
+                    <thead>
+                        <tr>
+                            <th style="width:80px"></th>
+                            <th>@("#COMPANYID".Translate())</th>
+                            <th>@("#COMPANYDESCR".Translate())</th>
+                            <th>@("#ISENABLED".Translate())</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <a asp-action="Edit" asp-controller="AppCompany" asp-route-id="@item.CompanyID"
+                                       class="btn btn-warning btn-sm">
+                                        <i class="ri-pencil-line"></i>
+                                    </a>
+                                </td>
+                                <td>@item.CompanyID</td>
+                                <td>@item.CompanyDescr</td>
+                                <td>@Html.DisplayFor(_ => item.isEnabled)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+[
+  {
+    "SqlQueryID": 1,
+    "SqlQueryDescr": "All active users",
+    "SqlQueryText": "SELECT UserID, CompleteName, Email FROM AppUser WHERE isEnabled = 1 ORDER BY CompleteName",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "SqlQueryID": 2,
+    "SqlQueryDescr": "Recent emails (last 7 days)",
+    "SqlQueryText": "SELECT EmailID, EmailFrom, EmailFromTo, EmailSubject, EmailSent, Inserted FROM AppEmail WHERE Inserted >= datetime('now','-7 days') ORDER BY Inserted DESC",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  },
+  {
+    "SqlQueryID": 3,
+    "SqlQueryDescr": "Menu structure",
+    "SqlQueryText": "SELECT m.MenuDescr, d.SubMenuDescr, d.SubMenuPage, d.RoleID, d.SubMenuOrder FROM AppMenu m INNER JOIN AppMenuDetail d ON m.MenuID = d.MenuID ORDER BY m.MenuID, d.SubMenuOrder",
+    "Inserted": "2026-02-22T00:00:00.000",
+    "InsertedBy": "system",
+    "Modified": "2026-02-22T00:00:00.000",
+    "ModifiedBy": "system"
+  }
+]
