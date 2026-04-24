@@ -19,9 +19,7 @@
 
 ##### IDE Company and Author
 ![Static Badge](https://img.shields.io/badge/VScode%20-%202022+%20-%20%2342ADDC)
-![Static Badge](https://img.shields.io/badge/Visual%20Studio%20-%202022+%20-%20%235C2D91)
 ![Static Badge](https://img.shields.io/badge/Company-%20AutecSafety%20-%20%23FFC300)
-![Static Badge](https://img.shields.io/badge/Author-%20Filippo%20Ambrosi-%20%23FF6200)
 
 ##### File types used
 ![Static Badge](https://img.shields.io/badge/cs-239120)
@@ -34,30 +32,30 @@
 ![Static Badge](https://img.shields.io/badge/config-grey)
 ![Static Badge](https://img.shields.io/badge/Dockerfile-blue)
 
-## ✅ Introduzione
-Enterprise MVC solution by **AUTEC** con controllo accessi basato su ruoli, supporto multi-lingua e integrazione Active Directory.
+## ✅ Introduction
+Enterprise MVC solution by **AUTEC** with role-based access control, multi-language support, and Active Directory integration.
 
-Il progetto contiene due soluzioni:
-- **myProjectStart (Legacy)**: ASP.NET MVC 5 (.NET Framework 4.8) con Entity Framework 6, Database First con EDMX
-- **myProjectStartCore (Current)**: ASP.NET Core 10 (.NET 10) con Entity Framework Core, Code First con Fluent API
+The project contains two solutions:
+- **myProjectStart (Legacy)**: ASP.NET MVC 5 (.NET Framework 4.8) with Entity Framework 6, Database First with EDMX
+- **myProjectStartCore (Current)**: ASP.NET Core 10 (.NET 10) with Entity Framework Core, Code First with Fluent API
 
-Funzionalità principali:
-- Autorizzazione multi-ruolo (ADMIN, SUPERVISOR, USER)
-- Autenticazione JWT + Windows Auth (Negotiate)
-- Sistema di traduzione multi-lingua via tabella AppText
-- Audit trail automatico su tutte le entità
-- Soft delete (disabilitazione record anziché eliminazione)
-- Menu dinamici generati dal database in base ai ruoli utente
-- UI consistente tramite Display/Editor templates
+Key features:
+- Multi-role authorization (ADMIN, SUPERVISOR, USER)
+- JWT + Windows Auth (Negotiate) authentication
+- Multi-language translation system via AppText table
+- Automatic audit trail on all entities
+- Soft delete (records are disabled instead of deleted)
+- Dynamic menus generated from database based on user roles
+- Consistent UI through Display/Editor templates
 
-## 🔌 Requisiti Hardware
-- Server con accesso a SQL Server (stesso database per entrambi i progetti)
-- Collegamento a rete aziendale per integrazione Active Directory
-- .NET 10 SDK installato
-- Docker (opzionale, per deploy containerizzato)
+## 🔌 Hardware Requirements
+- Server with access to SQL Server (same database for both projects)
+- Corporate network connection for Active Directory integration
+- .NET 10 SDK installed
+- Docker (optional, for containerized deployment)
 
-## 🧱 Architettura
-> Architettura generale del sistema
+## 🧱 Architecture
+> System architecture overview
 
 ```mermaid
 flowchart LR
@@ -70,11 +68,11 @@ flowchart LR
     core -->|SMTP| mail[Mail Server]
 ```
 
-## 🧮 Strutturazione dei file
+## 🧮 File Structure
 
 ```
 📁 myProjectStart/
-├── 📁 myProjectStart/              # Progetto Legacy (.NET Framework 4.8)
+├── 📁 myProjectStart/              # Legacy Project (.NET Framework 4.8)
 │   ├── 📁 App_Start/
 │   ├── 📁 AppsCore/
 │   ├── 📁 Controllers/
@@ -86,44 +84,44 @@ flowchart LR
 │   ├── ⚙️ Web.config
 │   ├── 🔧 packages.config
 │   └──  Global.asax.cs
-├── 📁 myProjectStartCore/          # Progetto Corrente (.NET 10)
-│   ├── 📁 AppsCore/                # Core utilities, attributi, sessione, estensioni
+├── 📁 myProjectStartCore/          # Current Project (.NET 10)
+│   ├── 📁 AppsCore/                # Core utilities, attributes, session, extensions
 │   │   └── 📁 Attributes/          # CodeAuthorize, CodeLabel, CodeRequired, Role
-│   ├── 📁 Data/                    # EF Core DbContext e IDataUpdated
+│   ├── 📁 Data/                    # EF Core DbContext and IDataUpdated
 │   ├── 📁 Models/                  # Entity models (Code First)
-│   ├── 📁 ViewModels/              # View models per i controller
-│   ├── 📁 Controllers/             # MVC controllers con auth basata su ruoli
+│   ├── 📁 ViewModels/              # View models for controllers
+│   ├── 📁 Controllers/             # MVC controllers with role-based auth
 │   │   └── 📁 Api/                 # REST API controllers
-│   ├── 📁 Services/                # JWT, notifiche, security, HTTP helpers
+│   ├── 📁 Services/                # JWT, notifications, security, HTTP helpers
 │   ├── 📁 Views/                   # Razor views (Bootstrap 5 + Remix Icons)
-│   │   └── 📁 Shared/              # Layout, templates, pagine errore
-│   ├── 📁 wwwroot/                 # File statici (CSS, immagini, JS)
-│   ├── 📁 SQL/                     # Script seed database
-│   ├── 📁 AppData/                 # Dati applicazione
-│   ├──  Program.cs                 # Startup e configurazione DI
+│   │   └── 📁 Shared/              # Layout, templates, error pages
+│   ├── 📁 wwwroot/                 # Static files (CSS, images, JS)
+│   ├── 📁 SQL/                     # Database seed scripts
+│   ├── 📁 AppData/                 # Application data
+│   ├──  Program.cs                 # Startup and DI configuration
 │   ├── 🔧 appsettings.json         # Connection strings, JWT, AD config
-│   └── ⚙️ nlog.config              # Configurazione logging NLog
+│   └── ⚙️ nlog.config              # NLog logging configuration
 ├── 🐋 Dockerfile
 ├── 📘 README.md
 └──  myProjectStart.sln
 ```
 
-## 🚀 Getting started
+## 🚀 Getting Started
 
 ```bash
-# Clona il repository
+# Clone the repository
 git clone <repo-url>
 
-# Configura la connessione al database
-# Modifica myProjectStartCore/appsettings.json -> ConnectionStrings:DbContext
+# Configure the database connection
+# Edit myProjectStartCore/appsettings.json -> ConnectionStrings:DbContext
 
-# Seed del database
-# Esegui lo script myProjectStartCore/SQL/demodata.sql sul tuo SQL Server
+# Seed the database
+# Run the script myProjectStartCore/SQL/demodata.sql on your SQL Server
 
-# Configura JWT
-# In appsettings.json, aggiorna Jwt:Key con una chiave segreta (almeno 32 caratteri)
+# Configure JWT
+# In appsettings.json, update Jwt:Key with a strong secret key (at least 32 characters)
 
-# Avvia l'applicazione
+# Run the application
 cd myProjectStartCore
 dotnet run
 ```
@@ -143,9 +141,8 @@ docker run -p 5063:5063 myprojectstartcore
 
 ### Developer Guide
 
-Vedi `myProjectStartCore/AutecDeveloperGuide.txt` per le regole e convenzioni di sviluppo complete.
+See `myProjectStartCore/AutecDeveloperGuide.txt` for comprehensive development rules and conventions.
 
 ## 👥 Contributors
 
-[![Filippo Ambrosi](https://avatars.githubusercontent.com/u/181224598?size=50)](https://github.com/autecFilippo)
-[![Autec Lorenzo](https://avatars.githubusercontent.com/u/147401253?size=50)](https://github.com/LorenzoAutec)
+[<img src="https://avatars.githubusercontent.com/u/194484367?size=50" width="50">](https://github.com/MatteoValandro)
